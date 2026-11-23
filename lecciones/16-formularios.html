@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formularios</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+    <!--Esta página está un nivel más abajo dentro de la carpeta "lecciones" asi que para que se enlacen los estilos ponemos al principio ../-->
+    <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+    <script defer src="../js/main.js"></script>
+</head>
+
+<body data-leccion="16">
+
+    <header class="cabecera">
+        <div class="fila">
+            <h1>Aprende HTML y CSS</h1>
+            <span class="etiqueta">Lección 16 de 22</span>
+        </div>
+        <div class="progreso">
+            <div class="barra"></div>
+        </div>
+    </header>
+
+    <div class="contenedor">
+        <nav class="menu" aria-label="Lecciones">
+            <!--<nav> es la etiqueta semántica para la navegación. aria-label ayuda a los lectores de pantalla a saber de qué menú se trata-->
+            <h2>Bloque 1 · Primeros pasos</h2>
+            <ul> <!--Los enlaces van dentro de una lista ul > li > a. Es la estructura estándar de un menú-->
+                <li><a href="../index.html">1. Qué es HTML</a></li>
+                <li><a href="02-etiquetas-basicas.html">2. Etiquetas básicas</a></li>
+                <li><a href="03-css-hojas-de-estilo.html">3. CSS: hojas de estilo</a></li>
+                <li><a href="04-enlaces-imagenes.html">4. Enlaces e imágenes</a></li>
+            </ul>
+            <h2>Bloque 2 · Maquetación</h2>
+            <ul>
+                <li><a href="05-cajas-flotantes.html">5. Cajas flotantes</a></li>
+                <li><a href="06-menus.html">6. Menús</a></li>
+                <li><a href="07-listas.html">7. Listas</a></li>
+                <li><a href="08-galeria-efectos.html">8. Galería, efectos y favicon</a></li>
+                <li><a href="09-display-plantilla.html">9. Display y plantilla semántica</a></li>
+                <li><a href="10-unidades-rem.html">10. Unidades REM</a></li>
+            </ul>
+            <h2>Bloque 3 · Diseño y multimedia</h2>
+            <ul>
+                <li><a href="11-video-audio.html">11. Vídeo, audio e iframe</a></li>
+                <li><a href="12-fuentes-texto.html">12. Fuentes de texto</a></li>
+                <li><a href="13-sombras-degradados.html">13. Sombras, degradados y cursores</a></li>
+                <li><a href="14-carrusel.html">14. Carrusel de imágenes</a></li>
+            </ul>
+            <h2>Bloque 4 · Datos y formularios</h2>
+            <ul>
+                <li><a href="15-tablas.html">15. Tablas</a></li>
+                <li><a href="16-formularios.html">16. Formularios</a></li>
+            </ul>
+            <h2>Bloque 5 · Efectos y responsive</h2>
+            <ul>
+                <li><a href="#">17. Imagen y vídeo de fondo</a></li>
+                <li><a href="#">18. Pseudoclases y columnas</a></li>
+                <li><a href="#">19. One page scroll</a></li>
+                <li><a href="#">20. Media queries</a></li>
+                <li><a href="#">21. DOM con JavaScript</a></li>
+                <li><a href="#">22. Animaciones keyframes</a></li>
+            </ul>
+        </nav>
+
+        <main class="contenido">
+            <h2>Formularios</h2>
+            <p>Un formulario recoge datos del usuario (nombre, correo, mensaje...) para enviarlos y procesarlos. Todo
+                empieza con la etiqueta <code>form</code>.</p>
+
+            <h3>La etiqueta form</h3>
+            <pre class="codigo"><code>&lt;form action="contacto.php" method="post" target="_blank"&gt;
+    ...
+&lt;/form&gt;</code></pre>
+            <ul>
+                <li><code>action</code>: la dirección que recibe y procesa los datos (un script en el servidor).</li>
+                <li><code>method</code>: <code>post</code> envía los datos ocultos dentro de la petición, y
+                    <code>get</code> los añade a la dirección. Usa <code>post</code> para datos personales o
+                    contraseñas.</li>
+                <li><code>target="_blank"</code>: abre la respuesta en una pestaña nueva.</li>
+            </ul>
+            <div class="aviso error">
+                <strong>Error común:</strong> esperar que un formulario funcione sin servidor. HTML solo dibuja el
+                formulario: para recibir los datos hace falta un programa en el servidor. En las demos de esta lección,
+                el envío está desactivado con una línea de JavaScript.
+            </div>
+
+            <h3>input, label y name</h3>
+            <pre class="codigo"><code>&lt;label for="nombre1"&gt;Tu nombre:&lt;/label&gt;
+&lt;input id="nombre1" name="nombre" type="text" placeholder="Tu nombre" required&gt;</code></pre>
+            <ul>
+                <li><code>id</code> identifica el campo en la página, y el <code>for</code> del <code>label</code> debe
+                    coincidir con él. Así, al pulsar la etiqueta, se activa el campo.</li>
+                <li><code>name</code> es el nombre con el que viajan los datos al servidor. Sin <code>name</code>, el
+                    campo no se envía.</li>
+                <li><code>placeholder</code> es el texto de ayuda que desaparece al escribir. No sustituye al
+                    <code>label</code>.</li>
+                <li><code>required</code> impide enviar el formulario con el campo vacío.</li>
+            </ul>
+
+            <h3>Tipos de input</h3>
+            <pre class="codigo"><code>&lt;input type="text"&gt;       &lt;input type="email"&gt;    &lt;input type="tel"&gt;
+&lt;input type="password"&gt;   &lt;input type="number" min="0" max="100" step="10" value="30"&gt;
+&lt;input type="date"&gt;       &lt;input type="color"&gt;    &lt;input type="range" value="50"&gt;
+&lt;input type="file"&gt;       &lt;input type="checkbox"&gt;  &lt;input type="radio"&gt;
+&lt;input type="submit" value="Enviar"&gt;</code></pre>
+            <form class="formulario" onsubmit="event.preventDefault()">
+                <label for="d-texto">Texto</label>
+                <input id="d-texto" name="texto" type="text" placeholder="Escribe algo">
+                <label for="d-email">Correo electrónico</label>
+                <input id="d-email" name="email" type="email" placeholder="tu@correo.com">
+                <label for="d-tel">Teléfono</label>
+                <input id="d-tel" name="telefono" type="tel" placeholder="600 000 000">
+                <label for="d-pass">Contraseña</label>
+                <input id="d-pass" name="pass" type="password">
+                <label for="d-num">Número (de 0 a 100, de 10 en 10)</label>
+                <input id="d-num" name="numero" type="number" min="0" max="100" step="10" value="30">
+                <label for="d-fecha">Fecha</label>
+                <input id="d-fecha" name="fecha" type="date">
+                <label for="d-color">Color favorito</label>
+                <input id="d-color" name="color" type="color" value="#534AB7">
+                <label for="d-rango">Volumen</label>
+                <input id="d-rango" name="volumen" type="range" value="50">
+                <label for="d-archivo">Archivo</label>
+                <input id="d-archivo" name="archivo" type="file">
+            </form>
+            <p>Los tipos <code>email</code>, <code>tel</code> y <code>number</code> no cambian mucho el aspecto, pero en
+                el móvil muestran el teclado adecuado, y <code>email</code> comprueba que lo escrito parezca un correo.
+            </p>
+
+            <h3>Casillas y botones de opción</h3>
+            <pre class="codigo"><code>&lt;input type="checkbox" id="acepto" name="acepto"&gt;
+&lt;label for="acepto"&gt;Acepto las condiciones&lt;/label&gt;
+
+&lt;input type="radio" id="uno" name="nivel" value="basico"&gt;
+&lt;label for="uno"&gt;Básico&lt;/label&gt;
+&lt;input type="radio" id="dos" name="nivel" value="avanzado"&gt;
+&lt;label for="dos"&gt;Avanzado&lt;/label&gt;</code></pre>
+            <form class="formulario" onsubmit="event.preventDefault()">
+                <div class="f-fila">
+                    <input type="checkbox" id="d-acepto" name="acepto">
+                    <label for="d-acepto">Acepto las condiciones</label>
+                </div>
+                <div class="f-fila">
+                    <input type="radio" id="d-uno" name="nivel" value="basico" checked>
+                    <label for="d-uno">Básico</label>
+                    <input type="radio" id="d-dos" name="nivel" value="avanzado">
+                    <label for="d-dos">Avanzado</label>
+                </div>
+            </form>
+            <div class="aviso truco">
+                <strong>Truco:</strong> los botones de opción (<code>radio</code>) con el <strong>mismo</strong>
+                <code>name</code> forman un grupo: solo se puede marcar uno. Cada uno necesita su propio <code>id</code>
+                y su <code>value</code>.
+            </div>
+
+            <h3>textarea y select</h3>
+            <pre class="codigo"><code>&lt;textarea name="mensaje" rows="4" placeholder="Tu mensaje"&gt;&lt;/textarea&gt;
+
+&lt;select id="pais" name="pais"&gt;
+    &lt;option value="es"&gt;España&lt;/option&gt;
+    &lt;option value="it" selected&gt;Italia&lt;/option&gt;
+    &lt;option value="fr"&gt;Francia&lt;/option&gt;
+&lt;/select&gt;
+
+&lt;select id="paises" name="paises" multiple&gt;...&lt;/select&gt;</code></pre>
+            <form class="formulario" onsubmit="event.preventDefault()">
+                <label for="d-mensaje">Mensaje</label>
+                <textarea id="d-mensaje" name="mensaje" rows="4" placeholder="Tu mensaje"></textarea>
+                <label for="d-pais">País (una opción)</label>
+                <select id="d-pais" name="pais">
+                    <option value="es">España</option>
+                    <option value="it" selected>Italia</option>
+                    <option value="fr">Francia</option>
+                </select>
+                <label for="d-paises">Países visitados (varias opciones con Ctrl)</label>
+                <select id="d-paises" name="paises" multiple>
+                    <option value="es">España</option>
+                    <option value="it">Italia</option>
+                    <option value="fr">Francia</option>
+                    <option value="pt">Portugal</option>
+                </select>
+            </form>
+            <ul>
+                <li><code>textarea</code> sí se cierra, y su texto va entre las etiquetas. Las <code>rows</code>
+                    controlan la altura.</li>
+                <li><code>select</code> muestra una lista desplegable. <code>selected</code> deja una opción marcada de
+                    inicio.</li>
+                <li>Con <code>multiple</code> se pueden marcar varias opciones a la vez.</li>
+                <li>El <code>value</code> es lo que se envía y el texto entre las etiquetas es lo que se ve. En los
+                    apuntes los dos no coinciden (España con <code>value="australia"</code>): evítalo.</li>
+            </ul>
+
+            <h3>Agrupar con fieldset</h3>
+            <pre class="codigo"><code>&lt;fieldset&gt;
+    &lt;legend&gt;Datos personales&lt;/legend&gt;
+    &lt;label for="nom"&gt;Nombre&lt;/label&gt;
+    &lt;input type="text" id="nom" name="nom"&gt;
+    &lt;label for="ape"&gt;Apellidos&lt;/label&gt;
+    &lt;input type="text" id="ape" name="ape"&gt;
+&lt;/fieldset&gt;</code></pre>
+            <form class="formulario" onsubmit="event.preventDefault()">
+                <fieldset>
+                    <legend>Datos personales</legend>
+                    <label for="d-nom">Nombre</label>
+                    <input type="text" id="d-nom" name="nom">
+                    <label for="d-ape">Apellidos</label>
+                    <input type="text" id="d-ape" name="ape">
+                </fieldset>
+                <input type="submit" value="Enviar">
+            </form>
+            <p><code>fieldset</code> dibuja un recuadro alrededor de un grupo de campos, y <code>legend</code> es su
+                título. Sirve para organizar formularios largos.</p>
+
+            <h3>El CSS del formulario</h3>
+            <pre class="codigo"><code>.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: .8rem;
+}
+.formulario input, .formulario textarea, .formulario select {
+    padding: 1rem;
+    border: 1px solid #B4B2A9;
+    border-radius: .8rem;
+    font: inherit;
+}
+.formulario input:focus { outline: 3px solid #AFA9EC; }
+input[type="submit"] { background-color: #534AB7; color: white; cursor: pointer; }</code></pre>
+            <ul>
+                <li><code>display: flex</code> con <code>flex-direction: column</code> apila los campos y los separa con
+                    <code>gap</code>.</li>
+                <li><code>font: inherit</code> hace que los campos usen la letra de la página, porque por defecto usan
+                    la suya.</li>
+                <li><code>:focus</code> da estilo al campo mientras escribes en él. Nunca lo quites sin dejar otra señal
+                    visible.</li>
+                <li><code>input[type="submit"]</code> es un selector de atributo: solo afecta a los <code>input</code>
+                    de ese tipo.</li>
+            </ul>
+
+            <div class="paginacion">
+                <a href="tablas.html" class="boton">Anterior</a>
+                <a href="#" class="boton primario">Siguiente</a>
+            </div>
+        </main>
+    </div>
+
+</body>
+
+</html>

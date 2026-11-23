@@ -845,6 +845,81 @@ body {
     border-radius: 0.6rem;
 }
 
+/* Formularios */
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    background-color: #F1EFE8;
+    border-radius: 0.8rem;
+    padding: 2rem;
+    margin: 1.6rem 0;
+}
+
+.fomrulario label {
+    font-size: 1.5rem;
+    color: #2C2C2A;
+}
+
+.formulario input,
+.formulario textarea,
+.formulario select {
+    padding: 1rem;
+    border: 1px solid #B4B2A9;
+    border-radius: 0.8rem;
+    font: inherit;
+    font-size: 1.6rem;
+    background-color: white;
+    color: #2C2C2A;
+}
+
+.formulario input[type="checkbox"],
+.formulario input[type="radio"] {
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+}
+
+.fomrulario input:focus,
+.fomrulario textarea:focus,
+.formulario select:focus {
+    outline: 3px solid #AFA9EC;
+    border-color: #534AB7;
+}
+
+.formulario input[type="submit"] {
+    background-color: #534AB7;
+    border-color: #534AB7;
+    color: white;
+    cursor: pointer;
+    min-height: 4.4rem;
+}
+
+.formulario input[type="submit"]:hover {
+    background-color: #3C3489;
+}
+
+.fomulario fieldset {
+    border: 1px solid #B4B2A9;
+    border-radius: 0.8rem;
+    padding: 1.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.formulario legend {
+    padding: 0 0.8rem;
+    font-size: 1.5rem;
+    color: #534AB7;
+}
+
+.f-fila {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
 /* Media queries - diseño responsive */
 @media (max-width: 700px) { /* Estas reglas solo se aplican cuando la ventana mide 700px o menos de ancho.
 Van al final por la cascada: si dos reglas tienen la misma especificidad, gana la última. Si la pones antes de .contenedor, no tendría efecto.
