@@ -1,3 +1,4 @@
+/* Estilos globales */
 * { /* Reinicia los márgenes y hace que el ancho incluya el borde */
     margin: 0;
     box-sizing: border-box;
@@ -920,6 +921,177 @@ body {
     gap: 0.8rem;
 }
 
+/* Fondos */
+.fondo-titulo {
+    font-size: 2.8rem;
+    font-weight: bold;
+    color: white;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.img-cabecera {
+    background-image: url(../img/paisaje.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center center;
+    height: 25rem;
+    border-radius: 0.8rem;
+    display: grid;
+    place-items: center;
+    margin: 1.6rem 0;
+}
+
+.fondo-fijo {
+    background-image: url(../img/paisaje.jpg);
+    background-size: cover;
+    background-attachment: fixed;
+    height: 25rem;
+    border-radius: 0.8rem;
+    display: grid;
+    place-items: center;
+    margin: 1.6rem 0;
+}
+
+.fondo-origen-grupo {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(26rem, 1fr));
+    gap: 1rem;
+    margin: 1.6rem 0;
+}
+
+.fondo-origen {
+    border: 1px solid black;
+    padding: 3.5rem;
+    background-image: url(../img/check.svg);
+    background-size: 3rem;
+    background-repeat: no-repeat;
+    background-position: left top;
+    font-size: 1.5rem;
+    border-radius: 0.8rem;
+}
+
+.fondo-borde { background-origin: border-box; }
+.fondo-contenido { background-origin: content-box; }
+
+.fondo-doble {
+    height: 18rem;
+    border-radius: 0.8rem;
+    background-image: url(../img/check.svg), url(../img/paisaje.jpg);
+    background-size: 5rem, cover;
+    background-repeat: no-repeat;
+    background-position: 1rem 1rem, center;
+    margin: 1.6rem 0;
+}
+
+.hero {
+    position: relative;
+    height: 30rem;
+    overflow: hidden;
+    border-radius: 0.8rem;
+    margin: 1.6rem 0;
+}
+
+.contenido .hero video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    margin: 0;
+    border-radius: 0;
+}
+
+.hero-capa {
+    position: relative;
+    height: 100%;
+    background-color: rgba(38, 33, 92, 0.55);
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 1.6rem;
+}
+
+#unico {
+    color: #534AB7;
+}
+
+.repetible {
+    color: #1D9E75;
+}
+
+.boton-em {
+    display: inline-block;
+    font-size: 1.6rem;
+    padding: 0.5em 1em;
+    background-color: #534AB7;
+    color: white;
+    border-radius: 0.4em;
+    margin-right: 1rem;
+}
+
+.boton-em.grande {
+    font-size: 2.4rem;
+}
+
+.cuento {
+    background-color: #F1EFE8;
+    border-radius: 0.8rem;
+    padding: 2rem 2.4rem;
+    margin: 1.6rem 0;
+}
+
+.contenido .cuento h4 {
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+}
+
+.cuento p {
+    margin-bottom: 1rem;
+}
+
+.cuento p:first-of-type::first-letter {
+    float: left;
+    font-size: 5rem;
+    line-height: 1;
+    padding-right: 0.8rem;
+    color: #534AB7;
+}
+
+.cuento p:first-of-type::first-line {
+    font-weight: bold;
+}
+
+.cuento ::selection {
+    background-color: #534AB7;
+    color: white;
+}
+
+.mayus { text-transform: uppercase; }
+.minus { text-transform: lowercase; }
+.capital { text-transform: capitalize; }
+
+.nota::before {
+    content: "Nota: ";
+    font-weight: bold;
+    color: #534AB7;
+}
+
+a.externo::after {
+    content: " ↗";
+}
+
+.texto-cols {
+    column-count: 2;
+    column-gap: 3rem;
+    column-rule: 1px solid #B4B2A9;
+    margin: 1.6rem 0;
+}
+
+.texto-cols p {
+    break-inside: avoid;
+    margin-bottom: 1rem;
+}
+
 /* Media queries - diseño responsive */
 @media (max-width: 700px) { /* Estas reglas solo se aplican cuando la ventana mide 700px o menos de ancho.
 Van al final por la cascada: si dos reglas tienen la misma especificidad, gana la última. Si la pones antes de .contenedor, no tendría efecto.
@@ -955,6 +1127,19 @@ En media queries usa px. El rem allí no depende de nuestro 62.5%, sino del tama
             "nav"
             "pri"
             "pie";
+    }
+
+    .img-cabecera,
+    .fondo-fijo {
+        height: 18rem;
+    }
+
+    .hero {
+        height: 22rem;
+    }
+
+    .texto-cols {
+        column-count: 1;
     }
 }
 

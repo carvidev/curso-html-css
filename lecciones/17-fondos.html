@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Imagen y vídeo de fondo</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+    <!--Esta página está un nivel más abajo dentro de la carpeta "lecciones" asi que para que se enlacen los estilos ponemos al principio ../-->
+    <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+    <script defer src="../js/main.js"></script>
+</head>
+
+<body data-leccion="17">
+
+    <header class="cabecera">
+        <div class="fila">
+            <h1>Aprende HTML y CSS</h1>
+            <span class="etiqueta">Lección 17 de 22</span>
+        </div>
+        <div class="progreso">
+            <div class="barra"></div>
+        </div>
+    </header>
+
+    <div class="contenedor">
+        <nav class="menu" aria-label="Lecciones">
+            <!--<nav> es la etiqueta semántica para la navegación. aria-label ayuda a los lectores de pantalla a saber de qué menú se trata-->
+            <h2>Bloque 1 · Primeros pasos</h2>
+            <ul> <!--Los enlaces van dentro de una lista ul > li > a. Es la estructura estándar de un menú-->
+                <li><a href="../index.html">1. Qué es HTML</a></li>
+                <li><a href="02-etiquetas-basicas.html">2. Etiquetas básicas</a></li>
+                <li><a href="03-css-hojas-de-estilo.html">3. CSS: hojas de estilo</a></li>
+                <li><a href="04-enlaces-imagenes.html">4. Enlaces e imágenes</a></li>
+            </ul>
+            <h2>Bloque 2 · Maquetación</h2>
+            <ul>
+                <li><a href="05-cajas-flotantes.html">5. Cajas flotantes</a></li>
+                <li><a href="06-menus.html">6. Menús</a></li>
+                <li><a href="07-listas.html">7. Listas</a></li>
+                <li><a href="08-galeria-efectos.html">8. Galería, efectos y favicon</a></li>
+                <li><a href="09-display-plantilla.html">9. Display y plantilla semántica</a></li>
+                <li><a href="10-unidades-rem.html">10. Unidades REM</a></li>
+            </ul>
+            <h2>Bloque 3 · Diseño y multimedia</h2>
+            <ul>
+                <li><a href="11-video-audio.html">11. Vídeo, audio e iframe</a></li>
+                <li><a href="12-fuentes-texto.html">12. Fuentes de texto</a></li>
+                <li><a href="13-sombras-degradados.html">13. Sombras, degradados y cursores</a></li>
+                <li><a href="14-carrusel.html">14. Carrusel de imágenes</a></li>
+            </ul>
+            <h2>Bloque 4 · Datos y formularios</h2>
+            <ul>
+                <li><a href="15-tablas.html">15. Tablas</a></li>
+                <li><a href="16-formularios.html">16. Formularios</a></li>
+            </ul>
+            <h2>Bloque 5 · Efectos y responsive</h2>
+            <ul>
+                <li><a href="17-fondos.html">17. Imagen y vídeo de fondo</a></li>
+                <li><a href="18-pseudoclases-columnas.html">18. Pseudoclases y columnas</a></li>
+                <li><a href="#">19. One page scroll</a></li>
+                <li><a href="#">20. Media queries</a></li>
+                <li><a href="#">21. DOM con JavaScript</a></li>
+                <li><a href="#">22. Animaciones keyframes</a></li>
+            </ul>
+        </nav>
+
+        <main class="contenido">
+            <h2>Imagen y vídeo de fondo</h2>
+            <p>Una imagen o un vídeo de fondo da carácter a una sección: cabeceras, portadas o bloques destacados. El
+                contenido se coloca por encima.</p>
+
+            <h3>Imagen de fondo en una cabecera</h3>
+            <pre class="codigo"><code>&lt;div class="img-cabecera"&gt;
+    &lt;h3&gt;Mi cabecera&lt;/h3&gt;
+&lt;/div&gt;
+
+.img-cabecera {
+    background-image: url(../img/paisaje.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center center;
+    height: 25rem;
+}</code></pre>
+            <div class="img-cabecera">
+                <p class="fondo-titulo">Mi cabecera</p>
+            </div>
+            <ul>
+                <li><code>background-repeat: no-repeat</code> evita que la imagen se repita como un mosaico.</li>
+                <li><code>background-size: cover</code> escala la imagen para cubrir todo el espacio, recortando lo que
+                    sobre. Con <code>contain</code> se ve entera, pero pueden quedar huecos.</li>
+                <li><code>background-position: center center</code> decide qué parte de la imagen queda a la vista al
+                    recortar.</li>
+                <li>Ponle siempre una <code>height</code>: un <code>div</code> vacío no tiene altura, y no se vería
+                    nada.</li>
+            </ul>
+            <div class="aviso error">
+                <strong>Error común:</strong> poner texto blanco sobre una imagen clara. Si se lee mal, añade una capa
+                oscura semitransparente entre la imagen y el texto. Lo verás más abajo en el vídeo de fondo.
+            </div>
+
+            <h3>Imagen fija mientras haces scroll</h3>
+            <pre class="codigo"><code>body {
+    background-image: url(fondo.jpg);
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+}</code></pre>
+            <p>Con <code>background-attachment: fixed</code> la imagen se queda quieta y el contenido se desliza por
+                encima. Pásalo a un bloque de la página, y no al <code>body</code>, para verlo aquí. Haz scroll arriba y
+                abajo con el ratón encima de él:</p>
+            <div class="fondo-fijo">
+                <p class="fondo-titulo">El fondo se queda quieto</p>
+            </div>
+            <p>En iPhone y iPad <code>fixed</code> no funciona bien. Si tu web debe verse perfecta en móviles, usa un
+                fondo normal.</p>
+
+            <h3>background-origin y varias imágenes</h3>
+            <pre class="codigo"><code>div {
+    border: 1px solid black;
+    padding: 35px;
+    background-image: url(../img/check.svg);
+    background-repeat: no-repeat;
+    background-position: left top;
+}
+#uno { background-origin: border-box; }
+#dos { background-origin: content-box; }</code></pre>
+            <div class="fondo-origen-grupo">
+                <div class="fondo-origen fondo-borde">
+                    <strong>border-box</strong>: la imagen parte del borde.
+                </div>
+                <div class="fondo-origen fondo-contenido">
+                    <strong>content-box</strong>: la imagen parte del contenido.
+                </div>
+            </div>
+            <p><code>background-origin</code> decide desde qué caja se cuenta la posición de la imagen: del borde
+                (<code>border-box</code>), del relleno (<code>padding-box</code>, el valor por defecto) o del contenido
+                (<code>content-box</code>).</p>
+            <p>Un elemento también puede llevar <strong>varias</strong> imágenes de fondo, separadas por comas. La
+                primera queda encima:</p>
+            <pre class="codigo"><code>.doble {
+    background-image: url(../img/check.svg), url(../img/paisaje.jpg);
+    background-size: 5rem, cover;
+    background-repeat: no-repeat;
+    background-position: 1rem 1rem, center;
+}</code></pre>
+            <div class="fondo-doble"></div>
+
+            <h3>Vídeo de fondo</h3>
+            <p>La técnica es sencilla: un contenedor con <code>position: relative</code>, un vídeo que lo cubre con
+                <code>position: absolute</code> y el contenido por encima.</p>
+            <pre class="codigo"><code>&lt;section class="hero"&gt;
+    &lt;video autoplay muted loop playsinline&gt;
+        &lt;source src="../video/intro.mp4" type="video/mp4"&gt;
+    &lt;/video&gt;
+    &lt;div class="hero-capa"&gt;
+        &lt;h3&gt;Título sobre el vídeo&lt;/h3&gt;
+    &lt;/div&gt;
+&lt;/section&gt;
+
+.hero { position: relative; height: 30rem; overflow: hidden; }
+.hero video {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+}
+.hero-capa {
+    position: relative;               /* queda por encima del vídeo */
+    background-color: rgba(38, 33, 92, .55);
+    height: 100%;
+    display: grid; place-items: center;
+    color: white;
+}</code></pre>
+            <section class="hero">
+                <video autoplay muted loop playsinline>
+                    <source src="../video/intro.mp4" type="video/mp4">
+                </video>
+                <div class="hero-capa">
+                    <p class="fondo-titulo">Título sobre el vídeo</p>
+                </div>
+            </section>
+            <ul>
+                <li><code>position: absolute</code> saca el vídeo del flujo normal y lo coloca respecto al contenedor,
+                    que por eso necesita <code>position: relative</code>.</li>
+                <li><code>inset: 0</code> es la forma corta de poner <code>top</code>, <code>right</code>,
+                    <code>bottom</code> y <code>left</code> a 0.</li>
+                <li><code>object-fit: cover</code> hace con el vídeo lo que <code>background-size: cover</code> con una
+                    imagen.</li>
+                <li><code>autoplay muted loop playsinline</code>: los cuatro hacen falta para que arranque solo, sin
+                    sonido, en bucle y sin abrirse a pantalla completa en el iPhone.</li>
+                <li>La capa con <code>rgba(...)</code> oscurece el vídeo y asegura que el texto se lea.</li>
+            </ul>
+            <div class="aviso truco">
+                <strong>Truco:</strong> un vídeo de fondo pesa mucho. Usa uno corto (de 5 a 15 segundos), sin sonido y
+                comprimido, y pon un <code>poster</code> con una imagen para que no haya un hueco mientras carga.
+            </div>
+
+            <h3>Vídeo de YouTube como fondo</h3>
+            <p>También puedes poner un <code>iframe</code> de YouTube como fondo con la misma estructura. Pero YouTube
+                muestra sus controles y anuncios, y no puedes recortarlo con <code>object-fit</code>, así que para
+                fondos es mejor un vídeo propio.</p>
+
+            <div class="paginacion">
+                <a href="16-formularios.html" class="boton">Anterior</a>
+                <a href="18-pseudoclases-columnas.html" class="boton primario">Siguiente</a>
+            </div>
+        </main>
+    </div>
+
+</body>
+
+</html>

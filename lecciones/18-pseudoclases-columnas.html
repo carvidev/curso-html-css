@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pseudoclases y columnas</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+    <!--Esta página está un nivel más abajo dentro de la carpeta "lecciones" asi que para que se enlacen los estilos ponemos al principio ../-->
+    <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+    <script defer src="../js/main.js"></script>
+</head>
+
+<body data-leccion="18">
+
+    <header class="cabecera">
+        <div class="fila">
+            <h1>Aprende HTML y CSS</h1>
+            <span class="etiqueta">Lección 18 de 22</span>
+        </div>
+        <div class="progreso">
+            <div class="barra"></div>
+        </div>
+    </header>
+
+    <div class="contenedor">
+        <nav class="menu" aria-label="Lecciones">
+            <!--<nav> es la etiqueta semántica para la navegación. aria-label ayuda a los lectores de pantalla a saber de qué menú se trata-->
+            <h2>Bloque 1 · Primeros pasos</h2>
+            <ul> <!--Los enlaces van dentro de una lista ul > li > a. Es la estructura estándar de un menú-->
+                <li><a href="../index.html">1. Qué es HTML</a></li>
+                <li><a href="02-etiquetas-basicas.html">2. Etiquetas básicas</a></li>
+                <li><a href="03-css-hojas-de-estilo.html">3. CSS: hojas de estilo</a></li>
+                <li><a href="04-enlaces-imagenes.html">4. Enlaces e imágenes</a></li>
+            </ul>
+            <h2>Bloque 2 · Maquetación</h2>
+            <ul>
+                <li><a href="05-cajas-flotantes.html">5. Cajas flotantes</a></li>
+                <li><a href="06-menus.html">6. Menús</a></li>
+                <li><a href="07-listas.html">7. Listas</a></li>
+                <li><a href="08-galeria-efectos.html">8. Galería, efectos y favicon</a></li>
+                <li><a href="09-display-plantilla.html">9. Display y plantilla semántica</a></li>
+                <li><a href="10-unidades-rem.html">10. Unidades REM</a></li>
+            </ul>
+            <h2>Bloque 3 · Diseño y multimedia</h2>
+            <ul>
+                <li><a href="11-video-audio.html">11. Vídeo, audio e iframe</a></li>
+                <li><a href="12-fuentes-texto.html">12. Fuentes de texto</a></li>
+                <li><a href="13-sombras-degradados.html">13. Sombras, degradados y cursores</a></li>
+                <li><a href="14-carrusel.html">14. Carrusel de imágenes</a></li>
+            </ul>
+            <h2>Bloque 4 · Datos y formularios</h2>
+            <ul>
+                <li><a href="15-tablas.html">15. Tablas</a></li>
+                <li><a href="16-formularios.html">16. Formularios</a></li>
+            </ul>
+            <h2>Bloque 5 · Efectos y responsive</h2>
+            <ul>
+                <li><a href="17-fondos.html">17. Imagen y vídeo de fondo</a></li>
+                <li><a href="18-pseudoclases-columnas.html">18. Pseudoclases y columnas</a></li>
+                <li><a href="#">19. One page scroll</a></li>
+                <li><a href="#">20. Media queries</a></li>
+                <li><a href="#">21. DOM con JavaScript</a></li>
+                <li><a href="#">22. Animaciones keyframes</a></li>
+            </ul>
+        </nav>
+
+        <main class="contenido">
+            <h2>Pseudoclases y columnas</h2>
+            <p>Hasta ahora has estilado elementos enteros. Con las pseudoclases y los pseudoelementos puedes llegar a
+                partes concretas de ellos y a estados especiales, sin tocar el HTML.</p>
+
+            <h3>id frente a class</h3>
+            <pre class="codigo"><code>&lt;p id="unico"&gt;Soy único en la página&lt;/p&gt;
+&lt;p class="repetible"&gt;Puedo repetirme&lt;/p&gt;
+&lt;p class="repetible"&gt;Yo también&lt;/p&gt;
+
+#unico    { color: #534AB7; }    /* almohadilla: id */
+.repetible { color: #1D9E75; }   /* punto: class */</code></pre>
+            <ul>
+                <li><code>id</code>: identifica un solo elemento. No puede repetirse en la misma página. Sirve también
+                    para los enlaces ancla de la lección 4.</li>
+                <li><code>class</code>: se puede usar en muchos elementos, y un elemento puede tener varias clases
+                    (<code>class="boton primario"</code>).</li>
+                <li>En CSS, el <code>id</code> pesa más que la clase (más especificidad). Por eso conviene estilar casi
+                    todo con clases.</li>
+            </ul>
+
+            <h3>Tamaños en em</h3>
+            <pre class="codigo"><code>.boton-em {
+    font-size: 1.6rem;
+    padding: .5em 1em;     /* se mide con el tamaño de letra del propio botón */
+}
+.boton-em.grande { font-size: 2.4rem; }</code></pre>
+            <p>
+                <span class="boton-em">Normal</span>
+                <span class="boton-em grande">Grande</span>
+            </p>
+            <p>Al agrandar la letra, el relleno crece con ella, porque está medido en <code>em</code>. Con
+                <code>rem</code> o <code>px</code> habría que cambiarlo a mano. Es la unidad ideal para componentes que
+                se reescalan, como botones.
+            </p>
+
+            <h3>Pseudoclases y pseudoelementos</h3>
+            <p>En los apuntes se llaman todos «pseudoclases», pero hay dos familias:</p>
+            <ul>
+                <li><strong>Pseudoclases</strong> (un solo <code>:</code>): un <em>estado</em> o una posición del
+                    elemento. <code>:hover</code>, <code>:focus</code>, <code>:first-child</code>,
+                    <code>:nth-child()</code>.
+                </li>
+                <li><strong>Pseudoelementos</strong> (dos <code>::</code>): una <em>parte</em> del elemento o contenido
+                    que se añade. <code>::first-letter</code>, <code>::first-line</code>, <code>::selection</code>,
+                    <code>::before</code>, <code>::after</code>.
+                </li>
+            </ul>
+
+            <h3>Un texto de prueba</h3>
+            <p>Para ver los efectos, usaremos un cuento breve. Cada efecto lo aplica el CSS que hay debajo:</p>
+            <article class="cuento">
+                <h4>La lámpara olvidada</h4>
+                <p>Cuando Inés abrió el desván de su abuela, encontró una lámpara cubierta de polvo. La frotó sin
+                    pensar, solo para ver si brillaba, y el aire de la habitación se volvió tibio y dorado.</p>
+                <p>De la lámpara salió un humo azul que se enroscó en el techo. Una voz suave, con acento de lugares
+                    lejanos, le dijo que podía pedir tres deseos, aunque advirtió que los deseos grandes pesan más de lo
+                    que parecen.</p>
+                <p>Inés pensó durante una tarde entera. Pidió primero que su abuela volviera a recordar las canciones de
+                    su infancia, y la casa se llenó de música antigua que nadie había oído en años.</p>
+                <p>El segundo deseo lo guardó para otro día, y el tercero se lo regaló a la propia lámpara: le pidió que
+                    descansara. Desde entonces, cada tarde de lluvia, un hilo de humo azul sale por la ventana del
+                    desván.</p>
+            </article>
+
+            <h3>::first-letter y ::first-line</h3>
+            <pre class="codigo"><code>.cuento p:first-of-type::first-letter {
+    float: left;
+    font-size: 5rem;
+    line-height: 1;
+    padding-right: .8rem;
+    color: #534AB7;
+}
+.cuento p:first-of-type::first-line {
+    font-weight: bold;
+}</code></pre>
+            <ul>
+                <li><code>::first-letter</code> da estilo solo a la primera letra: así se hace la letra capital (la
+                    inicial grande) de los libros.</li>
+                <li><code>::first-line</code> estila la primera línea, sea cual sea su longitud. Si cambias el ancho de
+                    la ventana, el texto en negrita cambia con ella.</li>
+                <li><code>p:first-of-type</code> limita el efecto al primer párrafo del cuento.</li>
+            </ul>
+
+            <h3>::selection</h3>
+            <pre class="codigo"><code>.cuento ::selection {
+    background-color: #534AB7;
+    color: white;
+}</code></pre>
+            <p>Selecciona con el ratón cualquier texto del cuento: se pintará con tus colores. Solo se pueden cambiar el
+                color de texto, el fondo y poco más.</p>
+
+            <h3>text-transform</h3>
+            <pre class="codigo"><code>text-transform: uppercase;    /* MAYÚSCULAS */
+text-transform: lowercase;    /* minúsculas */
+text-transform: capitalize;   /* Primera Letra De Cada Palabra */</code></pre>
+            <p class="mayus">el texto original está escrito en minúsculas</p>
+            <p class="minus">EL TEXTO ORIGINAL ESTÁ ESCRITO EN MAYÚSCULAS</p>
+            <p class="capital">cada palabra empieza por mayúscula</p>
+            <p>El HTML no cambia: solo se transforma la forma en que se muestra. Para el lector de pantalla, el texto
+                sigue como estaba escrito.</p>
+
+            <h3>::before y ::after</h3>
+            <pre class="codigo"><code>.nota::before {
+    content: "Nota: ";
+    font-weight: bold;
+    color: #534AB7;
+}
+a.externo::after {
+    content: " ↗";
+}</code></pre>
+            <p class="nota">estas dos palabras llevan delante un texto añadido por CSS.</p>
+            <p>Visita <a class="externo" href="https://developer.mozilla.org" target="_blank"
+                    rel="noopener noreferrer">MDN Web Docs</a>.</p>
+            <ul>
+                <li><code>::before</code> añade contenido <strong>antes</strong> del contenido del elemento, y
+                    <code>::after</code> <strong>después</strong>. En los apuntes aparecen intercambiados.
+                </li>
+                <li>Sin la propiedad <code>content</code> no se ve nada. Si no quieres texto, escribe
+                    <code>content: ""</code>.
+                </li>
+                <li>Se usan mucho para adornos: iconos, comillas, subrayados animados.</li>
+            </ul>
+            <div class="aviso error">
+                <strong>Error común:</strong> usar <code>::before</code> o <code>::after</code> para añadir texto
+                importante. Ese texto no existe en el HTML, y los buscadores y algunos lectores de pantalla no lo ven.
+                Úsalos solo para decoración.
+            </div>
+
+            <h3>Columnas de texto</h3>
+            <pre class="codigo"><code>.texto-cols {
+    column-count: 2;                    /* nº de columnas */
+    column-gap: 3rem;                   /* espacio entre ellas */
+    column-rule: 1px solid #B4B2A9;     /* línea entre columnas */
+}</code></pre>
+            <div class="texto-cols">
+                <p>Cuando Inés abrió el desván de su abuela, encontró una lámpara cubierta de polvo. La frotó sin
+                    pensar, solo para ver si brillaba, y el aire de la habitación se volvió tibio y dorado.</p>
+                <p>De la lámpara salió un humo azul que se enroscó en el techo. Una voz suave le dijo que podía pedir
+                    tres deseos, aunque advirtió que los deseos grandes pesan más de lo que parecen.</p>
+                <p>Inés pensó durante una tarde entera. Pidió primero que su abuela volviera a recordar las canciones de
+                    su infancia, y la casa se llenó de música antigua.</p>
+                <p>El segundo deseo lo guardó para otro día, y el tercero se lo regaló a la propia lámpara: le pidió que
+                    descansara.</p>
+            </div>
+            <ul>
+                <li><code>column-count</code> fija cuántas columnas quieres, y el navegador reparte el texto.</li>
+                <li><code>column-width</code> es la alternativa: dices el ancho ideal y el navegador decide cuántas
+                    caben.</li>
+                <li><code>column-rule</code> dibuja una línea fina entre columnas.</li>
+                <li>Para evitar que un párrafo se parta entre dos columnas, usa <code>break-inside: avoid;</code>.</li>
+            </ul>
+            <div class="aviso truco">
+                <strong>Truco:</strong> en el móvil, las columnas hacen leer hacia abajo y volver arriba, lo cual es
+                incómodo. Por eso en el CSS de esta lección pasan a una sola columna con una media query.
+            </div>
+
+            <div class="paginacion">
+                <a href="17-fondos.html" class="boton">Anterior</a>
+                <a href="#" class="boton primario">Siguiente</a>
+            </div>
+        </main>
+    </div>
+
+</body>
+
+</html>
