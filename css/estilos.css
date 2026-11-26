@@ -7,6 +7,7 @@
 /* Estilos generales */
 html { /* En html hace que 1rem sea 10px, y 1.6rem en body deja el texto en 16px */
     font-size: 62.5%;
+    scroll-behavior: smooth; /* Desplazamiento suave */
 }
 
 body {
@@ -1092,6 +1093,8 @@ a.externo::after {
     margin-bottom: 1rem;
 }
 
+/*
+
 /* Media queries - diseño responsive */
 @media (max-width: 700px) { /* Estas reglas solo se aplican cuando la ventana mide 700px o menos de ancho.
 Van al final por la cascada: si dos reglas tienen la misma especificidad, gana la última. Si la pones antes de .contenedor, no tendría efecto.
@@ -1144,6 +1147,10 @@ En media queries usa px. El rem allí no depende de nuestro 62.5%, sino del tama
 }
 
 @media (prefers-reduced-motion: reduce) { /* Desactiva la animación a quien lo tenga configurado en su sistema, por accesibilidad */
+    html {
+        scroll-behavior: auto;
+    }
+    
     .contenido {
         animation: none;
     }
