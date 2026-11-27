@@ -1,0 +1,147 @@
+<!DOCTYPE html> <!--Va siempre primero y declara que es HTML5.-->
+<html lang="es"> <!--Indica el idioma de la página-->
+
+<head>
+    <meta charset="UTF-8"> <!--Hace que se vean bien las tildes, la ñ, emojis, etc-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Curso gratuito para aprender HTML5 y CSS3 desde cero, con ejemplos y 22 lecciones.">
+    <!--"viewport" hace que la web se adapte al móvil-->
+    <title>Contacto</title>
+    <link rel="stylesheet" href="css/estilos.css"> <!--Enlaza el CSS-->
+    <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+    <script defer src="js/main.js"></script>
+    <!--Enlaza el JavaScript, ponemos defer para que cargue despues del contenido de la página y no hay errores-->
+</head>
+
+<body data-leccion="1">
+
+    <header class="cabecera"> <!--Indica que es la cabecera de la página-->
+        <div class="fila"> <!--Agrupa el título y la etiqueta para poder ponerlos en la misma línea-->
+            <a href="index.html"><img class="logo" class="logo-enlace" src="/img/logo.svg"
+                    alt="Logotipo de Aprende HTML y CSS"></a>
+            <h1>Aprende HTML y CSS</h1>
+            <span class="etiqueta">Lección 1 de 22</span>
+        </div>
+        <div class="progreso">
+            <!--.progreso es el carril y .barra es la parte rellena. La barra va dentro del carril, y su ancho dirá cuánto llevas del curso-->
+            <div class="barra"></div>
+        </div>
+    </header>
+
+    <div class="contenedor">
+        <nav class="menu" aria-label="Lecciones">
+            <!--<nav> es la etiqueta semántica para la navegación. aria-label ayuda a los lectores de pantalla a saber de qué menú se trata-->
+            <h2>Bloque 1 · Primeros pasos</h2>
+            <ul> <!--Los enlaces van dentro de una lista ul > li > a. Es la estructura estándar de un menú-->
+                <li><a href="index.html">1. Qué es HTML</a></li>
+                <li><a href="lecciones/02-etiquetas-basicas.html">2. Etiquetas básicas</a></li>
+                <li><a href="lecciones/03-css-hojas-de-estilo.html">3. CSS: hojas de estilo</a></li>
+                <li><a href="lecciones/04-enlaces-imagenes.html">4. Enlaces e imágenes</a></li>
+            </ul>
+            <h2>Bloque 2 · Maquetación</h2>
+            <ul>
+                <li><a href="/lecciones/05-cajas-flotantes.html">5. Cajas flotantes</a></li>
+                <li><a href="/lecciones/06-menus.html">6. Menús</a></li>
+                <li><a href="/lecciones/07-listas.html">7. Listas</a></li>
+                <li><a href="/lecciones/08-galeria-efectos.html">8. Galería, efectos y favicon</a></li>
+                <li><a href="/lecciones/09-display-plantilla.html">9. Display y plantilla semántica</a></li>
+                <li><a href="/lecciones/10-unidades-rem.html">10. Unidades REM</a></li>
+            </ul>
+            <h2>Bloque 3 · Diseño y multimedia</h2>
+            <ul>
+                <li><a href="/lecciones/11-video-audio.html">11. Vídeo, audio e iframe</a></li>
+                <li><a href="/lecciones/12-fuentes-texto.html">12. Fuentes de texto</a></li>
+                <li><a href="/lecciones/13-sombras-degradados.html">13. Sombras, degradados y cursores</a></li>
+                <li><a href="/lecciones/14-carrusel.html">14. Carrusel de imágenes</a></li>
+            </ul>
+            <h2>Bloque 4 · Datos y formularios</h2>
+            <ul>
+                <li><a href="/lecciones/15-tablas.html">15. Tablas</a></li>
+                <li><a href="/lecciones/16-formularios.html">16. Formularios</a></li>
+            </ul>
+            <h2>Bloque 5 · Efectos y responsive</h2>
+            <ul>
+                <li><a href="/lecciones/17-fondos.html">17. Imagen y vídeo de fondo</a></li>
+                <li><a href="/lecciones/18-pseudoclases-columnas.html">18. Pseudoclases y columnas</a></li>
+                <li><a href="/lecciones/19-one-page-scroll.html">19. One page scroll</a></li>
+                <li><a href="/lecciones/20-media-queries.html">20. Media queries</a></li>
+                <li><a href="/lecciones/21-dom-javascript.html">21. DOM con JavaScript</a></li>
+                <li><a href="/lecciones/22-animaciones.html">22. Animaciones keyframes</a></li>
+            </ul>
+        </nav>
+
+        <main class="contenido">
+            <h2>Contacto</h2>
+            <p>Este curso es un proyecto personal para aprender y enseñar desarrollo web. Si tienes una duda, has
+                encontrado un error o quieres comentar algo, escríbeme.</p>
+
+            <h3>Sobre el autor</h3>
+            <p>Me llamo Javier Carrillo Pérez y actualmente estoy cursando el grado medio de Sistemas Microinformáticos y Redes.
+            </p>
+
+            <div class="contacto-grid">
+                <section>
+                    <h3>Datos de contacto</h3>
+                    <ul>
+                        <li>Correo: <a href="mailto:tu@correo.com">95javicarrillo@gmail.com</a></li>
+                        <li>Teléfono: <a href="tel:+34666224709">+34 666 22 47 09</a></li>
+                        <li>Redes
+                            <ul>
+                                <li>GitHub: <a href="https://github.com/carvidev" target="_blank"
+                                        rel="noopener noreferrer">carvidev</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h3>Escríbeme</h3>
+                    <form class="formulario" id="form-contacto">
+                        <label for="c-nombre">Nombre</label>
+                        <input type="text" id="c-nombre" name="nombre" placeholder="Tu nombre" required>
+
+                        <label for="c-email">Correo electrónico</label>
+                        <input type="email" id="c-email" name="email" placeholder="tu@correo.com" required>
+
+                        <label for="c-tipo">Motivo</label>
+                        <select id="c-tipo" name="tipo">
+                            <option value="duda">Tengo una duda</option>
+                            <option value="error">He encontrado un error</option>
+                            <option value="otro">Otro motivo</option>
+                        </select>
+
+                        <label for="c-mensaje">Mensaje</label>
+                        <textarea id="c-mensaje" name="mensaje" rows="5" placeholder="Escribe tu mensaje"
+                            required></textarea>
+
+                        <div class="f-fila">
+                            <input type="checkbox" id="c-acepto" name="acepto" required>
+                            <label for="c-acepto">Acepto que se use mi mensaje para responderme</label>
+                        </div>
+
+                        <div class="f-botones">
+                            <button type="submit">Enviar</button>
+                            <button type="reset">Borrar</button>
+                        </div>
+                        <p class="contacto-estado" id="contacto-estado" aria-live="polite"></p>
+                    </form>
+                </section>
+            </div>
+
+            <h3>Dónde estoy</h3>
+            <div class="video-responsive">
+                <iframe src="https://www.google.com/maps?q=TU+LOCALIDAD&output=embed"
+                    title="Mapa de Google con mi localidad" loading="lazy"></iframe>
+            </div>
+        </main>
+    </div>
+
+    <footer class="pie">
+        <img src="/img/logo-pie.svg" alt="Logotipo HTML+CSS">
+        <p>Aprende HTML y CSS. Curso hecho con HTML5, CSS3 y JavaScript.</p>
+        <a class="pie-enlace" href="index.html">Índice</a>
+    </footer>
+</body>
+
+</html>

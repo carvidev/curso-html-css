@@ -8,7 +8,7 @@
     <!--"viewport" hace que la web se adapte al móvil-->
     <title>Aprende HTML y CSS</title>
     <link rel="stylesheet" href="css/estilos.css"> <!--Enlaza el CSS-->
-    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="img/logo.svg" type="image/svg+xml">
     <script defer src="js/main.js"></script>
     <!--Enlaza el JavaScript, ponemos defer para que cargue despues del contenido de la página y no hay errores-->
 </head>
@@ -17,6 +17,7 @@
 
     <header class="cabecera"> <!--Indica que es la cabecera de la página-->
         <div class="fila"> <!--Agrupa el título y la etiqueta para poder ponerlos en la misma línea-->
+            <a href="index.html"><img class="logo" class="logo-enlace" src="/img/logo.svg" alt="Logotipo de Aprende HTML y CSS"></a>
             <h1>Aprende HTML y CSS</h1>
             <span class="etiqueta">Lección 1 de 22</span>
         </div>
@@ -178,7 +179,12 @@
             </div>
         </main>
     </div>
-
+    
+    <footer class="pie">
+        <img src="/img/logo-pie.svg" alt="Logotipo HTML+CSS">
+        <p>Aprende HTML y CSS. Curso hecho con HTML5, CSS3 y JavaScript.</p>
+        <a class="pie-enlace" href="contacto.html">Contacto</a>
+    </footer>
 </body>
 
 </html>

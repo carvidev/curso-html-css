@@ -1,3 +1,10 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Poppins:wght@600&display=swap');
+
+/*
+    Proyecto Web
+    Javier Carrillo Pérez
+*/
+
 /* Estilos globales */
 * { /* Reinicia los márgenes y hace que el ancho incluya el borde */
     margin: 0;
@@ -11,8 +18,26 @@ html { /* En html hace que 1rem sea 10px, y 1.6rem en body deja el texto en 16px
 }
 
 body {
-    font-family: system-ui, sans-serif;
+    font-family: 'Nunito', system-ui, sans-serif;
     font-size: 1.6rem;
+    cursor: url('../img/cursor.svg') 4 2, auto;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Poppins', system-ui, sans-serif;
+    font-weight: 600;
+}
+
+a,
+button,
+.boton,
+input[type="submit"],
+.tarjeta-bloque {
+    cursor: url('../img/cursor-mano.svg') 16 16, pointer;
+}
+
+.foto img {
+    cursor: url('../img/cursor-zoom.svg') 13 13, zoom-in;
 }
 
 /* Header - cabecera y barra de prograso */
@@ -31,7 +56,15 @@ body {
 }
 
 .cabecera h1 {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
     font-size: 2.8rem;
+}
+
+.logo {
+    width: 4rem;
+    height: 4rem;
 }
 
 .etiqueta {
@@ -88,15 +121,28 @@ body {
     text-decoration: none;
     border-radius: 0.6rem;
     font-size: 1.5rem;
+    transition: background-color 0.25s, padding-left 0.25s;
 }
 
 .menu a:hover { /* Cambia el fondo al pasar el ratón */
     background-color: #EEEDFE;
+    padding-left: 1.4rem;
 }
 
 .menu a.activa { /* Pinta la lección actual con el color principal */
     background-color: #534AB7;
     color: white;
+}
+
+.contenido .menu-h a,
+.contenido .menu-v a,
+.contenido .menu-flex a,
+.contenido .menu-grid a {
+    transition: background-color 0.3s, color 0.3s, transform 0.3s;
+}
+
+.contenido .menu-grid a:hover {
+    transform: translateY(-0.3rem);
 }
 
 /* Main o contenido principal */
@@ -121,6 +167,37 @@ body {
 .contenido p {
     font-size: 1.7rem;
     line-height: 1.6;
+}
+
+/* Pie de página */
+.pie {
+    background-color: #26215C;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.6rem;
+    padding: 2.4rem 3.2rem;
+}
+
+.pie img {
+    height: 4rem;
+    width: auto;
+}
+
+.pie p {
+    font-size: 1.4rem;
+    color: #CECBF6;
+}
+
+.pie-enlace {
+    color: #CECBF6;
+    font-size: 1.4rem;
+}
+
+.pie-enlace:hover {
+    color: white;
 }
 
 /* Contenido de la lección */
@@ -1398,6 +1475,53 @@ a.externo::after {
 
 .an-item:nth-child(2) { animation-delay: 0.2s; }
 .an-item:nth-child(3) { animation-delay: 0.4s; }
+
+/* Contacto */
+.contacto-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(28rem, 1fr));
+    gap: 2.4rem;
+    margin: 2rem 0;
+}
+
+.f-botones {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.formulario button {
+    min-height: 4.4rem;
+    padding: 0 2.4rem;
+    border: 1px solid #534AB7;
+    border-radius: 0.8rem;
+    background-color: #534AB7;
+    color: white;
+    font-size: 1.6rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.formulario button:hover {
+    background-color: #3C3489;
+}
+
+.formulario button[type="reset"] {
+    background-color: white;
+    color: #2C2C2A;
+    border-color: #B4B2A9;
+}
+
+.formulario button[type="reset"]:hover {
+    background-color: #EEEDFE;
+}
+
+.contacto-estado {
+    min-height: 2.4rem;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #085041;
+}
 
 /* Media queries - diseño responsive */
 @media (max-width: 700px) { /* Estas reglas solo se aplican cuando la ventana mide 700px o menos de ancho.
