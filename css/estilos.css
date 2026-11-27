@@ -236,6 +236,45 @@ body {
 .contenido {
     animation: aparecer 0.5s ease-out; /* Aplica esa animación al contenido: nombre, duración y curva. ease-out empieza rápido y frena al final */
 }
+/* Índice - Portada */
+.portada-bloques {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr));
+    gap: 1.6rem;
+    margin: 2.4rem 0;
+}
+
+.tarjeta-bloque {
+    background-color: #F1EFE8;
+    border-radius: 0.8rem;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    transition: transform 0.2s;
+}
+
+.tarjeta-bloque:hover {
+    transform:  translateY(-0.4rem);
+}
+
+.contenido .tarjeta-bloque h3 {
+    margin: 0;
+    font-size: 1.4rem;
+    color: #5F5E5A;
+    font-weight: normal;
+}
+
+.tarjeta-sub {
+    font-size: 2rem !important;
+    font-weight: bold;
+    color: #26215C;
+}
+
+.tarjeta-bloque a {
+    margin-top: auto;
+    font-size: 1.5rem;
+}
 
 /* Imágenes */
 .contenido figure {
@@ -266,7 +305,7 @@ body {
     color: white;
 }
 
-/* Estilos cjas flotantes */
+/* Estilos cajas flotantes */
 .izquierda { float: left; }
 .derecha { float: right; }
 .limpiar { overflow: hidden; }

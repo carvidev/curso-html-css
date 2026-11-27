@@ -53,16 +53,16 @@
             <h2>Bloque 4 · Datos y formularios</h2>
             <ul>
                 <li><a href="15-tablas.html">15. Tablas</a></li>
-                <li><a href="#">16. Formularios</a></li>
+                <li><a href="16-formularios.html">16. Formularios</a></li>
             </ul>
             <h2>Bloque 5 · Efectos y responsive</h2>
             <ul>
-                <li><a href="#">17. Imagen y vídeo de fondo</a></li>
-                <li><a href="#">18. Pseudoclases y columnas</a></li>
-                <li><a href="#">19. One page scroll</a></li>
-                <li><a href="#">20. Media queries</a></li>
-                <li><a href="#">21. DOM con JavaScript</a></li>
-                <li><a href="#">22. Animaciones keyframes</a></li>
+                <li><a href="17-fondos.html">17. Imagen y vídeo de fondo</a></li>
+                <li><a href="18-pseudoclases-columnas.html">18. Pseudoclases y columnas</a></li>
+                <li><a href="19-one-page-scroll.html">19. One page scroll</a></li>
+                <li><a href="20-media-queries.html">20. Media queries</a></li>
+                <li><a href="21-dom-javascript.html">21. DOM con JavaScript</a></li>
+                <li><a href="22-animaciones.html">22. Animaciones keyframes</a></li>
             </ul>
         </nav>
 
@@ -102,7 +102,8 @@ const todos   = document.querySelectorAll('.menu a');   // todos (lista)</code><
             <ul>
                 <li><code>getElementById</code> busca por <code>id</code> (sin <code>#</code>).</li>
                 <li><code>querySelector</code> acepta cualquier selector de CSS, y devuelve el primero.
-                    <code>querySelectorAll</code> devuelve todos.</li>
+                    <code>querySelectorAll</code> devuelve todos.
+                </li>
                 <li>Si no encuentra nada, devuelven <code>null</code> (o una lista vacía).</li>
             </ul>
 
@@ -126,7 +127,8 @@ document.getElementById('dom-ocultar').addEventListener('click', ocultar);</code
 
             <h3>3. Eventos</h3>
             <p>Un evento es algo que ocurre en la página: un clic, pasar el ratón, pulsar una tecla. Se «escucha» con
-                <code>addEventListener</code>:</p>
+                <code>addEventListener</code>:
+            </p>
             <pre class="codigo"><code>elemento.addEventListener('click', funcion);
 elemento.addEventListener('mouseover', funcion);   // el ratón entra
 elemento.addEventListener('mouseout', funcion);    // el ratón sale</code></pre>
@@ -167,7 +169,8 @@ caja.classList.toggle('activa');    // la pone si no está, la quita si está</c
             </div>
             <p>Es mejor cambiar <strong>clases</strong> que estilos sueltos: el aspecto queda definido en el CSS y
                 JavaScript solo decide cuándo aplicarlo. Es lo que hace <code>main.js</code> con la clase
-                <code>activa</code> del menú.</p>
+                <code>activa</code> del menú.
+            </p>
 
             <h3>6. Crear elementos nuevos</h3>
             <pre class="codigo"><code>const li = document.createElement('li');   // crea la etiqueta

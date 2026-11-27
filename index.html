@@ -1,13 +1,18 @@
 <!DOCTYPE html> <!--Va siempre primero y declara que es HTML5.-->
 <html lang="es"> <!--Indica el idioma de la página-->
+
 <head>
     <meta charset="UTF-8"> <!--Hace que se vean bien las tildes, la ñ, emojis, etc-->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!--"viewport" hace que la web se adapte al móvil-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Curso gratuito para aprender HTML5 y CSS3 desde cero, con ejemplos y 22 lecciones.">
+    <!--"viewport" hace que la web se adapte al móvil-->
     <title>Aprende HTML y CSS</title>
     <link rel="stylesheet" href="css/estilos.css"> <!--Enlaza el CSS-->
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-    <script defer src="js/main.js"></script> <!--Enlaza el JavaScript, ponemos defer para que cargue despues del contenido de la página y no hay errores-->
+    <script defer src="js/main.js"></script>
+    <!--Enlaza el JavaScript, ponemos defer para que cargue despues del contenido de la página y no hay errores-->
 </head>
+
 <body data-leccion="1">
 
     <header class="cabecera"> <!--Indica que es la cabecera de la página-->
@@ -15,13 +20,15 @@
             <h1>Aprende HTML y CSS</h1>
             <span class="etiqueta">Lección 1 de 22</span>
         </div>
-        <div class="progreso"> <!--.progreso es el carril y .barra es la parte rellena. La barra va dentro del carril, y su ancho dirá cuánto llevas del curso-->
+        <div class="progreso">
+            <!--.progreso es el carril y .barra es la parte rellena. La barra va dentro del carril, y su ancho dirá cuánto llevas del curso-->
             <div class="barra"></div>
         </div>
     </header>
 
     <div class="contenedor">
-       <nav class="menu" aria-label="Lecciones"> <!--<nav> es la etiqueta semántica para la navegación. aria-label ayuda a los lectores de pantalla a saber de qué menú se trata-->
+        <nav class="menu" aria-label="Lecciones">
+            <!--<nav> es la etiqueta semántica para la navegación. aria-label ayuda a los lectores de pantalla a saber de qué menú se trata-->
             <h2>Bloque 1 · Primeros pasos</h2>
             <ul> <!--Los enlaces van dentro de una lista ul > li > a. Es la estructura estándar de un menú-->
                 <li><a href="index.html">1. Qué es HTML</a></li>
@@ -62,41 +69,116 @@
         </nav>
 
         <main class="contenido">
-            <h2>Qué es HTML</h2>
-            <p>HTML son las siglas de Hyper Text Markup Language. Es el lenguaje con el que se escriben las páginas web.</p>
+            <h2>Bienvenido al curso</h2>
+            <p>Este curso te enseña a crear páginas web desde cero con HTML5 y CSS3, paso a paso y con ejemplos que
+                puedes ver funcionando. Son 22 lecciones, agrupadas en cinco bloques.</p>
 
+            <div class="portada-bloques">
+                <section class="tarjeta-bloque">
+                    <h3>Bloque 1</h3>
+                    <p class="tarjeta-sub">Primeros pasos</p>
+                    <p>Etiquetas, hojas de estilo, enlaces e imágenes.</p>
+                    <a href="lecciones/02-etiquetas-basicas.html">Empezar el bloque</a>
+                </section>
+                <section class="tarjeta-bloque">
+                    <h3>Bloque 2</h3>
+                    <p class="tarjeta-sub">Maquetación</p>
+                    <p>Cajas, menús, listas, galerías y estructura de página.</p>
+                    <a href="lecciones/05-cajas-flotantes.html">Empezar el bloque</a>
+                </section>
+                <section class="tarjeta-bloque">
+                    <h3>Bloque 3</h3>
+                    <p class="tarjeta-sub">Diseño y multimedia</p>
+                    <p>Vídeo, audio, tipografías, sombras, degradados y carrusel.</p>
+                    <a href="lecciones/11-video-audio.html">Empezar el bloque</a>
+                </section>
+                <section class="tarjeta-bloque">
+                    <h3>Bloque 4</h3>
+                    <p class="tarjeta-sub">Datos y formularios</p>
+                    <p>Tablas y formularios completos.</p>
+                    <a href="lecciones/15-tablas.html">Empezar el bloque</a>
+                </section>
+                <section class="tarjeta-bloque">
+                    <h3>Bloque 5</h3>
+                    <p class="tarjeta-sub">Efectos y responsive</p>
+                    <p>Fondos, pseudoclases, scroll, media queries, DOM y animaciones.</p>
+                    <a href="lecciones/17-fondos.html">Empezar el bloque</a>
+                </section>
+            </div>
+
+            <h3>Lección 1: qué es HTML</h3>
+            <p>HTML son las siglas de <abbr title="Hyper Text Markup Language">Hyper Text Markup Language</abbr>, el
+                lenguaje de marcado de hipertexto. Con él se escribe la estructura de las páginas web: textos, imágenes,
+                sonidos y enlaces a otras páginas.</p>
+            <p>Tu navegador (el cliente) pide una página a un servidor a través de internet. El servidor envía el HTML,
+                y el navegador lo interpreta y lo dibuja.</p>
+
+            <h3>Tu primera página</h3>
+            <p>Puedes escribir HTML en cualquier editor de texto. Guarda el fichero con extensión <code>.html</code> y
+                sin espacios ni tildes en el nombre.</p>
             <div class="columnas">
                 <div>
                     <p class="rotulo">Código HTML</p>
-                    <!--<pre> respeta los saltos de línea y los espacios tal como los escribes,
-                    <code> indica que es código-->
-                    <pre class="codigo"><code>&lt;h1&gt;Hola mundo&lt;/h1&gt;
-&lt;p&gt;Mi primera página&lt;/p&gt;</code></pre>
-<!--&lt; y &gt;. Son caracteres especiales(< y >). Si escribes <h1> a pelo dentro del bloque, el navegador lo interpreta como una etiqueta real en vez de mostrarlo como texto-->
+                    <pre class="codigo"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Mi primera web&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Bienvenid@ a mi web&lt;/h1&gt;
+    &lt;p&gt;Estamos en la introducción.&lt;/p&gt;
+    &lt;hr&gt;
+    &lt;h3&gt;Esto es un subtítulo&lt;/h3&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
                 </div>
                 <div>
                     <p class="rotulo">Resultado</p>
                     <div class="resultado">
-                        <h1>Hola mundo</h1>
-                        <p>Mi primera página</p>
+                        <h1>Bienvenid@ a mi web</h1>
+                        <p>Estamos en la introducción.</p>
+                        <hr>
+                        <h3>Esto es un subtítulo</h3>
                     </div>
                 </div>
             </div>
 
+            <h3>Las partes de la página</h3>
+            <ul>
+                <li><code>&lt;!DOCTYPE html&gt;</code> declara que es un documento HTML5. Siempre va en la primera
+                    línea.</li>
+                <li><code>&lt;html&gt;</code> envuelve todo. Su atributo <code>lang</code> indica el idioma.</li>
+                <li><code>&lt;head&gt;</code> guarda información sobre la página que no se ve: título, codificación,
+                    estilos.</li>
+                <li><code>&lt;body&gt;</code> guarda lo que se ve en pantalla.</li>
+            </ul>
+            <p>Las versiones antiguas de HTML usaban un <code>DOCTYPE</code> larguísimo. Hoy basta con la forma corta de
+                arriba.</p>
+
+            <h3>Organización de ficheros</h3>
+            <pre class="codigo"><code>mi-sitio/
+├── index.html     ← la página principal
+├── css/           ← hojas de estilo
+├── js/            ← scripts
+├── img/           ← imágenes
+└── lecciones/     ← el resto de páginas</code></pre>
             <div class="aviso truco">
-                <strong>Truco:</strong> en VS Code escribe <code>!</code> y pulsa Tab para generar la plantilla base.
+                <strong>Truco:</strong> la página de inicio de una web se llama siempre <code>index.html</code>. Los
+                servidores la buscan por ese nombre cuando entras en una dirección sin indicar fichero.
             </div>
             <div class="aviso error">
-                <strong>Error común:</strong> olvidar cerrar una etiqueta. Cada <code>&lt;p&gt;</code> necesita su <code>&lt;/p&gt;</code>.
+                <strong>Error común:</strong> usar espacios, tildes o mayúsculas en los nombres de fichero.
+                <code>Mi Página.html</code> puede funcionar en tu ordenador y fallar al publicarla. Usa minúsculas y
+                guiones: <code>mi-pagina.html</code>.
             </div>
 
             <div class="paginacion">
-                <!--Son enlaces a y no button, porque navegan a otra página un button es para acciones-->
-                <a href="lecciones/02-etiquetas-basicas.html" class="boton primario">Siguiente</a>
-                <!--Esta es la primera lección, así que solo lleva "Siguiente", en las lecciones intermedias añadiremos también <a href="#" class="boton">Anterior</a> para poder ir atrás-->
+                <a href="lecciones/etiquetas-basicas.html" class="boton primario">Siguiente</a>
             </div>
         </main>
     </div>
 
 </body>
+
 </html>
