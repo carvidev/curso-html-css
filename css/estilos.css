@@ -1012,6 +1012,7 @@ body {
     padding: 1.6rem;
 }
 
+/* Pseudoclases y columnas */
 #unico {
     color: #534AB7;
 }
@@ -1093,7 +1094,271 @@ a.externo::after {
     margin-bottom: 1rem;
 }
 
-/*
+/* Lección Media queries */
+.mq-nav {
+    display: grid;
+    grid-auto-flow: column;
+    text-align: center;
+    border-radius: 0.8rem;
+    overflow: hidden;
+    margin: 1.6rem 0;
+}
+
+.contenido .mq-nav a {
+    color: white;
+    text-decoration: none;
+}
+
+.contenido .mq-nav a:hover {
+    background-color: #3C3489;
+}
+
+.mq-estado {
+    font-size: 1.4rem;
+    color: #5F5EA5;
+    margin-bottom: 1.6rem;
+}
+
+/* Pantalla grande */
+@media (min-width: 600px) {
+    .mq-nav {
+        font-size: 2.4rem;
+    }
+
+    .contenido .mq-nav a {
+        padding: 2.5rem;
+        background-color: #534AB7;
+    }
+
+    .mq-estado::after {
+        content: "Ancho de 600px o más: menú grande, en fila, color morado.";
+    }
+}
+
+/* Pantalla mediana */
+@media (min-width: 400px) and (max-width:599px) {
+    .mq-nav {
+        font-size: 1.8rem;
+        background-color: #D3D1C7;
+    }
+
+    .contenido .mq-nav a {
+        padding: 1.5rem;
+        color: #2C2C2A;
+    }
+
+    .mq-estado::after {
+        content: "Entre 400px y 599px: menú mediano, en fila, color gris.";
+    }
+}
+
+/* Pantalla pequeña */
+@media (max-width: 399px) {
+    .mq-nav {
+        grid-auto-flow: row;
+        font-size: 1.4rem;
+        background-color: #5DCAA5;
+    }
+
+    .contenido .mq-nav a {
+        padding: 1.2rem;
+        color:#04342C;
+    }
+
+    .mq-estado::after {
+        content: "Menos de 400px: menú apilado, color verde.";
+    }
+}
+
+/* DOM con JavaScript */
+.dom-demo {
+    background-color: #F1EFE8;
+    border-radius: 0.8rem;
+    padding: 2rem;
+    margin: 1.6rem 0;
+}
+
+.dom-botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+}
+
+.dom-boton {
+    min-height: 4.4rem;
+    padding: 0 2rem;
+    border: 0;
+    border-radius: 0.6rem;
+    background-color: #534AB7;
+    color: white;
+    font-size: 1.6rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.dom-boton:hover {
+    background-color: #3C3489;
+}
+
+.dom-entrada {
+    min-height: 4.4rem;
+    padding: 0 1.2rem;
+    border: 1px solid #B4B2A9;
+    border-radius: 0.6rem;
+    font-size: 1.6rem;
+    flex: 1;
+    min-width: 14rem;
+}
+
+.dom-img { /* ahora esta con display: none para que la imagen esté oculta, el JavaScript la muestra poniendo display: block en línea, que tiene más prioridad que el CSS */
+    display: none;
+    max-width: 100%;
+    width: 32rem;
+    margin-top: 1.6rem;
+    border-radius: 0.8rem;
+}
+
+.dom-zona {
+    padding: 2rem;
+    background-color: #CECBF6;
+    color: #26215C;
+    border-radius: 0.6rem;
+    text-align: center;
+    font-size: 1.6rem;
+}
+
+.dom-cuenta {
+    margin-left: 1.2rem;
+    font-size: 1.8rem;
+}
+
+.dom-caja {
+    padding: 2rem;
+    margin-bottom: 1.2rem;
+    border-radius: 0.6rem;
+    background-color: #EEEDFE;
+    color: #26215C;
+    border: 2px solid transparent;
+    font-size: 1.6rem;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.dom-caja.activa {
+    background-color: #1D9E75;
+    color: white;
+    transform: scale(1.03);
+}
+
+#dom-lista {
+    margin-top: 1.2rem;
+}
+
+.dom-pista {
+    font-size: 1.5rem;
+    color: #5F5E5A;
+    margin-bottom: 1rem;
+}
+
+.dom-mensaje {
+    min-height: 2.4rem;
+    margin: 1.2rem 0 0.4rem;
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #3C3489;
+}
+
+/* Animaciones keyframes */
+.an-escena {
+    background-color: #F1EFE8;
+    border-radius: 0.8rem;
+    padding: 2.4rem;
+    margin: 1.6rem 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.an-alta {
+    height: 14rem;
+    align-items: flex-end;
+}
+
+.an-caja {
+    width: 8rem;
+    height: 8rem;
+    display: grid;
+    place-items: center;
+    background-color: #534AB7;
+    color: white;
+    border-radius: 1rem;
+    font-size: 1.4rem;
+}
+
+@keyframes gira {
+    0% { transform: rotate(0); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes pulso {
+    from { transform: translateY(0); }
+    to { transform: translateY(-4rem); }
+}
+
+@keyframes rebote {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4rem); }
+}
+
+@keyframes carga {
+    0% { width: 0; }
+    100% { width: 100%; }
+}
+
+@keyframes entrar {
+    from { opacity: 0; transform: translateX(-3rem); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.an-gira { animation: gira 3s linear infinite; }
+.an-pulso { animation: pulso 1.2s ease-in-out infinite alternate; }
+.an-rebote { animation: rebote 1s ease-in-out infinite; }
+.an-pausa { animation-duration: 4s; }
+.an-pausa:hover { animation-play-state: paused; }
+
+.an-pista {
+    height: 1.6rem;
+    background-color: #D3D1C7;
+    border-radius: 0.8rem;
+    overflow: hidden;
+    margin: 1.6rem 0;
+}
+
+.an-carga {
+    height: 100%;
+    background-color: #1D9E75;
+    border-radius: 0.8rem;
+    animation: carga 2.5s ease-in-out infinite;
+}
+
+.an-lista {
+    list-style: none;
+    padding: 0;
+    margin: 1.6rem 0;
+}
+
+.an-item {
+    background-color: #EEEDFE;
+    color: #26215C;
+    padding: 1.2rem 1.6rem;
+    border-radius: 0.6rem;
+    margin-bottom: 0.8rem;
+    font-size: 1.6rem;
+    animation: entrar 0.6s ease-out both;
+}
+
+.an-item:nth-child(2) { animation-delay: 0.2s; }
+.an-item:nth-child(3) { animation-delay: 0.4s; }
 
 /* Media queries - diseño responsive */
 @media (max-width: 700px) { /* Estas reglas solo se aplican cuando la ventana mide 700px o menos de ancho.
@@ -1154,4 +1419,8 @@ En media queries usa px. El rem allí no depende de nuestro 62.5%, sino del tama
     .contenido {
         animation: none;
     }
+
+    .an-gira, .an-pulso, .an-rebote, .an-carga, .an-item {
+        animation: none;
+    } /* IMPORTANTE para personas con dificultades a ver la página */
 }

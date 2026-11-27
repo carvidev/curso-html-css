@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animaciones keyframes</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+    <!--Esta página está un nivel más abajo dentro de la carpeta "lecciones" asi que para que se enlacen los estilos ponemos al principio ../-->
+    <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+    <script defer src="../js/main.js"></script>
+    <script defer src="../js/animaciones.js"></script>
+</head>
+
+<body data-leccion="22">
+
+    <header class="cabecera">
+        <div class="fila">
+            <h1>Aprende HTML y CSS</h1>
+            <span class="etiqueta">Lección 22 de 22</span>
+        </div>
+        <div class="progreso">
+            <div class="barra"></div>
+        </div>
+    </header>
+
+    <div class="contenedor">
+        <nav class="menu" aria-label="Lecciones">
+            <!--<nav> es la etiqueta semántica para la navegación. aria-label ayuda a los lectores de pantalla a saber de qué menú se trata-->
+            <h2>Bloque 1 · Primeros pasos</h2>
+            <ul> <!--Los enlaces van dentro de una lista ul > li > a. Es la estructura estándar de un menú-->
+                <li><a href="../index.html">1. Qué es HTML</a></li>
+                <li><a href="02-etiquetas-basicas.html">2. Etiquetas básicas</a></li>
+                <li><a href="03-css-hojas-de-estilo.html">3. CSS: hojas de estilo</a></li>
+                <li><a href="04-enlaces-imagenes.html">4. Enlaces e imágenes</a></li>
+            </ul>
+            <h2>Bloque 2 · Maquetación</h2>
+            <ul>
+                <li><a href="05-cajas-flotantes.html">5. Cajas flotantes</a></li>
+                <li><a href="06-menus.html">6. Menús</a></li>
+                <li><a href="07-listas.html">7. Listas</a></li>
+                <li><a href="08-galeria-efectos.html">8. Galería, efectos y favicon</a></li>
+                <li><a href="09-display-plantilla.html">9. Display y plantilla semántica</a></li>
+                <li><a href="10-unidades-rem.html">10. Unidades REM</a></li>
+            </ul>
+            <h2>Bloque 3 · Diseño y multimedia</h2>
+            <ul>
+                <li><a href="11-video-audio.html">11. Vídeo, audio e iframe</a></li>
+                <li><a href="12-fuentes-texto.html">12. Fuentes de texto</a></li>
+                <li><a href="13-sombras-degradados.html">13. Sombras, degradados y cursores</a></li>
+                <li><a href="14-carrusel.html">14. Carrusel de imágenes</a></li>
+            </ul>
+            <h2>Bloque 4 · Datos y formularios</h2>
+            <ul>
+                <li><a href="15-tablas.html">15. Tablas</a></li>
+                <li><a href="#">16. Formularios</a></li>
+            </ul>
+            <h2>Bloque 5 · Efectos y responsive</h2>
+            <ul>
+                <li><a href="#">17. Imagen y vídeo de fondo</a></li>
+                <li><a href="#">18. Pseudoclases y columnas</a></li>
+                <li><a href="#">19. One page scroll</a></li>
+                <li><a href="#">20. Media queries</a></li>
+                <li><a href="#">21. DOM con JavaScript</a></li>
+                <li><a href="#">22. Animaciones keyframes</a></li>
+            </ul>
+        </nav>
+
+        <main class="contenido">
+            <h2>Animaciones keyframes</h2>
+            <p>Una animación CSS tiene dos partes: la definición de los pasos con <code>@keyframes</code> y su
+                aplicación a un elemento con la propiedad <code>animation</code>.</p>
+
+            <h3>transition frente a animation</h3>
+            <ul>
+                <li><strong>transition</strong>: anima el paso de un estado a otro cuando algo lo provoca (un
+                    <code>:hover</code>, una clase). Solo va y vuelve.</li>
+                <li><strong>animation</strong>: se ejecuta por sí sola, puede tener muchos pasos, repetirse y cambiar de
+                    dirección.</li>
+            </ul>
+
+            <h3>Tu primera animación: girar</h3>
+            <pre class="codigo"><code>h1 { animation: gira 3s infinite; }
+
+@keyframes gira {
+    0%   { transform: rotate(0); }
+    100% { transform: rotate(360deg); }
+}</code></pre>
+            <div class="an-escena">
+                <div class="an-caja an-gira">Giro</div>
+            </div>
+            <ul>
+                <li><code>@keyframes gira</code> da nombre a la animación y define sus pasos en porcentajes del tiempo
+                    total. <code>0%</code> es el principio y <code>100%</code> el final. También puedes escribir
+                    <code>from</code> y <code>to</code>.</li>
+                <li><code>animation: gira 3s infinite</code> la aplica: nombre, duración y número de repeticiones.</li>
+                <li><code>transform: rotate()</code> gira el elemento sin mover al resto de la página.</li>
+            </ul>
+
+            <h3>Las propiedades de animation</h3>
+            <pre class="codigo"><code>animation-name: gira;
+animation-duration: 3s;
+animation-timing-function: linear;   /* ease, ease-in, ease-out, ease-in-out */
+animation-delay: 0.5s;
+animation-iteration-count: infinite; /* o un número: 3 */
+animation-direction: alternate;      /* normal, reverse, alternate */
+animation-fill-mode: both;           /* qué pasa antes y después */
+animation-play-state: paused;        /* pausar */
+
+/* La forma corta, todo en una línea: */
+animation: gira 3s linear 0.5s infinite alternate both;</code></pre>
+            <div class="aviso error">
+                <strong>Error común:</strong> en la forma corta, la primera cantidad de tiempo es la duración y la
+                segunda el retraso. Si pones <code>0.5s 3s</code>, la animación dura medio segundo y espera tres antes
+                de empezar.
+            </div>
+
+            <h3>Un latido: pulso</h3>
+            <pre class="codigo"><code>.pulso { animation: pulso 1.2s ease-in-out infinite alternate; }
+
+@keyframes pulso {
+    from { transform: scale(1); }
+    to   { transform: scale(1.2); }
+}</code></pre>
+            <div class="an-escena">
+                <div class="an-caja an-pulso">Pulso</div>
+            </div>
+            <p><code>alternate</code> hace que, al llegar al final, la animación vuelva hacia atrás en lugar de saltar
+                al inicio. Así el movimiento es continuo y natural.</p>
+
+            <h3>Varios pasos: un rebote</h3>
+            <pre class="codigo"><code>.rebote { animation: rebote 1s ease-in-out infinite; }
+
+@keyframes rebote {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-4rem); }
+}</code></pre>
+            <div class="an-escena an-alta">
+                <div class="an-caja an-rebote">Rebote</div>
+            </div>
+            <p>Puedes agrupar varios porcentajes con comas cuando comparten el mismo estilo. Aquí la caja empieza y
+                acaba abajo, y sube a la mitad. Cuantos más pasos pongas, más complejo es el movimiento.</p>
+
+            <h3>Una barra de carga</h3>
+            <pre class="codigo"><code>.carga { animation: carga 2.5s ease-in-out infinite; }
+
+@keyframes carga {
+    0%   { width: 0; }
+    100% { width: 100%; }
+}</code></pre>
+            <div class="an-pista">
+                <div class="an-carga"></div>
+            </div>
+
+            <h3>Entrada escalonada con animation-delay</h3>
+            <pre class="codigo"><code>.item { animation: entrar .6s ease-out both; }
+.item:nth-child(2) { animation-delay: .2s; }
+.item:nth-child(3) { animation-delay: .4s; }
+
+@keyframes entrar {
+    from { opacity: 0; transform: translateX(-3rem); }
+    to   { opacity: 1; transform: translateX(0); }
+}</code></pre>
+            <button type="button" class="dom-boton" id="an-repetir">Repetir entrada</button>
+            <ul class="an-lista" id="an-lista">
+                <li class="an-item">Primer elemento</li>
+                <li class="an-item">Segundo elemento</li>
+                <li class="an-item">Tercer elemento</li>
+            </ul>
+            <p>Las pseudoclases <code>:nth-child</code> de la lección 6 dan un retraso distinto a cada elemento.
+                <code>both</code> en <code>animation-fill-mode</code> mantiene el estado inicial durante el retraso
+                (invisible) y el final al acabar (visible). Sin él, el elemento aparece un instante y desaparece antes
+                de empezar.</p>
+
+            <div class="aviso truco">
+                <strong>Truco:</strong> anima solo <code>transform</code> y <code>opacity</code>. El navegador los
+                resuelve con la tarjeta gráfica y se ven fluidos. Animar <code>width</code>, <code>height</code> o
+                <code>margin</code> obliga a recalcular la página entera en cada fotograma, y se puede ver a tirones. La
+                barra de carga de arriba lo hace con <code>width</code> para que se entienda, pero en una web real
+                conviene usar <code>transform: scaleX()</code>.
+            </div>
+
+            <h3>Pausar con el ratón</h3>
+            <pre class="codigo"><code>.pausa { animation: gira 4s linear infinite; }
+.pausa:hover { animation-play-state: paused; }</code></pre>
+            <div class="an-escena">
+                <div class="an-caja an-gira an-pausa">Pausa</div>
+            </div>
+            <p>Con <code>animation-play-state: paused</code> la animación se detiene en el punto exacto en que está. Al
+                quitar el ratón sigue desde ahí.</p>
+
+            <h3>Respeta a quien no quiere movimiento</h3>
+            <pre class="codigo"><code>@media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+}</code></pre>
+            <p>Algunas personas se marean con las animaciones y lo activan en su sistema. Este bloque, que ya conoces
+                del Paso 8, las desactiva para ellas. Úsalo siempre que tengas animaciones que se repiten solas.</p>
+
+            <div class="aviso error">
+                <strong>Error común:</strong> animar demasiadas cosas a la vez. Una web con todo moviéndose cansa y
+                distrae. Reserva las animaciones continuas para llamar la atención sobre algo concreto.
+            </div>
+
+            <h3>¡Has terminado el temario!</h3>
+            <p>Has recorrido las 22 lecciones: desde la primera etiqueta HTML hasta animaciones y JavaScript. La mejor
+                forma de afianzar lo aprendido es construir algo propio con ello.</p>
+
+            <div class="paginacion">
+                <a href="dom-javascript.html" class="boton">Anterior</a>
+                <a href="../index.html" class="boton primario">Volver al inicio</a>
+            </div>
+        </main>
+    </div>
+
+</body>
+
+</html>

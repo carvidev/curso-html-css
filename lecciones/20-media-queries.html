@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media queries</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+    <!--Esta página está un nivel más abajo dentro de la carpeta "lecciones" asi que para que se enlacen los estilos ponemos al principio ../-->
+    <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+    <script defer src="../js/main.js"></script>
+</head>
+
+<body data-leccion="20">
+
+    <header class="cabecera">
+        <div class="fila">
+            <h1>Aprende HTML y CSS</h1>
+            <span class="etiqueta">Lección 20 de 22</span>
+        </div>
+        <div class="progreso">
+            <div class="barra"></div>
+        </div>
+    </header>
+
+    <div class="contenedor">
+        <nav class="menu" aria-label="Lecciones">
+            <!--<nav> es la etiqueta semántica para la navegación. aria-label ayuda a los lectores de pantalla a saber de qué menú se trata-->
+            <h2>Bloque 1 · Primeros pasos</h2>
+            <ul> <!--Los enlaces van dentro de una lista ul > li > a. Es la estructura estándar de un menú-->
+                <li><a href="../index.html">1. Qué es HTML</a></li>
+                <li><a href="02-etiquetas-basicas.html">2. Etiquetas básicas</a></li>
+                <li><a href="03-css-hojas-de-estilo.html">3. CSS: hojas de estilo</a></li>
+                <li><a href="04-enlaces-imagenes.html">4. Enlaces e imágenes</a></li>
+            </ul>
+            <h2>Bloque 2 · Maquetación</h2>
+            <ul>
+                <li><a href="05-cajas-flotantes.html">5. Cajas flotantes</a></li>
+                <li><a href="06-menus.html">6. Menús</a></li>
+                <li><a href="07-listas.html">7. Listas</a></li>
+                <li><a href="08-galeria-efectos.html">8. Galería, efectos y favicon</a></li>
+                <li><a href="09-display-plantilla.html">9. Display y plantilla semántica</a></li>
+                <li><a href="10-unidades-rem.html">10. Unidades REM</a></li>
+            </ul>
+            <h2>Bloque 3 · Diseño y multimedia</h2>
+            <ul>
+                <li><a href="11-video-audio.html">11. Vídeo, audio e iframe</a></li>
+                <li><a href="12-fuentes-texto.html">12. Fuentes de texto</a></li>
+                <li><a href="13-sombras-degradados.html">13. Sombras, degradados y cursores</a></li>
+                <li><a href="14-carrusel.html">14. Carrusel de imágenes</a></li>
+            </ul>
+            <h2>Bloque 4 · Datos y formularios</h2>
+            <ul>
+                <li><a href="15-tablas.html">15. Tablas</a></li>
+                <li><a href="#">16. Formularios</a></li>
+            </ul>
+            <h2>Bloque 5 · Efectos y responsive</h2>
+            <ul>
+                <li><a href="#">17. Imagen y vídeo de fondo</a></li>
+                <li><a href="#">18. Pseudoclases y columnas</a></li>
+                <li><a href="#">19. One page scroll</a></li>
+                <li><a href="#">20. Media queries</a></li>
+                <li><a href="#">21. DOM con JavaScript</a></li>
+                <li><a href="#">22. Animaciones keyframes</a></li>
+            </ul>
+        </nav>
+
+        <main class="contenido">
+            <h2>Media queries</h2>
+            <p>Las media queries son la base del diseño responsive: con el mismo HTML, la web se adapta al móvil, a la
+                tableta y al ordenador. Cada una es un bloque de CSS que solo se aplica si se cumple una condición.</p>
+
+            <h3>Antes de empezar: el viewport</h3>
+            <pre
+                class="codigo"><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</code></pre>
+            <p>Esta línea del <code>head</code> ya la tienes en todas las páginas desde el Paso 1. Sin ella, el móvil
+                finge ser una pantalla de ordenador y las media queries no funcionan como esperas.</p>
+
+            <h3>La sintaxis</h3>
+            <pre class="codigo"><code>@media (max-width: 400px) {
+    /* CSS que solo se aplica si la ventana mide 400px o menos */
+}
+
+@media (min-width: 600px) {
+    /* CSS que solo se aplica si la ventana mide 600px o más */
+}</code></pre>
+            <ul>
+                <li><code>max-width</code>: se aplica de ese ancho <strong>hacia abajo</strong> (pantallas pequeñas).
+                </li>
+                <li><code>min-width</code>: se aplica de ese ancho <strong>hacia arriba</strong> (pantallas grandes).
+                </li>
+                <li>Se miden en <code>px</code>. Con <code>rem</code> se descuadran, porque allí no cuenta tu
+                    <code>62.5%</code>.</li>
+                <li>Dentro van reglas CSS completas, como en el resto del fichero.</li>
+            </ul>
+
+            <h3>Rangos y combinaciones</h3>
+            <pre class="codigo"><code>/* entre 400px y 600px */
+@media (min-width: 400px) and (max-width: 599px) { ... }
+
+/* sintaxis moderna de rangos */
+@media (400px &lt;= width &lt; 600px) { ... }
+
+/* según la orientación */
+@media (orientation: landscape) { ... }
+
+/* si el sistema está en modo oscuro */
+@media (prefers-color-scheme: dark) { ... }</code></pre>
+            <div class="aviso error">
+                <strong>Error común:</strong> que dos rangos se solapen en un píxel. En los apuntes, un bloque usa
+                <code>max-width: 600px</code> y otro <code>min-width: 600px</code>: justo a 600px se aplican los dos.
+                Pon <code>599px</code> en uno para que no choquen.
+            </div>
+
+            <h3>Un ejemplo completo: el menú que se adapta</h3>
+            <pre class="codigo"><code>.mq-nav {
+    display: grid;
+    grid-auto-flow: column;   /* una columna por enlace */
+    text-align: center;
+}
+
+@media (min-width: 600px) {
+    .mq-nav { font-size: 2.4rem; }
+    .mq-nav a { padding: 2.5rem; background-color: #534AB7; }
+}
+
+@media (min-width: 400px) and (max-width: 599px) {
+    .mq-nav { font-size: 1.8rem; background-color: #D3D1C7; }
+    .mq-nav a { padding: 1.5rem; }
+}
+
+@media (max-width: 399px) {
+    .mq-nav {
+        grid-auto-flow: row;  /* en móvil, un enlace debajo de otro */
+        font-size: 1.4rem;
+        background-color: #5DCAA5;
+    }
+}</code></pre>
+            <p>Estrecha y ensancha la ventana del navegador. El menú y la etiqueta cambian en cada tramo:</p>
+            <nav class="mq-nav" aria-label="Demo de media queries">
+                <a href="#">Inicio</a>
+                <a href="#">Galería</a>
+                <a href="#">Ejemplos</a>
+                <a href="#">Contacto</a>
+            </nav>
+            <p class="mq-estado"></p>
+            <ul>
+                <li><code>grid-auto-flow: column</code> pone los enlaces en una fila. Cambiando a <code>row</code> se
+                    apilan.</li>
+                <li>La etiqueta de debajo es un <code>::after</code> cuyo <code>content</code> cambia según el ancho. Es
+                    una forma cómoda de ver qué regla se está aplicando.</li>
+            </ul>
+            <div class="aviso truco">
+                <strong>Truco:</strong> el tamaño exacto en el que cambia el diseño se llama <em>breakpoint</em>. En
+                lugar de copiar los de los móviles de moda, elige los puntos en los que tu diseño empieza a verse mal.
+                Estrecha la ventana y mira dónde se rompe.
+            </div>
+
+            <h3>Mobile first o desktop first</h3>
+            <pre class="codigo"><code>/* Mobile first: el CSS base es el del móvil, y vas ampliando */
+.tarjeta { width: 100%; }
+@media (min-width: 700px) {
+    .tarjeta { width: 50%; }
+}
+
+/* Desktop first: el CSS base es el de pantalla grande, y vas reduciendo */
+.tarjeta { width: 50%; }
+@media (max-width: 700px) {
+    .tarjeta { width: 100%; }
+}</code></pre>
+            <p>Las dos funcionan. «Mobile first» (<code>min-width</code>) suele dar CSS más limpio, porque el móvil
+                carga lo mínimo y se añade lo demás. Tu curso está escrito en «desktop first» (<code>max-width</code>),
+                que es más natural cuando ya tienes un diseño de ordenador y lo adaptas. Lo importante es que no mezcles
+                las dos en el mismo fichero sin necesidad.</p>
+
+            <h3>El orden importa</h3>
+            <p>Las media queries no tienen más peso que el resto del CSS: siguen la cascada. Si una regla normal con la
+                misma especificidad aparece <strong>después</strong> de la media query, la anula. Por eso las media
+                queries van al final del fichero.</p>
+            <div class="aviso error">
+                <strong>Error común:</strong> escribir un bloque nuevo de CSS <em>debajo</em> del <code>@media</code> y
+                que éste deje de funcionar. Es la causa más habitual de «mi media query no hace nada».
+            </div>
+
+            <h3>Otros usos útiles</h3>
+            <pre class="codigo"><code>@media (max-width: 700px) {
+    .solo-escritorio { display: none; }
+}
+@media print {
+    nav, footer { display: none; }   /* al imprimir la página */
+}
+@media (prefers-reduced-motion: reduce) {
+    * { animation: none; transition: none; }
+}</code></pre>
+            <p>Ya tienes dos de estas en tu CSS: la de <code>prefers-reduced-motion</code> del Paso 8 y la de 700px. Las
+                media queries no sirven solo para el ancho: también para imprimir y para respetar las preferencias del
+                usuario.</p>
+
+            <div class="paginacion">
+                <a href="19-one-page-scroll.html" class="boton">Anterior</a>
+                <a href="21-dom-javascript.html" class="boton primario">Siguiente</a>
+            </div>
+        </main>
+    </div>
+
+</body>
+
+</html>

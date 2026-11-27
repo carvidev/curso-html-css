@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM con JavaScript</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+    <!--Esta página está un nivel más abajo dentro de la carpeta "lecciones" asi que para que se enlacen los estilos ponemos al principio ../-->
+    <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+    <script defer src="../js/main.js"></script>
+    <script defer src="../js/dom.js"></script>
+</head>
+
+<body data-leccion="21">
+
+    <header class="cabecera">
+        <div class="fila">
+            <h1>Aprende HTML y CSS</h1>
+            <span class="etiqueta">Lección 21 de 22</span>
+        </div>
+        <div class="progreso">
+            <div class="barra"></div>
+        </div>
+    </header>
+
+    <div class="contenedor">
+        <nav class="menu" aria-label="Lecciones">
+            <!--<nav> es la etiqueta semántica para la navegación. aria-label ayuda a los lectores de pantalla a saber de qué menú se trata-->
+            <h2>Bloque 1 · Primeros pasos</h2>
+            <ul> <!--Los enlaces van dentro de una lista ul > li > a. Es la estructura estándar de un menú-->
+                <li><a href="../index.html">1. Qué es HTML</a></li>
+                <li><a href="02-etiquetas-basicas.html">2. Etiquetas básicas</a></li>
+                <li><a href="03-css-hojas-de-estilo.html">3. CSS: hojas de estilo</a></li>
+                <li><a href="04-enlaces-imagenes.html">4. Enlaces e imágenes</a></li>
+            </ul>
+            <h2>Bloque 2 · Maquetación</h2>
+            <ul>
+                <li><a href="05-cajas-flotantes.html">5. Cajas flotantes</a></li>
+                <li><a href="06-menus.html">6. Menús</a></li>
+                <li><a href="07-listas.html">7. Listas</a></li>
+                <li><a href="08-galeria-efectos.html">8. Galería, efectos y favicon</a></li>
+                <li><a href="09-display-plantilla.html">9. Display y plantilla semántica</a></li>
+                <li><a href="10-unidades-rem.html">10. Unidades REM</a></li>
+            </ul>
+            <h2>Bloque 3 · Diseño y multimedia</h2>
+            <ul>
+                <li><a href="11-video-audio.html">11. Vídeo, audio e iframe</a></li>
+                <li><a href="12-fuentes-texto.html">12. Fuentes de texto</a></li>
+                <li><a href="13-sombras-degradados.html">13. Sombras, degradados y cursores</a></li>
+                <li><a href="14-carrusel.html">14. Carrusel de imágenes</a></li>
+            </ul>
+            <h2>Bloque 4 · Datos y formularios</h2>
+            <ul>
+                <li><a href="15-tablas.html">15. Tablas</a></li>
+                <li><a href="#">16. Formularios</a></li>
+            </ul>
+            <h2>Bloque 5 · Efectos y responsive</h2>
+            <ul>
+                <li><a href="#">17. Imagen y vídeo de fondo</a></li>
+                <li><a href="#">18. Pseudoclases y columnas</a></li>
+                <li><a href="#">19. One page scroll</a></li>
+                <li><a href="#">20. Media queries</a></li>
+                <li><a href="#">21. DOM con JavaScript</a></li>
+                <li><a href="#">22. Animaciones keyframes</a></li>
+            </ul>
+        </nav>
+
+        <main class="contenido">
+            <h2>DOM con JavaScript</h2>
+            <p>DOM significa Modelo de Objetos del Documento. Cuando una página se carga, el navegador convierte el HTML
+                en un árbol de objetos. Con JavaScript puedes buscar cualquier elemento de ese árbol y cambiar su texto,
+                su estilo o sus atributos, o reaccionar a lo que hace el usuario.</p>
+
+            <h3>El árbol del documento</h3>
+            <pre class="codigo"><code>document
+└── html
+    ├── head
+    │   └── title → "Mi página"
+    └── body
+        ├── h1 → "Hola"
+        └── a (atributo href) → "Enlace"</code></pre>
+            <p>Cada etiqueta es un <strong>elemento</strong>, cada texto es un <strong>nodo de texto</strong> y cada
+                propiedad como <code>href</code> es un <strong>atributo</strong>. Todo cuelga de <code>document</code>.
+            </p>
+
+            <h3>Dónde poner el script</h3>
+            <pre class="codigo"><code>&lt;body&gt;
+    ...todo el contenido...
+    &lt;script src="../js/dom.js"&gt;&lt;/script&gt;
+&lt;/body&gt;</code></pre>
+            <div class="aviso error">
+                <strong>Error común:</strong> poner el <code>&lt;script&gt;</code> en el <code>head</code>. Se ejecuta
+                antes de que existan los elementos, <code>getElementById</code> devuelve <code>null</code> y aparece el
+                error «Cannot read properties of null». Es el que viste con el carrusel.
+            </div>
+
+            <h3>1. Buscar elementos</h3>
+            <pre class="codigo"><code>const titulo  = document.getElementById('titulo');      // por id
+const primero = document.querySelector('.menu a');      // el primero que coincida
+const todos   = document.querySelectorAll('.menu a');   // todos (lista)</code></pre>
+            <ul>
+                <li><code>getElementById</code> busca por <code>id</code> (sin <code>#</code>).</li>
+                <li><code>querySelector</code> acepta cualquier selector de CSS, y devuelve el primero.
+                    <code>querySelectorAll</code> devuelve todos.</li>
+                <li>Si no encuentra nada, devuelven <code>null</code> (o una lista vacía).</li>
+            </ul>
+
+            <h3>2. Mostrar y ocultar con style</h3>
+            <pre class="codigo"><code>const imagen = document.getElementById('dom-imagen');
+
+function mostrar() { imagen.style.display = 'block'; }
+function ocultar() { imagen.style.display = 'none'; }
+
+document.getElementById('dom-mostrar').addEventListener('click', mostrar);
+document.getElementById('dom-ocultar').addEventListener('click', ocultar);</code></pre>
+            <div class="dom-demo">
+                <div class="dom-botones">
+                    <button type="button" class="dom-boton" id="dom-mostrar">Mostrar imagen</button>
+                    <button type="button" class="dom-boton" id="dom-ocultar">Ocultar imagen</button>
+                </div>
+                <img id="dom-imagen" class="dom-img" src="../img/paisaje.jpg" alt="Paisaje que se muestra y se oculta">
+            </div>
+            <p><code>elemento.style.propiedad</code> cambia el estilo directamente. Las propiedades con guion se
+                escriben en <em>camelCase</em>: <code>background-color</code> pasa a <code>backgroundColor</code>.</p>
+
+            <h3>3. Eventos</h3>
+            <p>Un evento es algo que ocurre en la página: un clic, pasar el ratón, pulsar una tecla. Se «escucha» con
+                <code>addEventListener</code>:</p>
+            <pre class="codigo"><code>elemento.addEventListener('click', funcion);
+elemento.addEventListener('mouseover', funcion);   // el ratón entra
+elemento.addEventListener('mouseout', funcion);    // el ratón sale</code></pre>
+            <div class="dom-demo">
+                <div class="dom-zona" id="dom-zona">Pasa el ratón por aquí</div>
+            </div>
+            <p>En los apuntes del Diario se usa otra forma, escribir el evento directamente en el HTML:</p>
+            <pre class="codigo"><code>&lt;button onclick="mostrar()"&gt;Mostrar&lt;/button&gt;
+&lt;div onmouseover="mostrar()" onmouseout="ocultar()"&gt;...&lt;/div&gt;</code></pre>
+            <div class="aviso truco">
+                <strong>Truco:</strong> las dos formas funcionan, pero <code>addEventListener</code> es mejor. Mantiene
+                el JavaScript separado del HTML, como separas CSS y HTML, y permite asignar varias acciones al mismo
+                evento.
+            </div>
+
+            <h3>4. Cambiar texto y contar</h3>
+            <pre class="codigo"><code>const cuenta = document.getElementById('dom-cuenta');
+let valor = 0;
+
+document.getElementById('dom-sumar').addEventListener('click', () =&gt; {
+    valor++;
+    cuenta.textContent = valor;
+});</code></pre>
+            <div class="dom-demo">
+                <button type="button" class="dom-boton" id="dom-sumar">Sumar 1</button>
+                <span class="dom-cuenta">Clics: <strong id="dom-cuenta">0</strong></span>
+            </div>
+            <p><code>textContent</code> lee o cambia el texto de un elemento. Existe también <code>innerHTML</code>, que
+                interpreta etiquetas, pero evítalo con texto que escribe el usuario: permite colar código malicioso.</p>
+
+            <h3>5. Cambiar clases con classList</h3>
+            <pre class="codigo"><code>caja.classList.add('activa');       // añade una clase
+caja.classList.remove('activa');    // la quita
+caja.classList.toggle('activa');    // la pone si no está, la quita si está</code></pre>
+            <div class="dom-demo">
+                <div class="dom-caja" id="dom-caja">Soy una caja</div>
+                <button type="button" class="dom-boton" id="dom-cambiar">Cambiar aspecto</button>
+            </div>
+            <p>Es mejor cambiar <strong>clases</strong> que estilos sueltos: el aspecto queda definido en el CSS y
+                JavaScript solo decide cuándo aplicarlo. Es lo que hace <code>main.js</code> con la clase
+                <code>activa</code> del menú.</p>
+
+            <h3>6. Crear elementos nuevos</h3>
+            <pre class="codigo"><code>const li = document.createElement('li');   // crea la etiqueta
+li.textContent = 'Nueva tarea';            // le pone texto
+lista.appendChild(li);                     // la añade al final de la lista</code></pre>
+            <div class="dom-demo">
+                <div class="dom-botones">
+                    <input type="text" id="dom-tarea" class="dom-entrada" placeholder="Escribe una tarea"
+                        aria-label="Nueva tarea">
+                    <button type="button" class="dom-boton" id="dom-anadir">Añadir</button>
+                </div>
+                <ul id="dom-lista"></ul>
+            </div>
+
+            <h3>7. Un mini juego: adivina el número</h3>
+            <p>Junta todo lo anterior: lee un valor, compara, cambia el texto y reacciona a clics. El ordenador piensa
+                un número entre 1 y 100.</p>
+            <pre class="codigo"><code>let secreto = Math.floor(Math.random() * 100) + 1;
+let intentos = 0;
+
+verificar.addEventListener('click', () =&gt; {
+    const n = Number(campo.value);
+    if (!Number.isInteger(n) || n &lt; 1 || n &gt; 100) {
+        mensaje.textContent = 'Escribe un número entre 1 y 100.';
+        return;
+    }
+    intentos++;
+    if (n === secreto) {
+        mensaje.textContent = `¡Correcto! Lo has adivinado en ${intentos} intentos.`;
+    } else if (n &lt; secreto) {
+        mensaje.textContent = 'Más alto.';
+    } else {
+        mensaje.textContent = 'Más bajo.';
+    }
+});</code></pre>
+            <div class="dom-demo">
+                <p class="dom-pista">Tengo un número entre 1 y 100.</p>
+                <div class="dom-botones">
+                    <input type="number" id="dom-numero" class="dom-entrada" placeholder="Tu número" min="1" max="100"
+                        aria-label="Tu número">
+                    <button type="button" class="dom-boton" id="dom-verificar">Verificar</button>
+                    <button type="button" class="dom-boton" id="dom-reiniciar">Jugar de nuevo</button>
+                </div>
+                <p class="dom-mensaje" id="dom-mensaje"></p>
+                <p class="dom-pista">Intentos: <strong id="dom-intentos">0</strong></p>
+            </div>
+            <ul>
+                <li>Lo que sale de un <code>input</code> con <code>.value</code> siempre es texto. Por eso se convierte
+                    con <code>Number()</code>.</li>
+                <li><code>Math.random()</code> da un decimal entre 0 y 1, y <code>Math.floor()</code> lo redondea hacia
+                    abajo.</li>
+                <li>Las comillas invertidas (<code>`...`</code>) permiten meter variables con <code>${}</code>.</li>
+            </ul>
+
+            <div class="aviso truco">
+                <strong>Truco:</strong> usa <code>console.log(variable)</code> y abre la Consola con F12 para ver qué
+                valen tus variables mientras programas. Es la forma más rápida de encontrar un fallo.
+            </div>
+
+            <div class="paginacion">
+                <a href="20-media-queries.html" class="boton">Anterior</a>
+                <a href="22-animaciones.html" class="boton primario">Siguiente</a>
+            </div>
+        </main>
+    </div>
+
+</body>
+
+</html>
