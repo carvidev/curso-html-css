@@ -466,7 +466,31 @@ a, button, .boton, input[type="submit"],
     white-space: nowrap;
 }
 
-/* Imágenes */
+/* Lección CSS */
+.sel-ady h1 + h2 {
+    color: #993556;
+}
+
+.sel-her h1 ~ h2 {
+    color: #993556;
+}
+
+.sel-hij p > span {
+    color: #993556;
+    font-weight: bold;
+}
+
+.demo-primer h1 {
+    color: orange;
+    text-align: center;
+}
+
+.demo-primer p {
+    font-family: "Times New Roman", serif;
+    font-size: 2rem;
+}
+
+/* Enlaces e Imágenes */
 .contenido figure {
     margin: 1.6rem 0;
 }
@@ -496,28 +520,43 @@ a, button, .boton, input[type="submit"],
     color: white;
 }
 
-/* Lección CSS */
-.sel-ady h1 + h2 {
-    color: #993556;
+.estados a:link    { color: #534AB7; }
+.estados a:visited { color: #993556; }
+.estados a:hover   { background-color: #EEEDFE; }
+.estados a:active  { color: #D85A30; }
+
+.estados a {
+    padding: 0.2rem 0.6rem;
+    border-radius: 0.4rem;
+    transition: background-color 0.2s;
 }
 
-.sel-her h1 ~ h2 {
-    color: #993556;
+.img-enlace {
+    display: inline-block;
 }
 
-.sel-hij p > span {
-    color: #993556;
-    font-weight: bold;
+.img-enlace img {
+    display: block;
+    width: 18rem;
+    border-radius: 0.6rem;
+    transition: opacity 0.2s;
 }
 
-.demo-primer h1 {
-    color: orange;
-    text-align: center;
+.img-enlace:hover img {
+    opacity: 0.75;
 }
 
-.demo-primer p {
-    font-family: "Times New Roman", serif;
-    font-size: 2rem;
+.img-demo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.6rem;
+    align-items: flex-end;
+}
+
+.img-caja p {
+    font-size: 1.3rem;
+    color: #5F5E5A;
+    margin-top: 0.4rem;
 }
 
 /* Estilos cajas flotantes */
@@ -1337,6 +1376,7 @@ a, button, .boton, input[type="submit"],
     overflow-x: auto;
     margin: 1.6rem 0;
     max-width: 100%;
+    
 }
 
 .tabla {
@@ -1359,6 +1399,7 @@ a, button, .boton, input[type="submit"],
     padding: 1rem;
     text-transform: uppercase;
     font-size: 1.4rem;
+    text-align: center;
 }
 
 .tabla td {

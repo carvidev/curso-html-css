@@ -1,18 +1,22 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Enlaces e imágenes</title>
-    <link rel="stylesheet" href="../css/estilos.css"> <!--Esta página está un nivel más abajo dentro de la carpeta "lecciones" asi que para que se enlacen los estilos ponemos al principio ../-->
+    <link rel="stylesheet" href="../css/estilos.css">
+    <!--Esta página está un nivel más abajo dentro de la carpeta "lecciones" asi que para que se enlacen los estilos ponemos al principio ../-->
     <link rel="icon" href="../img/logo.svg" type="image/svg+xml">
     <script defer src="../js/main.js"></script>
 </head>
+
 <body data-leccion="4">
 
-    <header class="cabecera"> 
+    <header class="cabecera">
         <div class="fila">
-            <a href="../index.html"><img class="logo" class="logo-enlace" src="../img/logo.svg" alt="Logotipo de Aprende HTML y CSS"></a>
+            <a href="../index.html"><img class="logo" class="logo-enlace" src="../img/logo.svg"
+                    alt="Logotipo de Aprende HTML y CSS"></a>
             <h1>Aprende HTML y CSS</h1>
             <span class="etiqueta">Lección 4 de 22</span>
         </div>
@@ -63,80 +67,429 @@
             </ul>
         </nav>
 
-        <main class="contenido" id="inicio">
+        <main class="contenido" id="l4-inicio">
             <h2>Enlaces e imágenes</h2>
-            <p>Los enlaces son la esencia de la web: conectan páginas, secciones y recursos. Las imágenes son su parte visual.</p>
-            <p>Salta directo a: <a href="#imagenes">Imágenes</a> · <a href="#mapa">Mapa de imagen</a></p>
+            <p>Un hipervínculo es una palabra, una frase o una imagen que, al pulsarla, te lleva a otro sitio o muestra
+                información adicional. Los enlaces son la esencia de la web: la palabra «hipertexto» viene de ahí. Las
+                imágenes son su parte visual.</p>
 
-            <h3>El enlace básico</h3>
-            <pre class="codigo"><code>&lt;a href="https://www.ejemplo.com"&gt;Visitar Ejemplo&lt;/a&gt;
+            <h3>Contenido de la lección</h3>
+            <ul>
+                <li><a href="#l4-basico">El enlace básico</a></li>
+                <li><a href="#l4-rutas">Enlaces internos y rutas relativas</a></li>
+                <li><a href="#l4-anclas">Anclas dentro de la misma página</a></li>
+                <li><a href="#l4-comunicacion">Correo y teléfono</a></li>
+                <li><a href="#l4-estados">Los estados de un enlace</a></li>
+                <li><a href="#l4-imagenes">Imágenes</a></li>
+                <li><a href="#l4-mapa">Mapa de imagen</a></li>
+            </ul>
 
-&lt;a href="https://www.google.com"
-target="_blank"
-rel="noopener noreferrer"&gt;
-Google en pestaña nueva
+            <h3 id="l4-basico">El enlace básico</h3>
+            <div class="columnas">
+                <div>
+                    <p class="rotulo">Código HTML</p>
+                    <pre class="codigo"><code>&lt;a href="https://developer.mozilla.org"&gt;
+    MDN Web Docs
+&lt;/a&gt;
+
+&lt;a href="https://developer.mozilla.org"
+   title="Documentación web de MDN"&gt;
+    MDN con título
+&lt;/a&gt;
+
+&lt;a href="https://www.wikipedia.org"
+   target="_blank"
+   rel="noopener noreferrer"&gt;
+    Wikipedia en pestaña nueva
 &lt;/a&gt;</code></pre>
-            <p>El atributo <code>href</code> es la dirección de destino. Con <code>target="_blank"</code> el enlace se abre en una pestaña nueva, y <code>rel="noopener noreferrer"</code> lo hace más seguro.</p>
+                </div>
+                <div>
+                    <p class="rotulo">Resultado</p>
+                    <div class="resultado">
+                        <p><a href="https://developer.mozilla.org">MDN Web Docs</a> (se abre en esta misma pestaña)</p>
+                        <p><a href="https://developer.mozilla.org" title="Documentación web de MDN">MDN con título</a>
+                            (deja el ratón encima)</p>
+                        <p><a href="https://www.wikipedia.org" target="_blank" rel="noopener noreferrer">Wikipedia en
+                                pestaña nueva</a></p>
+                    </div>
+                </div>
+            </div>
+            <ul>
+                <li><code>href</code> es la dirección de destino: <em>hypertext reference</em>.</li>
+                <li><code>title</code> muestra un texto informativo al dejar el ratón encima. Es un extra: no lo uses
+                    para información imprescindible, porque en el móvil no se ve.</li>
+                <li><code>target="_blank"</code> abre el enlace en una pestaña nueva.</li>
+                <li><code>rel="noopener noreferrer"</code> acompaña siempre a <code>_blank</code>: evita que la página
+                    nueva pueda controlar la tuya.</li>
+            </ul>
+            <div class="aviso truco">
+                <strong>Truco:</strong> abre en pestaña nueva solo los enlaces que se van de tu web. Los enlaces entre
+                tus propias páginas déjalos en la misma pestaña: así el botón «atrás» del navegador funciona como se
+                espera.
+            </div>
+            <div class="aviso error">
+                <strong>Error común:</strong> escribir enlaces como «haz clic aquí». Los lectores de pantalla pueden
+                recorrer una lista con solo los textos de los enlaces, y «aquí» no dice nada. Es mejor «Descarga la guía
+                de HTML» o «Consulta la documentación de MDN».
+            </div>
 
-            <h3>Enlaces internos y rutas relativas</h3>
+            <h3 id="l4-rutas">Enlaces internos y rutas relativas</h3>
+            <p>Para enlazar páginas de tu propia web no hace falta escribir la dirección completa. Se usa una
+                <strong>ruta relativa</strong>: cómo llegar al fichero desde donde estás.</p>
             <pre class="codigo"><code>mi-sitio/
 ├── index.html
-├── css/
-└── lecciones/
-    └── enlaces-imagenes.html
+├── sobre-mi.html
+├── blog/
+│   ├── post1.html
+│   └── post2.html
+└── img/
+    └── foto.jpg</code></pre>
+            <div class="tabla-scroll">
+                <table class="tabla tabla-rayas tabla-ref">
+                    <caption>Rutas desde blog/post1.html (en la estructura de arriba)</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Ruta</th>
+                            <th scope="col">Dónde lleva</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>post2.html</code></td>
+                            <td>A un fichero de la misma carpeta</td>
+                        </tr>
+                        <tr>
+                            <td><code>../index.html</code></td>
+                            <td>Sube una carpeta y abre el inicio</td>
+                        </tr>
+                        <tr>
+                            <td><code>../img/foto.jpg</code></td>
+                            <td>Sube una carpeta y entra en <code>img</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>./post2.html</code></td>
+                            <td>Lo mismo que la primera (el <code>./</code> es «esta carpeta»)</td>
+                        </tr>
+                        <tr>
+                            <td><code>/index.html</code></td>
+                            <td>Desde la raíz del sitio. Cuidado: en GitHub Pages la raíz es el dominio, no tu
+                                repositorio, y el enlace se rompe</td>
+                        </tr>
+                        <tr>
+                            <td><code>https://…</code></td>
+                            <td>Ruta absoluta: la dirección completa, para otras webs</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>Comprueba que funcionan con enlaces reales de esta web:</p>
+            <div class="columnas">
+                <div>
+                    <p class="rotulo">Código HTML</p>
+                    <pre class="codigo"><code>&lt;!-- Desde lecciones/enlaces-imagenes.html --&gt;
+&lt;a href="../index.html"&gt;Volver al inicio&lt;/a&gt;
+&lt;a href="cajas-flotantes.html"&gt;Lección siguiente&lt;/a&gt;
 
 &lt;!-- Desde index.html --&gt;
-&lt;a href="lecciones/enlaces-imagenes.html"&gt;Lección 4&lt;/a&gt;
+&lt;a href="lecciones/menus.html"&gt;Ir a menús&lt;/a&gt;</code></pre>
+                </div>
+                <div>
+                    <p class="rotulo">Resultado</p>
+                    <div class="resultado">
+                        <p><a href="../index.html">Volver al inicio</a></p>
+                        <p><a href="cajas-flotantes.html">Lección siguiente</a></p>
+                    </div>
+                </div>
+            </div>
+            <div class="aviso truco">
+                <strong>Truco:</strong> cada <code>../</code> sube una carpeta. Es lo mismo que haces en el
+                <code>link</code> del CSS de cada lección: <code>../css/estilos.css</code>.
+            </div>
+            <div class="aviso error">
+                <strong>Error común:</strong> escribir rutas con la barra al revés (<code>\</code>), con espacios o con
+                tildes. Usa siempre barras normales (<code>/</code>) y nombres en minúsculas y sin espacios.
+            </div>
 
-&lt;!-- Desde lecciones/enlaces-imagenes.html --&gt;
-&lt;a href="../index.html"&gt;Volver al inicio&lt;/a&gt;</code></pre>
+            <h3 id="l4-anclas">Anclas dentro de la misma página</h3>
+            <p>Un ancla enlaza a una parte concreta de una página. Se necesita un destino con un <code>id</code> y un
+                enlace con ese mismo nombre precedido de <code>#</code>. El índice de arriba de esta lección funciona
+                así.</p>
+            <pre class="codigo"><code>&lt;!-- Menú de navegación interna --&gt;
+&lt;nav&gt;
+    &lt;a href="#introduccion"&gt;Introducción&lt;/a&gt;
+    &lt;a href="#desarrollo"&gt;Desarrollo&lt;/a&gt;
+    &lt;a href="#conclusion"&gt;Conclusión&lt;/a&gt;
+&lt;/nav&gt;
+
+&lt;!-- Secciones de destino --&gt;
+&lt;section id="introduccion"&gt;
+    &lt;h2&gt;Introducción&lt;/h2&gt;
+    &lt;p&gt;Contenido de la introducción...&lt;/p&gt;
+&lt;/section&gt;
+
+&lt;!-- Un enlace a otra página, directamente a una sección --&gt;
+&lt;a href="pagina.html#conclusion"&gt;Ir a la conclusión&lt;/a&gt;
+
+&lt;!-- Subir al principio de la página --&gt;
+&lt;a href="#"&gt;Subir&lt;/a&gt;</code></pre>
+            <ul>
+                <li>El <code>#</code> solo va en el enlace. El <code>id</code> se escribe sin él.</li>
+                <li>Los <code>id</code> no llevan espacios ni tildes y no pueden repetirse en una página.</li>
+                <li>Puedes enlazar a la sección de otra página uniendo la ruta y el ancla:
+                    <code>pagina.html#conclusion</code>.</li>
+                <li>Con <code>scroll-behavior: smooth</code> en el CSS, el salto se hace con animación.</li>
+            </ul>
+            <div class="aviso error">
+                <strong>Error común:</strong> escribir <code>href="introduccion"</code> sin la almohadilla. El navegador
+                busca entonces un fichero llamado «introduccion» en lugar de una sección de la página.
+            </div>
+
+            <h3 id="l4-comunicacion">Correo y teléfono</h3>
+            <div class="columnas">
+                <div>
+                    <p class="rotulo">Código HTML</p>
+                    <pre class="codigo"><code>&lt;!-- Correo --&gt;
+&lt;a href="mailto:tu@correo.com"&gt;
+    Enviar email
+&lt;/a&gt;
+
+&lt;!-- Correo con el asunto escrito --&gt;
+&lt;a href="mailto:tu@correo.com?subject=Duda%20HTML5"&gt;
+    Email con asunto
+&lt;/a&gt;
+
+&lt;!-- Teléfono --&gt;
+&lt;a href="tel:+34600000000"&gt;
+    Llamar: +34 600 000 000
+&lt;/a&gt;</code></pre>
+                </div>
+                <div>
+                    <p class="rotulo">Resultado</p>
+                    <div class="resultado">
+                        <p><a href="mailto:tu@correo.com">Enviar email</a></p>
+                        <p><a href="mailto:tu@correo.com?subject=Duda%20HTML5">Email con asunto</a></p>
+                        <p><a href="tel:+34600000000">Llamar: +34 600 000 000</a></p>
+                    </div>
+                </div>
+            </div>
+            <ul>
+                <li><code>mailto:</code> abre el programa de correo con el destinatario ya escrito.</li>
+                <li>Con <code>?subject=</code> añades el asunto. Los espacios se escriben como <code>%20</code>.</li>
+                <li><code>tel:</code> abre el marcador del móvil. En un ordenador sin llamadas, no hace nada.</li>
+                <li>Escribe el teléfono con el prefijo internacional (<code>+34</code>), sin espacios.</li>
+            </ul>
+            <div class="aviso truco">
+                <strong>Truco:</strong> con el atributo <code>download</code> el enlace descarga el fichero en lugar de
+                abrirlo: <code>&lt;a href="../img/paisaje.jpg" download&gt;Descargar la foto&lt;/a&gt;</code>. Pruébalo:
+                <a href="../img/paisaje.jpg" download>Descargar la foto</a>.
+            </div>
+
+            <h3 id="l4-estados">Los estados de un enlace</h3>
+            <p>Un enlace cambia de aspecto según lo que haga el usuario. Cada situación tiene su pseudoclase:</p>
+            <div class="columnas">
+                <div>
+                    <p class="rotulo">Código CSS</p>
+                    <pre class="codigo"><code>a:link    { color: #534AB7; }       /* sin visitar */
+a:visited { color: #993556; }       /* ya visitado */
+a:hover   { background-color: #EEEDFE; } /* ratón encima */
+a:active  { color: #D85A30; }       /* mientras lo pulsas */</code></pre>
+                </div>
+                <div>
+                    <p class="rotulo">Resultado</p>
+                    <div class="resultado estados">
+                        <p><a href="https://developer.mozilla.org" target="_blank" rel="noopener noreferrer">Enlace de
+                                prueba a MDN</a></p>
+                        <p>Pasa el ratón, púlsalo y, tras visitarlo, vuelve para ver el color de «visitado».</p>
+                    </div>
+                </div>
+            </div>
+            <div class="aviso truco">
+                <strong>Truco:</strong> escríbelos siempre en este orden: <code>:link</code>, <code>:visited</code>,
+                <code>:hover</code>, <code>:active</code>. Como todos tienen la misma fuerza, gana el último que
+                coincida, y en otro orden unos taparían a otros. Se recuerda como «LoVe HAte».
+            </div>
+
+            <h3 id="l4-imagenes">Imágenes</h3>
+            <div class="columnas">
+                <div>
+                    <p class="rotulo">Código HTML</p>
+                    <pre class="codigo"><code>&lt;img src="../img/paisaje.jpg"
+     alt="Paisaje de montaña al atardecer"
+     width="300"&gt;</code></pre>
+                </div>
+                <div>
+                    <p class="rotulo">Resultado</p>
+                    <div class="resultado">
+                        <img src="../img/paisaje.jpg" alt="Paisaje de montaña al atardecer" width="300">
+                    </div>
+                </div>
+            </div>
+            <ul>
+                <li><code>src</code> es la ruta de la imagen, con las mismas reglas que los enlaces.</li>
+                <li><code>alt</code> es el texto alternativo: lo leen los lectores de pantalla y se muestra si la imagen
+                    no carga.</li>
+                <li><code>width</code> y <code>height</code> fijan el tamaño. Con uno solo, el navegador calcula el otro
+                    y se mantiene la proporción.</li>
+                <li><code>&lt;img&gt;</code> es un elemento vacío: no lleva etiqueta de cierre.</li>
+            </ul>
+
+            <h4>Tamaño y proporción</h4>
+            <div class="columnas">
+                <div>
+                    <p class="rotulo">Código HTML</p>
+                    <pre class="codigo"><code>&lt;img src="foto.jpg" width="150"&gt;
+&lt;img src="foto.jpg" width="150" height="150"&gt;
+&lt;img src="foto.jpg" width="100%"&gt;</code></pre>
+                </div>
+                <div>
+                    <p class="rotulo">Resultado</p>
+                    <div class="resultado img-demo">
+                        <div class="img-caja">
+                            <img src="../img/paisaje.jpg" alt="Paisaje con solo el ancho indicado" width="150">
+                            <p>Solo width: se mantiene la proporción</p>
+                        </div>
+                        <div class="img-caja">
+                            <img src="../img/paisaje.jpg" alt="Paisaje deformado al forzar ancho y alto" width="150"
+                                height="150">
+                            <p>Width y height distintos de la proporción: se deforma</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p>La tercera línea, <code>width="100%"</code>, hace que la imagen ocupe todo el ancho de su contenedor, que
+                es lo habitual en diseños que se adaptan a la pantalla. Para evitar deformaciones lo mejor es controlar
+                el tamaño con CSS: <code>width: 100%; height: auto;</code>.</p>
+
+            <h4>Formatos de imagen</h4>
+            <div class="tabla-scroll">
+                <table class="tabla tabla-rayas tabla-ref">
+                    <caption>Qué formato usar en cada caso</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Formato</th>
+                            <th scope="col">Úsalo para</th>
+                            <th scope="col">Ventaja</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>.jpg</code></td>
+                            <td>Fotografías</td>
+                            <td>Muy ligero con buena calidad</td>
+                        </tr>
+                        <tr>
+                            <td><code>.png</code></td>
+                            <td>Capturas, logos con fondo transparente</td>
+                            <td>Admite transparencia</td>
+                        </tr>
+                        <tr>
+                            <td><code>.svg</code></td>
+                            <td>Logos, iconos, ilustraciones sencillas</td>
+                            <td>Vectorial: nunca se pixela y pesa muy poco</td>
+                        </tr>
+                        <tr>
+                            <td><code>.gif</code></td>
+                            <td>Animaciones muy sencillas</td>
+                            <td>Muy extendido</td>
+                        </tr>
+                        <tr>
+                            <td><code>.webp</code></td>
+                            <td>Fotos y gráficos en la web moderna</td>
+                            <td>Más ligero que jpg y png</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
 
             <div class="aviso truco">
-                <strong>Truco:</strong> <code>../</code> sube una carpeta. Es lo que se usa en el <code>link</code> del CSS de cada lección de esta págian web.
+                <strong>Truco:</strong> las imágenes que quedan lejos de la parte visible de la página pueden llevar
+                <code>loading="lazy"</code>. El navegador no las descarga hasta que el usuario se acerca, y la página
+                carga antes.
             </div>
-
-            <h3>Anclas dentro de la misma página</h3>
-            <pre class="codigo"><code>&lt;a href="#imagenes"&gt;Ir a imágenes&lt;/a&gt;
-&lt;h3 id="imagenes"&gt;Imágenes&lt;/h3&gt;
-
-&lt;a href="#"&gt;Subir arriba&lt;/a&gt;</code></pre>
-            <p>El <code>id</code> del destino y el <code>#</code> del enlace tienen que coincidir. Con <code>href="#"</code> vuelves arriba del todo.</p>
-
-            <h3>Enlaces de comunicación</h3>
-            <pre class="codigo"><code>&lt;a href="mailto:tu@correo.com"&gt;Enviar email&lt;/a&gt;
-&lt;a href="mailto:tu@correo.com?subject=Duda%20HTML"&gt;Email con asunto&lt;/a&gt;
-&lt;a href="tel:+34600000000"&gt;Llamar&lt;/a&gt;</code></pre>
-
-            <h3 id="imagenes">Imágenes</h3>
-            <pre class="codigo"><code>&lt;img src="../img/paisaje.jpg" alt="Paisaje de montaña al atardecer"&gt;</code></pre>
-            <figure>
-                <img src="../img/paisaje.jpg" alt="Paisaje de montaña al atardecer">
-                <figcaption>Imagen 1: un paisaje de ejemplo.</figcaption>
-            </figure>
-            <p><code>src</code> es la ruta de la imagen (si la imagen está en una carpeta primero va <code>../)</code>. <code>alt</code> es el texto alternativo: lo leen los lectores de pantalla y se muestra si la imagen no carga. <code>figure</code> y <code>figcaption</code> añaden una leyenda a la foto.</p>
-
             <div class="aviso error">
-                <strong>Error común:</strong> olvidar el <code>alt</code> o poner algo como «imagen». Describe qué se ve. Si la imagen es solo decorativa, usa <code>alt=""</code>.
+                <strong>Error común:</strong> olvidar el <code>alt</code> o escribir algo como «imagen». Describe qué se
+                ve: «Paisaje de montaña al atardecer». Si la imagen es solo decoración, usa <code>alt=""</code> vacío, y
+                los lectores de pantalla la saltarán.
             </div>
 
-            <h3 id="mapa">Mapa de imagen</h3>
-            <p>Un mapa de imagen es una imagen con zonas invisibles clicables, cada una con su enlace.</p>
-            <pre class="codigo"><code>&lt;map name="zonas"&gt;
-    &lt;area shape="circle" coords="100,100,80"
-        href="css-hojas-de-estilo.html" alt="Lección 3"&gt;
-    &lt;area shape="rect" coords="220,20,380,180"
-        href="etiquetas-basicas.html" alt="Lección 2"&gt;
-&lt;/map&gt;
-&lt;img src="../img/paisaje.jpg" width="400" height="200"
-    usemap="#zonas" alt="Mapa con dos zonas"&gt;</code></pre>
-            <img src="../img/paisaje.jpg" width="400" height="200" usemap="#zonas" alt="Mapa con dos zonas">
-            <map name="zonas"> <!--El mapa de imagen se hace con <map> + <area>, y la imagen se conecta con usemap="#zonas", que coincide con name="zonas"-->
-                <area shape="circle" coords="100,100,80" href="03-css-hojas-de-estilo.html" alt="Lección 3">
-                <area shape="rect" coords="220,20,380,180" href="02-etiquetas-basicas.html" alt="Lección 2">
-            </map>
-            <p><code>circle</code> usa el centro y el radio (<code>x,y,radio</code>). <code>rect</code> usa dos esquinas (<code>x1,y1,x2,y2</code>). Las coordenadas se miden en píxeles desde la esquina superior izquierda.</p>
+            <h4>Una leyenda para la imagen</h4>
+            <div class="columnas">
+                <div>
+                    <p class="rotulo">Código HTML</p>
+                    <pre class="codigo"><code>&lt;figure&gt;
+    &lt;img src="../img/paisaje.jpg" alt="Paisaje"&gt;
+    &lt;figcaption&gt;
+        Imagen 1: un paisaje de ejemplo.
+    &lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+                </div>
+                <div>
+                    <p class="rotulo">Resultado</p>
+                    <div class="resultado">
+                        <figure>
+                            <img src="../img/paisaje.jpg" alt="Paisaje de ejemplo">
+                            <figcaption>Imagen 1: un paisaje de ejemplo.</figcaption>
+                        </figure>
+                    </div>
+                </div>
+            </div>
 
-            <p><a href="#inicio">Subir arriba</a></p>
+            <h4>Una imagen que es un enlace</h4>
+            <p>Para convertir una imagen en un enlace, la metes dentro de una etiqueta <code>&lt;a&gt;</code>.</p>
+            <div class="columnas">
+                <div>
+                    <p class="rotulo">Código HTML</p>
+                    <pre class="codigo"><code>&lt;a href="../index.html" class="img-enlace"&gt;
+    &lt;img src="../img/paisaje.jpg"
+         alt="Volver a la portada"&gt;
+&lt;/a&gt;
+
+.img-enlace:hover img { opacity: .75; }</code></pre>
+                </div>
+                <div>
+                    <p class="rotulo">Resultado</p>
+                    <div class="resultado">
+                        <a href="../index.html" class="img-enlace"><img src="../img/paisaje.jpg"
+                                alt="Volver a la portada"></a>
+                    </div>
+                </div>
+            </div>
+            <p>En este caso, el <code>alt</code> de la imagen hace de texto del enlace, así que debe decir
+                <strong>adónde lleva</strong> y no cómo es la imagen.</p>
+
+            <h3 id="l4-mapa">Mapa de imagen</h3>
+            <p>Un mapa de imagen es una imagen con zonas invisibles pulsables, cada una con su propio enlace.</p>
+            <pre class="codigo"><code>&lt;img src="../img/paisaje.jpg" width="400" height="200"
+     usemap="#zonas" alt="Mapa con dos zonas"&gt;
+
+&lt;map name="zonas"&gt;
+    &lt;area shape="circle" coords="100,100,80"
+          href="css-hojas-de-estilo.html" alt="Lección 3"&gt;
+    &lt;area shape="rect" coords="220,20,380,180"
+          href="etiquetas-basicas.html" alt="Lección 2"&gt;
+&lt;/map&gt;</code></pre>
+            <div class="resultado">
+                <img src="../img/paisaje.jpg" width="400" height="200" usemap="#zonas" alt="Mapa con dos zonas">
+                <map name="zonas">
+                    <area shape="circle" coords="100,100,80" href="css-hojas-de-estilo.html" alt="Lección 3">
+                    <area shape="rect" coords="220,20,380,180" href="etiquetas-basicas.html" alt="Lección 2">
+                </map>
+            </div>
+            <ul>
+                <li><code>usemap="#zonas"</code> conecta la imagen con el <code>&lt;map&gt;</code> que tiene
+                    <code>name="zonas"</code>.</li>
+                <li><code>shape="circle"</code> usa el centro y el radio: <code>x,y,radio</code>.</li>
+                <li><code>shape="rect"</code> usa dos esquinas opuestas: <code>x1,y1,x2,y2</code>.</li>
+                <li>También existe <code>shape="poly"</code>, con una lista de puntos para dibujar cualquier forma.</li>
+                <li>Las coordenadas se miden en píxeles desde la esquina superior izquierda de la imagen.</li>
+            </ul>
+            <div class="aviso error">
+                <strong>Error común:</strong> cambiar el tamaño de la imagen después de calcular las coordenadas. Las
+                zonas están medidas para 400 × 200 píxeles: si la imagen se encoge en una pantalla estrecha, las zonas
+                se desajustan.
+            </div>
+
+            <p><a href="#l4-inicio">Subir al principio de la lección</a></p>
 
             <div class="paginacion">
                 <a href="03-css-hojas-de-estilo.html" class="boton">Anterior</a>
@@ -151,4 +504,5 @@ Google en pestaña nueva
         <a class="pie-enlace" href="../contacto.html">Contacto</a>
     </footer>
 </body>
+
 </html>
