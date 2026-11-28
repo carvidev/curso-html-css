@@ -526,6 +526,15 @@ input[type="submit"],
     list-style-type: lower-alpha;
 }
 
+.contenido ul ul {
+    list-style-type: square;
+    margin: 0.4rem 0;
+}
+
+.contenido ul ul ul {
+    list-style-type: circle;
+}
+
 .contenido li,
 .contenido dt,
 .contenido dd {
@@ -594,6 +603,66 @@ input[type="submit"],
 
 .giro img:hover {
     transform: rotate(5deg) scale(1.2);
+}
+
+/* How to Modal */
+.galeria-4 {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background-color: rgba(0, 0, 0, 0.88);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.modal.abierto {
+    display: flex;
+}
+
+.modal-img {
+    max-width: 90%;
+    max-height: 75vh;
+    border-radius: 0.8rem;
+    animation: ampliar 0.35s ease-out;
+}
+
+.modal-pie {
+    color: white;
+    font-size: 1.6rem;
+    margin-top: 1.6rem;
+    text-align: center;
+}
+
+.modal-cerrar {
+    position: absolute;
+    top: 1.6rem;
+    right: 2.4rem;
+    width: 4.4rem;
+    height: 4.4rem;
+    border: 0;
+    border-radius: 50%;
+    background-color: transparent;
+    color: white;
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.modal-cerrar:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+@keyframes ampliar {
+    from { transform: scale(0.6); opacity: 0; }
+    to   { transform: scale(1);   opacity: 1; }
 }
 
 /* Display y plantilla semántica */
@@ -710,12 +779,12 @@ input[type="submit"],
     width: 100%;
 }
 
-.video-resposive {
+.video-responsive {
     aspect-ratio: 16 / 9;
     margin: 1.6rem 0;
 }
 
-.video-resposive iframe {
+.video-responsive iframe {
     width: 100%;
     height: 100%;
     border: 0;
@@ -726,6 +795,26 @@ input[type="submit"],
     width: 100%;
     height: 1.6rem;
     margin: 1.2rem 0;
+}
+
+.videos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(24rem,1fr)); /* reparte los vídeos en fila en pantallas anchas y los apila en el móvil, sin media query */
+    gap: 1.6rem;
+    margin: 1.6rem 0;
+}
+
+.videos-grid figure {
+    margin: 0;
+}
+
+.videos-grid video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    /* hace que los tres tengan el mismo tamaño aunque los originales tengan formatos distintos */
+    margin: 0;
+    background-color: #26215C;
 }
 
 /* Fuentes de texto */
@@ -961,6 +1050,18 @@ input[type="submit"],
     max-width: 16rem;
     margin: 0 auto;
     border-radius: 0.6rem;
+}
+
+.tabla-5x5 th[scope="row"] {
+    background-color: transparent;
+    color: #26215C;
+    text-transform: none;
+    font-size: 1.5rem;
+}
+
+.tabla-5x5 td,
+.tabla-5x5 th {
+    white-space: nowrap; /* hace que el texto se parta en dos líneas */
 }
 
 /* Formularios */
@@ -1476,7 +1577,7 @@ a.externo::after {
 .an-item:nth-child(2) { animation-delay: 0.2s; }
 .an-item:nth-child(3) { animation-delay: 0.4s; }
 
-/* Contacto */
+/* Página de contacto */
 .contacto-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(28rem, 1fr));
@@ -1586,4 +1687,8 @@ En media queries usa px. El rem allí no depende de nuestro 62.5%, sino del tama
     .an-gira, .an-pulso, .an-rebote, .an-carga, .an-item {
         animation: none;
     } /* IMPORTANTE para personas con dificultades a ver la página */
+
+    .modal-img {
+        animation: none;
+    }
 }

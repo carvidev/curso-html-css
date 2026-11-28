@@ -1,18 +1,22 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tablas</title>
-    <link rel="stylesheet" href="../css/estilos.css"> <!--Esta página está un nivel más abajo dentro de la carpeta "lecciones" asi que para que se enlacen los estilos ponemos al principio ../-->
+    <link rel="stylesheet" href="../css/estilos.css">
+    <!--Esta página está un nivel más abajo dentro de la carpeta "lecciones" asi que para que se enlacen los estilos ponemos al principio ../-->
     <link rel="icon" href="../img/logo.svg" type="image/svg+xml">
     <script defer src="../js/main.js"></script>
 </head>
+
 <body data-leccion="15">
 
-    <header class="cabecera"> 
+    <header class="cabecera">
         <div class="fila">
-            <a href="../index.html"><img class="logo" class="logo-enlace" src="/img/logo.svg" alt="Logotipo de Aprende HTML y CSS"></a>
+            <a href="../index.html"><img class="logo" class="logo-enlace" src="/img/logo.svg"
+                    alt="Logotipo de Aprende HTML y CSS"></a>
             <h1>Aprende HTML y CSS</h1>
             <span class="etiqueta">Lección 15 de 22</span>
         </div>
@@ -65,7 +69,8 @@
 
         <main class="contenido">
             <h2>Tablas</h2>
-            <p>Una tabla organiza datos en filas y columnas. Úsala solo para eso: datos que se leen mejor en cuadrícula, como precios, horarios o comparativas.</p>
+            <p>Una tabla organiza datos en filas y columnas. Úsala solo para eso: datos que se leen mejor en cuadrícula,
+                como precios, horarios o comparativas.</p>
 
             <h3>Estructura básica</h3>
             <pre class="codigo"><code>&lt;table&gt;
@@ -134,18 +139,21 @@
     text-align: center;
 }</code></pre>
             <ul>
-                <li><code>border-collapse: collapse</code> fusiona los bordes de las celdas en uno solo. Sin ella, cada celda tiene su borde y queda un hueco doble.</li>
+                <li><code>border-collapse: collapse</code> fusiona los bordes de las celdas en uno solo. Sin ella, cada
+                    celda tiene su borde y queda un hueco doble.</li>
                 <li><code>caption-side: bottom</code> pone el título debajo de la tabla.</li>
                 <li>El <code>padding</code> va en las celdas y no en la tabla: así respiran.</li>
                 <li>El degradado de fondo es el mismo de la lección 13, aplicado a la tabla entera.</li>
             </ul>
 
             <div class="aviso error">
-                <strong>Error común:</strong> usar tablas para maquetar la página (columnas, menús, cabecera). Es una práctica antigua que daña la accesibilidad y no se adapta al móvil. Para eso están flexbox y grid.
+                <strong>Error común:</strong> usar tablas para maquetar la página (columnas, menús, cabecera). Es una
+                práctica antigua que daña la accesibilidad y no se adapta al móvil. Para eso están flexbox y grid.
             </div>
 
             <h3>Cabecera, cuerpo y pie</h3>
-            <p>En tablas largas conviene agrupar las filas según su función. Los navegadores y los lectores de pantalla las distinguen.</p>
+            <p>En tablas largas conviene agrupar las filas según su función. Los navegadores y los lectores de pantalla
+                las distinguen.</p>
             <pre class="codigo"><code>&lt;table&gt;
     &lt;thead&gt;
         &lt;tr&gt;&lt;th scope="col"&gt;Producto&lt;/th&gt;&lt;th scope="col"&gt;Precio&lt;/th&gt;&lt;/tr&gt;
@@ -161,22 +169,39 @@
             <div class="tabla-scroll">
                 <table class="tabla tabla-rayas">
                     <thead>
-                        <tr><th scope="col">Producto</th><th scope="col">Precio</th></tr>
+                        <tr>
+                            <th scope="col">Producto</th>
+                            <th scope="col">Precio</th>
+                        </tr>
                     </thead>
                     <tbody>
-                        <tr><td>Cuaderno</td><td>3 €</td></tr>
-                        <tr><td>Bolígrafo</td><td>1 €</td></tr>
-                        <tr><td>Carpeta</td><td>2 €</td></tr>
+                        <tr>
+                            <td>Cuaderno</td>
+                            <td>3 €</td>
+                        </tr>
+                        <tr>
+                            <td>Bolígrafo</td>
+                            <td>1 €</td>
+                        </tr>
+                        <tr>
+                            <td>Carpeta</td>
+                            <td>2 €</td>
+                        </tr>
                     </tbody>
                     <tfoot>
-                        <tr><th scope="row">Total</th><td>6 €</td></tr>
+                        <tr>
+                            <th scope="row">Total</th>
+                            <td>6 €</td>
+                        </tr>
                     </tfoot>
                 </table>
             </div>
-            <p>El atributo <code>scope</code> dice si un <code>th</code> es la cabecera de una columna (<code>col</code>) o de una fila (<code>row</code>). Es una ayuda para la accesibilidad.</p>
+            <p>El atributo <code>scope</code> dice si un <code>th</code> es la cabecera de una columna
+                (<code>col</code>) o de una fila (<code>row</code>). Es una ayuda para la accesibilidad.</p>
             <pre class="codigo"><code>.tabla-rayas tbody tr:nth-child(even) { background-color: rgba(83, 74, 183, .12); }
 .tabla-rayas tr:hover td { background-color: #EEEDFE; }</code></pre>
-            <p>Las pseudoclases de la lección 6 sirven aquí para pintar filas alternas (<code>nth-child(even)</code>) y resaltar la fila bajo el ratón.</p>
+            <p>Las pseudoclases de la lección 6 sirven aquí para pintar filas alternas (<code>nth-child(even)</code>) y
+                resaltar la fila bajo el ratón.</p>
 
             <h3>Combinar celdas</h3>
             <pre class="codigo"><code>colspan="2"   /* la celda ocupa dos columnas */
@@ -221,20 +246,29 @@ rowspan="2"   /* la celda ocupa dos filas */</code></pre>
                     </tr>
                 </table>
             </div>
-            <p>Las cuotas son inventadas, solo sirven de ejemplo. Al combinar celdas, las filas siguientes tienen <strong>menos</strong> celdas, porque las que quedan tapadas no se escriben.</p>
+            <p>Las cuotas son inventadas, solo sirven de ejemplo. Al combinar celdas, las filas siguientes tienen
+                <strong>menos</strong> celdas, porque las que quedan tapadas no se escriben.</p>
 
             <div class="aviso truco">
-                <strong>Truco:</strong> antes de escribir el HTML, dibuja la tabla en papel con las celdas combinadas. Cuenta cuántas celdas hay en cada fila: así no te equivocas con los <code>colspan</code> y <code>rowspan</code>.
+                <strong>Truco:</strong> antes de escribir el HTML, dibuja la tabla en papel con las celdas combinadas.
+                Cuenta cuántas celdas hay en cada fila: así no te equivocas con los <code>colspan</code> y
+                <code>rowspan</code>.
             </div>
 
             <h3>Imágenes dentro de una tabla</h3>
-            <p>Cualquier contenido cabe en una celda: texto, enlaces o imágenes. Es la base de las tablas comparativas de productos:</p>
-            <pre class="codigo"><code>&lt;td&gt;&lt;img src="../img/movil1.jpg" alt="Foto del producto"&gt;&lt;/td&gt;</code></pre>
+            <p>Cualquier contenido cabe en una celda: texto, enlaces o imágenes. Es la base de las tablas comparativas
+                de productos:</p>
+            <pre
+                class="codigo"><code>&lt;td&gt;&lt;img src="../img/movil1.jpg" alt="Foto del producto"&gt;&lt;/td&gt;</code></pre>
             <div class="tabla-scroll">
                 <table class="tabla tabla-img">
                     <caption>Comparativa de ejemplo</caption>
                     <thead>
-                        <tr><th></th><th scope="col">Modelo A</th><th scope="col">Modelo B</th></tr>
+                        <tr>
+                            <th></th>
+                            <th scope="col">Modelo A</th>
+                            <th scope="col">Modelo B</th>
+                        </tr>
                     </thead>
                     <tbody>
                         <tr>
@@ -242,16 +276,105 @@ rowspan="2"   /* la celda ocupa dos filas */</code></pre>
                             <td><img src="../img/movil1.jpg" alt="Foto del modelo A"></td>
                             <td><img src="../img/movil2.jpg" alt="Foto del modelo B"></td>
                         </tr>
-                        <tr><th scope="row">Pantalla</th><td>6,1"</td><td>6,7"</td></tr>
-                        <tr><th scope="row">Memoria</th><td>128 GB</td><td>256 GB</td></tr>
-                        <tr><th scope="row">Batería</th><td>3.200 mAh</td><td>4.500 mAh</td></tr>
+                        <tr>
+                            <th scope="row">Pantalla</th>
+                            <td>6,1"</td>
+                            <td>6,7"</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Memoria</th>
+                            <td>128 GB</td>
+                            <td>256 GB</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Batería</th>
+                            <td>3.200 mAh</td>
+                            <td>4.500 mAh</td>
+                        </tr>
                     </tbody>
                 </table>
             </div>
 
             <div class="aviso truco">
-                <strong>Truco:</strong> envuelve cada tabla en un <code>div</code> con <code>overflow-x: auto</code>. Si la tabla es más ancha que el móvil, se desliza en horizontal en lugar de romper la página. Las demos de esta lección ya lo llevan.
+                <strong>Truco:</strong> envuelve cada tabla en un <code>div</code> con <code>overflow-x: auto</code>. Si
+                la tabla es más ancha que el móvil, se desliza en horizontal en lugar de romper la página. Las demos de
+                esta lección ya lo llevan.
             </div>
+
+            <h3>Tabla comparativa de 5x5</h3>
+            <p>Para terminar, una tabla de cinco dispositivos con cuatro características cada uno. Usa todo lo que has
+                visto: título, cabecera, cuerpo, columnas de cabecera de fila y filas alternas.</p>
+            <pre class="codigo"><code>&lt;table class="tabla tabla-rayas"&gt;
+    &lt;caption&gt;Comparativa de dispositivos (datos de ejemplo)&lt;/caption&gt;
+    &lt;thead&gt;
+        &lt;tr&gt;
+            &lt;th scope="col"&gt;Dispositivo&lt;/th&gt;
+            &lt;th scope="col"&gt;Pantalla&lt;/th&gt;
+            &lt;th scope="col"&gt;Memoria&lt;/th&gt;
+            &lt;th scope="col"&gt;Batería&lt;/th&gt;
+            &lt;th scope="col"&gt;Precio&lt;/th&gt;
+        &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+        &lt;tr&gt;
+            &lt;th scope="row"&gt;Móvil A&lt;/th&gt;
+            &lt;td&gt;6,1"&lt;/td&gt; ...
+        &lt;/tr&gt;
+        &lt;!-- cuatro filas más --&gt;
+    &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+            <div class="tabla-scroll">
+                <table class="tabla tabla-rayas tabla-5x5">
+                    <caption>Comparativa de dispositivos (datos de ejemplo)</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Dispositivo</th>
+                            <th scope="col">Pantalla</th>
+                            <th scope="col">Memoria</th>
+                            <th scope="col">Batería</th>
+                            <th scope="col">Precio</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Móvil A</th>
+                            <td>6,1"</td>
+                            <td>128 GB</td>
+                            <td>3.200 mAh</td>
+                            <td>399 €</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Móvil B</th>
+                            <td>6,7"</td>
+                            <td>256 GB</td>
+                            <td>4.500 mAh</td>
+                            <td>599 €</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Tableta</th>
+                            <td>10,9"</td>
+                            <td>64 GB</td>
+                            <td>7.600 mAh</td>
+                            <td>449 €</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Portátil</th>
+                            <td>14"</td>
+                            <td>512 GB</td>
+                            <td>52 Wh</td>
+                            <td>799 €</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Consola portátil</th>
+                            <td>7"</td>
+                            <td>512 GB</td>
+                            <td>4.310 mAh</td>
+                            <td>549 €</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>Los datos son inventados, el propósito es practicar con las tablas.</p>
 
             <div class="paginacion">
                 <a href="14-carrusel.html" class="boton">Anterior</a>
@@ -266,4 +389,5 @@ rowspan="2"   /* la celda ocupa dos filas */</code></pre>
         <a class="pie-enlace" href="../contacto.html">Contacto</a>
     </footer>
 </body>
+
 </html>

@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="../css/estilos.css"> <!--Esta página está un nivel más abajo dentro de la carpeta "lecciones" asi que para que se enlacen los estilos ponemos al principio ../-->
     <link rel="icon" href="../img/logo.svg" type="image/svg+xml">
     <script defer src="../js/main.js"></script>
+    <script defer src="../js/galeria.js"></script>
 </head>
 <body data-leccion="8">
 
@@ -76,7 +77,7 @@
 
 .galeria {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 1.2rem;
 }
 .foto img {
@@ -85,7 +86,7 @@
     aspect-ratio: 4 / 3;
     object-fit: cover;
 }</code></pre>
-            <p><code>repeat(3, 1fr)</code> crea tres columnas iguales y <code>gap</code> deja hueco entre ellas. Con <code>aspect-ratio</code> y <code>object-fit: cover</code> todas las fotos tienen la misma proporción aunque el original sea distinto, recortándose sin deformarse.</p>
+            <p><code>repeat(4, 1fr)</code> crea cuatro columnas iguales y <code>gap</code> deja hueco entre ellas. Con <code>aspect-ratio</code> y <code>object-fit: cover</code> todas las fotos tienen la misma proporción aunque el original sea distinto, recortándose sin deformarse.</p>
 
             <div class="aviso truco">
                 <strong>Truco:</strong> para que una celda ocupe más sitio, usa <code>grid-column: span 2;</code> (dos columnas) o <code>grid-row: span 2;</code> (dos filas).
@@ -105,13 +106,23 @@
 /* Efecto 3: giro */
 .giro img:hover { transform: rotate(5deg) scale(1.2); }</code></pre>
 
-            <div class="galeria">
-                <div class="foto zoom"><img src="../img/paisaje.jpg" alt="Paisaje con efecto zoom"></div>
-                <div class="foto zoom"><img src="../img/paisaje1.jpg" alt="Paisaje con efecto zoom"></div>
-                <div class="foto gris"><img src="../img/paisaje2.jpg" alt="Paisaje con efecto de gris a color"></div>
-                <div class="foto gris"><img src="../img/paisaje3.jpg" alt="Paisaje con efecto de gris a color"></div>
-                <div class="foto giro"><img src="../img/paisaje4.jpg" alt="Paisaje con efecto de giro"></div>
-                <div class="foto giro"><img src="../img/paisaje5.jpg" alt="Paisaje con efecto de giro"></div>
+            <div class="galeria galeria-4">
+                <div class="foto zoom"><img src="../img/paisaje.jpg" alt="Paisaje 1"></div>
+                <div class="foto gris"><img src="../img/paisaje1.jpg" alt="Paisaje 2"></div>
+                <div class="foto giro"><img src="../img/paisaje2.jpg" alt="Paisaje 3"></div>
+                <div class="foto zoom"><img src="../img/paisaje3.jpg" alt="Paisaje 4"></div>
+                <div class="foto gris"><img src="../img/paisaje4.jpg" alt="Paisaje 5"></div>
+                <div class="foto giro"><img src="../img/paisaje5.jpg" alt="Paisaje 6"></div>
+                <div class="foto zoom"><img src="../img/paisaje6.jpg" alt="Paisaje 7"></div>
+                <div class="foto gris"><img src="../img/paisaje7.jpg" alt="Paisaje 8"></div>
+                <div class="foto giro"><img src="../img/paisaje8.jpg" alt="Paisaje 9"></div>
+                <div class="foto zoom"><img src="../img/paisaje9.jpg" alt="Paisaje 10"></div>
+                <div class="foto gris"><img src="../img/paisaje10.jpg" alt="Paisaje 11"></div>
+                <div class="foto giro"><img src="../img/paisaje11.jpg" alt="Paisaje 12"></div>
+                <div class="foto zoom"><img src="../img/paisaje12.jpg" alt="Paisaje 13"></div>
+                <div class="foto gris"><img src="../img/paisaje13.jpg" alt="Paisaje 14"></div>
+                <div class="foto giro"><img src="../img/paisaje14.jpg" alt="Paisaje 15"></div>
+                <div class="foto zoom"><img src="../img/paisaje15.jpg" alt="Paisaje 16"></div>
             </div>
 
             <p>Tres piezas se combinan en cada efecto:</p>
@@ -137,6 +148,25 @@
             <div class="paginacion">
                 <a href="07-listas.html" class="boton">Anterior</a>
                 <a href="09-display-plantilla.html" class="boton primario">Siguiente</a>
+            </div>
+            <h3>How To de W3Schools: imágenes ampliadas (Modal Images)</h3>
+            <p>La galería de arriba usa un ejemplo de la colección «How To» de W3Schools, adaptado al estilo de esta web. Al pulsar una foto se abre en grande sobre un fondo oscuro, con su descripción debajo. Se cierra con la cruz, pulsando fuera de la foto o con la tecla Escape.</p>
+            <pre class="codigo"><code>&lt;div id="modal" class="modal"&gt;
+    &lt;button type="button" id="modal-cerrar" class="modal-cerrar"
+            aria-label="Cerrar"&gt;&amp;times;&lt;/button&gt;
+    &lt;img id="modal-img" class="modal-img" alt=""&gt;
+    &lt;p id="modal-pie" class="modal-pie"&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+            <ul>
+                <li>El modal está oculto (<code>display: none</code>) hasta que JavaScript le añade la clase <code>abierto</code>.</li>
+                <li>Con <code>position: fixed</code> y <code>inset: 0</code> ocupa toda la ventana, por encima del resto.</li>
+                <li>Al pulsar una foto, JavaScript copia su <code>src</code> y su <code>alt</code> en el modal.</li>
+            </ul>
+
+            <div id="modal" class="modal">
+                <button type="button" id="modal-cerrar" class="modal-cerrar" aria-label="Cerrar">&times;</button>
+                <img id="modal-img" class="modal-img" alt="">
+                <p id="modal-pie" class="modal-pie"></p>
             </div>
         </main>
     </div>
