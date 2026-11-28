@@ -1,18 +1,22 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CSS: hojas de estilo</title>
-    <link rel="stylesheet" href="../css/estilos.css"> <!--Esta página está un nivel más abajo dentro de la carpeta "lecciones" asi que para que se enlacen los estilos ponemos al principio ../-->
+    <link rel="stylesheet" href="../css/estilos.css">
+    <!--Esta página está un nivel más abajo dentro de la carpeta "lecciones" asi que para que se enlacen los estilos ponemos al principio ../-->
     <link rel="icon" href="../img/logo.svg" type="image/svg+xml">
     <script defer src="../js/main.js"></script>
 </head>
+
 <body data-leccion="3">
 
-    <header class="cabecera"> 
+    <header class="cabecera">
         <div class="fila">
-            <a href="../index.html"><img class="logo" class="logo-enlace" src="/img/logo.svg" alt="Logotipo de Aprende HTML y CSS"></a>
+            <a href="../index.html"><img class="logo" class="logo-enlace" src="/img/logo.svg"
+                    alt="Logotipo de Aprende HTML y CSS"></a>
             <h1>Aprende HTML y CSS</h1>
             <span class="etiqueta">Lección 3 de 22</span>
         </div>
@@ -65,56 +69,355 @@
 
         <main class="contenido">
             <h2>CSS: hojas de estilo</h2>
-            <p>CSS significa Hojas de Estilo en Cascada. Con HTML defines la estructura de la página y con CSS decides cómo se ve: colores, tamaños, espacios y posición.</p>
+            <p>CSS significa Hojas de Estilo en Cascada. Con HTML defines la estructura de la página y con CSS decides
+                cómo se ve: colores, tamaños, espacios, bordes y posición. HTML sin CSS queda «desnudo»; CSS sin HTML no
+                tiene nada que decorar. Se complementan.</p>
+            <p>CSS ha evolucionado con el tiempo: CSS1, CSS2 y CSS3 fueron añadiendo mejoras, nuevos elementos y efectos
+                en dos y tres dimensiones. Lo que aprendes aquí es CSS3, que es el que usan hoy todos los navegadores.
+            </p>
 
             <h3>Cómo se escribe una regla</h3>
             <pre class="codigo"><code>selector {
     propiedad: valor;
 }
-<!--Si escribes una etiqueta <style> real dentro de un <pre>, el navegador la ejecuta en vez de mostrarla-->
+
 h1 {
     color: orange;
     text-align: center;
 }</code></pre>
-            <p>El selector dice a qué elementos se aplica, y entre llaves van las declaraciones: cada propiedad con su valor y un punto y coma al final.</p>
+            <p>El selector dice a qué elementos se aplica. Entre llaves van las declaraciones: cada una con su
+                propiedad, dos puntos, el valor y un punto y coma al final.</p>
 
             <h3>Tres formas de aplicar CSS</h3>
 
-            <p class="rotulo">A. Con el atributo style, dentro de la etiqueta</p>
+            <h4>A. Con el atributo style, dentro de la etiqueta</h4>
             <pre class="codigo"><code>&lt;p style="font-family: Arial; font-size: 12px;"&gt;
     Este texto se ve en Arial de 12 píxeles
 &lt;/p&gt;</code></pre>
 
-            <p class="rotulo">B. Con la etiqueta style, dentro del head</p>
+            <h4>B. Con la etiqueta style, dentro del head</h4>
             <pre class="codigo"><code>&lt;head&gt;
     &lt;style&gt;
         h1 { color: #00ff00; }
+        h2 { color: #dda0dd; }
         p  { color: rgb(0, 0, 255); }
     &lt;/style&gt;
 &lt;/head&gt;</code></pre>
 
-            <p class="rotulo">C. Con un fichero independiente enlazado desde el head</p>
-    <pre class="codigo"><code>&lt;head&gt;
+            <h4>C. Con un fichero independiente enlazado desde el head</h4>
+            <pre class="codigo"><code>&lt;head&gt;
     &lt;link rel="stylesheet" href="css/estilos.css"&gt;
-&lt;/head&gt;</code></pre>
+&lt;/head&gt;
 
+/* Otra forma de importarlo, dentro de una etiqueta style: */
+&lt;style&gt;
+    @import url("css/estilos.css");
+&lt;/style&gt;</code></pre>
             <div class="aviso truco">
-                <strong>Truco:</strong> la opción C es la que usa esta web y la recomendada. Un solo fichero de estilos sirve para todas las páginas, y si cambias un color, cambia en todas.
+                <strong>Truco:</strong> la opción C es la que usa esta web y la recomendada. Un solo fichero de estilos
+                sirve para todas las páginas: si cambias un color, cambia en todas. <code>link</code> es mejor que
+                <code>@import</code>, porque el navegador descarga el fichero antes. En <code>link</code> no hace falta
+                <code>type="text/css"</code>.
+            </div>
+            <div class="aviso error">
+                <strong>Error común:</strong> abusar del atributo <code>style</code>. Mezcla el contenido con el aspecto
+                y es muy difícil de mantener: para cambiar el color de diez párrafos tendrías que tocar diez etiquetas.
+                Resérvalo para pruebas rápidas.
+            </div>
+
+            <h3>Comentarios en CSS</h3>
+            <pre class="codigo"><code>/* Este es un comentario en CSS.
+   Puede ocupar varias líneas. */
+body {
+    background-color: #d0e4fe;   /* también al lado de una declaración */
+}</code></pre>
+            <p>Los comentarios de CSS se escriben entre <code>/*</code> y <code>*/</code>, igual que en C++, C#, Java o
+                JavaScript. No se parecen a los de HTML (<code>&lt;!-- --&gt;</code>).</p>
+
+            <h3>Tu primer CSS</h3>
+            <div class="columnas">
+                <div>
+                    <p class="rotulo">Código CSS</p>
+                    <pre class="codigo"><code>body {
+    background-color: #d0e4fe;
+}
+
+h1 {
+    color: orange;
+    text-align: center;
+}
+
+p {
+    font-family: "Times New Roman";
+    font-size: 20px;
+}</code></pre>
+                </div>
+                <div>
+                    <p class="rotulo">Resultado</p>
+                    <div class="resultado demo-primer" style="background-color: #d0e4fe;">
+                        <h1>Mi primer ejemplo CSS</h1>
+                        <p>Esto es un párrafo.</p>
+                    </div>
+                </div>
             </div>
 
             <h3>Formas de escribir un color</h3>
-    <pre class="codigo"><code>color: red;                  /* nombre en inglés */
-color: #004433;              /* código hexadecimal */
-color: rgb(23, 56, 123);     /* rojo, verde, azul */
-color: rgba(23, 56, 123, 0.7); /* con transparencia */</code></pre>
+            <div class="columnas">
+                <div>
+                    <p class="rotulo">Código CSS</p>
+                    <pre class="codigo"><code>color: red;                     /* nombre en inglés */
+color: #004433;                 /* hexadecimal */
+color: rgb(23, 56, 123);        /* rojo, verde, azul */
+color: rgba(23, 56, 123, 0.7);  /* con transparencia */</code></pre>
+                </div>
+                <div>
+                    <p class="rotulo">Resultado</p>
+                    <div class="resultado">
+                        <p style="color: red;">red</p>
+                        <p style="color: #004433;">#004433</p>
+                        <p style="color: rgb(23, 56, 123);">rgb(23, 56, 123)</p>
+                        <p style="color: rgba(23, 56, 123, 0.4);">rgba(23, 56, 123, 0.4)</p>
+                    </div>
+                </div>
+            </div>
+            <ul>
+                <li>El hexadecimal son tres pares de cifras: rojo, verde y azul, de <code>00</code> a <code>ff</code>.
+                </li>
+                <li><code>rgb()</code> usa los mismos tres valores, pero de 0 a 255.</li>
+                <li><code>rgba()</code> añade un cuarto valor, la opacidad, de 0 (invisible) a 1 (opaco).</li>
+            </ul>
+            <div class="aviso truco">
+                <strong>Truco:</strong> elige tus colores en una paleta como <a
+                    href="https://color.adobe.com/es/create/color-wheel" target="_blank" rel="noopener noreferrer">Adobe
+                    Color</a> y copia el código hexadecimal.
+            </div>
+
+            <h3>Estilos de texto</h3>
+            <div class="columnas">
+                <div>
+                    <p class="rotulo">Código CSS</p>
+                    <pre class="codigo"><code>text-decoration: underline;     /* subrayado */
+text-decoration: line-through;  /* tachado */
+text-decoration: none;          /* quitarlo (enlaces) */
+font-style: italic;             /* cursiva */
+font-weight: bold;              /* negrita */
+text-align: center;             /* alineación */</code></pre>
+                </div>
+                <div>
+                    <p class="rotulo">Resultado</p>
+                    <div class="resultado">
+                        <p style="text-decoration: underline;">Texto subrayado</p>
+                        <p style="text-decoration: line-through;">Texto tachado</p>
+                        <p style="font-style: italic;">Texto en cursiva</p>
+                        <p style="font-weight: bold;">Texto en negrita</p>
+                        <p style="text-align: center;">Texto centrado</p>
+                    </div>
+                </div>
+            </div>
+            <p><code>text-align</code> admite <code>left</code>, <code>center</code>, <code>right</code> y
+                <code>justify</code> (justificado).</p>
+
+            <h3>Margen, borde y relleno</h3>
+            <p>Desde la lección de cajas flotantes verás con más calma el modelo de caja. Por ahora, estas son las
+                propiedades básicas:</p>
+            <div class="columnas">
+                <div>
+                    <p class="rotulo">Código CSS</p>
+                    <pre class="codigo"><code>margin: 20px;                     /* los cuatro lados */
+margin: 10px 20px 30px 40px;      /* arriba, derecha, abajo, izquierda */
+margin-left: 10px;                /* un solo lado */
+
+padding: 15px;                    /* espacio dentro del borde */
+padding-top: 5px;                 /* un solo lado */
+
+border: 3px solid #26215C;        /* grosor, estilo y color */</code></pre>
+                </div>
+                <div>
+                    <p class="rotulo">Resultado</p>
+                    <div class="resultado" style="background-color: #CECBF6;">
+                        <div
+                            style="margin: 1rem 2rem 3rem 4rem; padding: 1.5rem; border: 3px solid #26215C; background-color: white;">
+                            Caja con margin, padding y border
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <ul>
+                <li>El <strong>margin</strong> es el espacio por fuera del borde: en el resultado, el hueco lila
+                    alrededor de la caja.</li>
+                <li>El <strong>padding</strong> es el espacio por dentro, entre el borde y el contenido.</li>
+                <li>Con cuatro valores, el orden es el de las agujas del reloj: arriba, derecha, abajo, izquierda. Con
+                    dos, el primero es arriba y abajo, y el segundo, derecha e izquierda.</li>
+                <li>Cada lado tiene su versión: <code>margin-top</code>, <code>margin-right</code>,
+                    <code>margin-bottom</code> y <code>margin-left</code>. Con <code>padding</code> es igual.</li>
+            </ul>
+
+            <h3>Bordes con detalle</h3>
+            <div class="columnas">
+                <div>
+                    <p class="rotulo">Código CSS</p>
+                    <pre class="codigo"><code>h1 {
+    background-color: brown;
+    color: white;
+    border: solid 5px black;
+    border-radius: 25px;
+    text-align: center;
+}
+
+border-width: 0 5px 0 5px;        /* solo derecha e izquierda */
+border-radius: 10px 0 30px 0;     /* esquinas distintas */</code></pre>
+                </div>
+                <div>
+                    <p class="rotulo">Resultado</p>
+                    <div class="resultado">
+                        <p
+                            style="background-color: brown; color: white; border: solid 5px black; border-radius: 25px; text-align: center; padding: 0.8rem;">
+                            Título con borde redondeado</p>
+                        <p
+                            style="border-style: solid; border-color: #534AB7; border-width: 0 5px 0 5px; padding: 0.8rem; text-align: center;">
+                            Borde solo a los lados</p>
+                        <p
+                            style="border: 3px solid #534AB7; border-radius: 10px 0 30px 0; padding: 0.8rem; text-align: center;">
+                            Esquinas distintas</p>
+                    </div>
+                </div>
+            </div>
+            <p>Con <code>border-width</code> y cuatro valores controlas el grosor de cada lado por separado. Un
+                <code>0</code> en un lado lo quita. Para que se vea ese borde también hace falta
+                <code>border-style</code>.</p>
+
+            <h3>box-sizing: cómo se calcula el ancho</h3>
+            <div class="columnas">
+                <div>
+                    <p class="rotulo">Código CSS</p>
+                    <pre class="codigo"><code>caja {
+    width: 150px;
+    padding: 20px;
+    border: 5px solid;
+}
+
+box-sizing: content-box;  /* ancho total: 200px */
+box-sizing: border-box;   /* ancho total: 150px */</code></pre>
+                </div>
+                <div>
+                    <p class="rotulo">Resultado</p>
+                    <div class="resultado" style="display: flex; flex-wrap: wrap; gap: 1rem;">
+                        <div
+                            style="width: 15rem; padding: 2rem; border: 0.5rem solid #26215C; background-color: #EEEDFE; box-sizing: content-box;">
+                            content-box</div>
+                        <div
+                            style="width: 15rem; padding: 2rem; border: 0.5rem solid #26215C; background-color: #EEEDFE; box-sizing: border-box;">
+                            border-box</div>
+                    </div>
+                </div>
+            </div>
+            <p>Las dos cajas tienen el mismo <code>width</code>, pero la primera mide más. Con <code>content-box</code>
+                (el valor por defecto) el ancho es solo el del contenido y se le suman el padding y el borde. Con
+                <code>border-box</code> el ancho llega hasta el borde, y todo lo demás cabe dentro.</p>
+            <div class="aviso truco">
+                <strong>Truco:</strong> pon <code>* { box-sizing: border-box; }</code> al principio de tu CSS. Así las
+                cuentas son más fáciles: una caja de <code>width: 50%</code> mide el 50 % aunque tenga relleno y borde.
+            </div>
+
+            <h3>overflow: cuando el contenido no cabe</h3>
+            <div class="columnas">
+                <div>
+                    <p class="rotulo">Código CSS</p>
+                    <pre class="codigo"><code>overflow: visible;  /* se sale de la caja (por defecto) */
+overflow: hidden;   /* se corta lo que sobra */
+overflow: auto;     /* barra de desplazamiento si hace falta */</code></pre>
+                </div>
+                <div>
+                    <p class="rotulo">Resultado</p>
+                    <div class="resultado">
+                        <div style="height: 7rem; overflow: auto; border: 1px solid #B4B2A9; padding: 0.8rem;">
+                            <p>Esta caja tiene una altura fija, y el texto es más largo que la caja. Con overflow auto
+                                aparece una barra de desplazamiento para poder leer lo que no cabe. Sigue leyendo para
+                                ver cómo funciona la barra, y comprueba que puedes bajar hasta el final del texto.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
             <h3>Selectores de relación</h3>
-    <pre class="codigo"><code>h1 + h2 { color: pink; }   /* un h2 justo después de un h1 */
-h1 ~ h2 { color: pink; }   /* cualquier h2 hermano de un h1 */
-p &gt; span { color: pink; }  /* un span hijo directo de un p */</code></pre>
+            <p>Hasta ahora has seleccionado por el nombre de la etiqueta. Los selectores de relación eligen según la
+                posición del elemento en el HTML.</p>
 
+            <h4>Adyacente: h1 + h2</h4>
+            <div class="columnas">
+                <div>
+                    <p class="rotulo">Código CSS</p>
+                    <pre class="codigo"><code>h1 + h2 { color: #993556; }
+
+/* Un h2 que va justo después de un h1 */</code></pre>
+                </div>
+                <div>
+                    <p class="rotulo">Resultado</p>
+                    <div class="resultado sel-ady">
+                        <h1>Título h1</h1>
+                        <h2>Este h2 va justo después: cambia</h2>
+                        <h2>Este h2 es el siguiente: no cambia</h2>
+                    </div>
+                </div>
+            </div>
+
+            <h4>Hermano general: h1 ~ h2</h4>
+            <div class="columnas">
+                <div>
+                    <p class="rotulo">Código CSS</p>
+                    <pre class="codigo"><code>h1 ~ h2 { color: #993556; }
+
+/* Cualquier h2 que sea hermano de un h1
+   y venga después, aunque haya otras
+   etiquetas entre medias */</code></pre>
+                </div>
+                <div>
+                    <p class="rotulo">Resultado</p>
+                    <div class="resultado sel-her">
+                        <h1>Título h1</h1>
+                        <p>Un párrafo en medio.</p>
+                        <h2>Este h2 es hermano: cambia</h2>
+                        <h2>Este h2 también: cambia</h2>
+                    </div>
+                </div>
+            </div>
+
+            <h4>Hijo directo: p &gt; span</h4>
+            <div class="columnas">
+                <div>
+                    <p class="rotulo">Código CSS</p>
+                    <pre class="codigo"><code>p &gt; span { color: #993556; }
+
+/* Un span que sea hijo directo de un p,
+   y no un nieto */</code></pre>
+                </div>
+                <div>
+                    <p class="rotulo">Resultado</p>
+                    <div class="resultado sel-hij">
+                        <p>Un <span>span hijo directo</span> de un párrafo.</p>
+                        <p><em>Un <span>span nieto</span> dentro de em.</em></p>
+                    </div>
+                </div>
+            </div>
+            <p>Fíjate en el segundo párrafo: el <code>span</code> está dentro de un <code>em</code>, que a su vez está
+                dentro del <code>p</code>. No es hijo directo, así que no cambia.</p>
+
+            <h3>La cascada y !important</h3>
+            <p>La «C» de CSS es de <em>cascada</em>: cuando dos reglas afectan al mismo elemento, hay unas reglas de
+                prioridad.</p>
+            <ol>
+                <li>Gana la regla más <strong>específica</strong>: un <code>id</code> pesa más que una clase, y una
+                    clase más que una etiqueta.</li>
+                <li>Si tienen la misma especificidad, gana la que está <strong>después</strong> en el fichero.</li>
+                <li>Un <code>!important</code> salta todo lo anterior.</li>
+            </ol>
+            <pre
+                class="codigo"><code>h1 { color: green !important; }   /* se aplica siempre, gane quien gane */</code></pre>
             <div class="aviso error">
-                <strong>Error común:</strong> abusar de <code>!important</code>. Fuerza una regla por encima de todas las demás y luego es muy difícil de sobrescribir. Úsalo solo en último caso.
+                <strong>Error común:</strong> usar <code>!important</code> cada vez que una regla no funciona. Es como
+                gritar: luego solo se anula con otro <code>!important</code> más fuerte y el CSS se vuelve inmanejable.
+                Si una regla no se aplica, mira primero la especificidad y el orden. Es lo que te pasó en las lecciones
+                de menús.
             </div>
 
             <div class="paginacion">
@@ -130,4 +433,5 @@ p &gt; span { color: pink; }  /* un span hijo directo de un p */</code></pre>
         <a class="pie-enlace" href="../contacto.html">Contacto</a>
     </footer>
 </body>
+
 </html>

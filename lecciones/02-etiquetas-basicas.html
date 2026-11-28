@@ -1,18 +1,22 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Etiquetas básicas</title>
-    <link rel="stylesheet" href="../css/estilos.css"> <!--Esta página está un nivel más abajo dentro de la carpeta "lecciones" asi que para que se enlacen los estilos ponemos al principio ../-->
+    <link rel="stylesheet" href="../css/estilos.css">
+    <!--Esta página está un nivel más abajo dentro de la carpeta "lecciones" asi que para que se enlacen los estilos ponemos al principio ../-->
     <link rel="icon" href="../img/logo.svg" type="image/svg+xml">
     <script defer src="../js/main.js"></script>
 </head>
+
 <body data-leccion="2">
 
-    <header class="cabecera"> 
+    <header class="cabecera">
         <div class="fila">
-            <a href="../index.html"><img class="logo" class="logo-enlace" src="/img/logo.svg" alt="Logotipo de Aprende HTML y CSS"></a>
+            <a href="../index.html"><img class="logo" class="logo-enlace" src="/img/logo.svg"
+                    alt="Logotipo de Aprende HTML y CSS"></a>
             <h1>Aprende HTML y CSS</h1>
             <span class="etiqueta">Lección 2 de 22</span>
         </div>
@@ -65,29 +69,316 @@
 
         <main class="contenido">
             <h2>Etiquetas básicas</h2>
-            <p>Las etiquetas dan estructura y significado al texto. La mayoría tienen una de apertura y otra de cierre.</p>
+            <p>Las etiquetas básicas dan estructura y significado al texto. Casi todas tienen etiqueta de apertura y de
+                cierre, y se pueden combinar y anidar.</p>
 
+            <h3>Títulos, párrafos y separadores</h3>
             <div class="columnas">
                 <div>
                     <p class="rotulo">Código HTML</p>
-                    <pre class="codigo"><code>&lt;strong&gt;Importante&lt;/strong&gt;
-&lt;em&gt;Énfasis&lt;/em&gt;
-&lt;mark&gt;Resaltado&lt;/mark&gt;
-H&lt;sub&gt;2&lt;/sub&gt;O</code></pre>
+                    <pre class="codigo"><code>&lt;h1&gt;Título principal&lt;/h1&gt;
+&lt;h2&gt;Subtítulo&lt;/h2&gt;
+&lt;h3&gt;Apartado&lt;/h3&gt;
+&lt;p&gt;Un párrafo de texto.&lt;br&gt;
+Con un salto de línea.&lt;/p&gt;
+&lt;hr&gt;</code></pre>
+<!--El <pre> del cuadro de resultado va pegado al margen izquierdo a propósito. Si lo sangramos, el navegador cuenta esos espacios como parte del texto-->
                 </div>
                 <div>
                     <p class="rotulo">Resultado</p>
                     <div class="resultado">
-                        <p><strong>Importante</strong></p>
-                        <p><em>Énfasis</em></p>
-                        <p><mark>Resaltado</mark></p>
-                        <p>H<sub>2</sub>O</p>
+                        <h1>Título principal</h1>
+                        <h2>Subtítulo</h2>
+                        <h3>Apartado</h3>
+                        <p>Un párrafo de texto.<br>Con un salto de línea.</p>
+                        <hr>
+                    </div>
+                </div>
+            </div>
+            <ul>
+                <li><code>&lt;h1&gt;</code> a <code>&lt;h6&gt;</code> son seis niveles de título, del más grande al más
+                    pequeño. Usa un solo <code>&lt;h1&gt;</code> por página y no te saltes niveles.</li>
+                <li><code>&lt;p&gt;</code> es un párrafo. El navegador deja un espacio antes y después.</li>
+                <li><code>&lt;br&gt;</code> parte la línea sin empezar un párrafo nuevo.</li>
+                <li><code>&lt;hr&gt;</code> dibuja una línea horizontal que separa temas.</li>
+            </ul>
+            <div class="aviso error">
+                <strong>Error común:</strong> usar varios <code>&lt;br&gt;</code> seguidos para separar párrafos. Cada
+                párrafo debe ir en su propio <code>&lt;p&gt;</code>, y la separación la ajustas luego con
+                <code>margin</code> en CSS.
+            </div>
+
+            <h3>Dar formato al texto</h3>
+            <div class="tabla-scroll">
+                <table class="tabla tabla-rayas tabla-ref">
+                    <caption>Etiquetas de formato de texto</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Etiqueta</th>
+                            <th scope="col">Efecto</th>
+                            <th scope="col">Cuándo usarla</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>&lt;strong&gt;</code></td>
+                            <td>Negrita</td>
+                            <td>Texto importante</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;b&gt;</code></td>
+                            <td>Negrita</td>
+                            <td>Solo por aspecto, sin importancia añadida</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;em&gt;</code></td>
+                            <td>Cursiva</td>
+                            <td>Texto con énfasis</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;i&gt;</code></td>
+                            <td>Cursiva</td>
+                            <td>Términos extranjeros, pensamientos</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;u&gt;</code></td>
+                            <td>Subrayado</td>
+                            <td>Marcar un texto aparte, con cuidado: se confunde con un enlace</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;mark&gt;</code></td>
+                            <td>Resaltado</td>
+                            <td>Destacar una palabra</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;small&gt;</code></td>
+                            <td>Letra más pequeña</td>
+                            <td>Notas y letra pequeña</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;del&gt;</code></td>
+                            <td>Tachado</td>
+                            <td>Texto eliminado</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;ins&gt;</code></td>
+                            <td>Subrayado</td>
+                            <td>Texto añadido o insertado</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;sub&gt;</code></td>
+                            <td>Subíndice</td>
+                            <td>H<sub>2</sub>O</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;sup&gt;</code></td>
+                            <td>Superíndice</td>
+                            <td>x<sup>2</sup>, notas al pie</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;abbr&gt;</code></td>
+                            <td>Abreviatura</td>
+                            <td>Muestra el significado al pasar el ratón</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;pre&gt;</code></td>
+                            <td>Texto preformateado</td>
+                            <td>Respeta los espacios y saltos de línea</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="columnas">
+                <div>
+                    <p class="rotulo">Código HTML</p>
+                    <pre class="codigo"><code>&lt;p&gt;&lt;strong&gt;Importante&lt;/strong&gt; y &lt;em&gt;énfasis&lt;/em&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;u&gt;Subrayado&lt;/u&gt;, &lt;mark&gt;resaltado&lt;/mark&gt; y &lt;small&gt;pequeño&lt;/small&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;del&gt;Tachado&lt;/del&gt; y &lt;ins&gt;añadido&lt;/ins&gt;.&lt;/p&gt;
+&lt;p&gt;H&lt;sub&gt;2&lt;/sub&gt;O y x&lt;sup&gt;2&lt;/sup&gt;&lt;/p&gt;
+&lt;p&gt;&lt;abbr title="Hyper Text Markup Language"&gt;HTML&lt;/abbr&gt;&lt;/p&gt;
+&lt;pre&gt;  texto
+     preformateado&lt;/pre&gt;</code></pre>
+                </div>
+                <div>
+                    <p class="rotulo">Resultado</p>
+                    <div class="resultado">
+                        <p><strong>Importante</strong> y <em>énfasis</em>.</p>
+                        <p><u>Subrayado</u>, <mark>resaltado</mark> y <small>pequeño</small>.</p>
+                        <p><del>Tachado</del> y <ins>añadido</ins>.</p>
+                        <p>H<sub>2</sub>O y x<sup>2</sup></p>
+                        <p><abbr title="Hyper Text Markup Language">HTML</abbr></p>
+                        <pre>  texto
+     preformateado</pre>
+                    </div>
+                </div>
+            </div>
+            <div class="aviso truco">
+                <strong>Truco:</strong> piensa en el significado y no en el aspecto. <code>&lt;strong&gt;</code> y
+                <code>&lt;em&gt;</code> dicen «esto es importante» o «esto lleva énfasis», y los lectores de pantalla lo
+                tienen en cuenta. Si solo quieres cambiar el aspecto, lo correcto es usar CSS.
+            </div>
+            <div class="aviso error">
+                <strong>Error común:</strong> usar la etiqueta <code>&lt;center&gt;</code> para centrar. Está obsoleta:
+                hoy se centra con <code>text-align: center</code> en CSS.
+            </div>
+
+            <h3>Agrupar con div y span</h3>
+            <p>Las dos son etiquetas «sin significado», pensadas para darles estilo. La diferencia está en cómo se
+                colocan.</p>
+            <ul>
+                <li><code>&lt;div&gt;</code> es un bloque invisible: ocupa toda la línea y sirve para agrupar partes de
+                    la página.</li>
+                <li><code>&lt;span&gt;</code> va en línea: sirve para dar formato a una frase o a una palabra dentro de
+                    un texto.</li>
+            </ul>
+            <div class="columnas">
+                <div>
+                    <p class="rotulo">Código HTML</p>
+                    <pre class="codigo"><code>&lt;p&gt;Una &lt;span style="color: #534AB7; font-weight: bold;"&gt;palabra destacada&lt;/span&gt; en el texto.&lt;/p&gt;
+
+&lt;div style="border: 2px solid #534AB7; padding: 1rem;"&gt;
+    Esto es un bloque.
+&lt;/div&gt;</code></pre>
+                </div>
+                <div>
+                    <p class="rotulo">Resultado</p>
+                    <div class="resultado">
+                        <p>Una <span style="color: #534AB7; font-weight: bold;">palabra destacada</span> en el texto.
+                        </p>
+                        <div style="border: 2px solid #534AB7; padding: 1rem;">Esto es un bloque.</div>
                     </div>
                 </div>
             </div>
 
+            <h3>Comentarios</h3>
+            <pre class="codigo"><code>&lt;!-- Esto es un comentario: no se ve en la página --&gt;
+&lt;p&gt;Esto sí se ve.&lt;/p&gt;</code></pre>
+            <p>Los comentarios sirven para dejar notas en el código y para desactivar temporalmente una parte sin
+                borrarla. El usuario no los ve en pantalla, pero sí en el código fuente, así que no escribas nada
+                privado.</p>
+
+            <h3>Acentos y caracteres especiales</h3>
+            <p>Si tus ficheros se guardan en UTF-8 y tienes <code>&lt;meta charset="UTF-8"&gt;</code>, puedes escribir
+                tildes y la ñ directamente. Pero hay caracteres que HTML usa para su propia sintaxis, como
+                <code>&lt;</code> y <code>&gt;</code>, y para mostrarlos como texto hay que escribirlos con un código
+                llamado entidad.</p>
+            <div class="tabla-scroll">
+                <table class="tabla tabla-rayas tabla-ref">
+                    <caption>Entidades más habituales</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Carácter</th>
+                            <th scope="col">Código</th>
+                            <th scope="col">Qué es</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Á á</td>
+                            <td><code>&amp;Aacute;</code> <code>&amp;aacute;</code></td>
+                            <td>A con tilde</td>
+                        </tr>
+                        <tr>
+                            <td>É é</td>
+                            <td><code>&amp;Eacute;</code> <code>&amp;eacute;</code></td>
+                            <td>E con tilde</td>
+                        </tr>
+                        <tr>
+                            <td>Í í</td>
+                            <td><code>&amp;Iacute;</code> <code>&amp;iacute;</code></td>
+                            <td>I con tilde</td>
+                        </tr>
+                        <tr>
+                            <td>Ó ó</td>
+                            <td><code>&amp;Oacute;</code> <code>&amp;oacute;</code></td>
+                            <td>O con tilde</td>
+                        </tr>
+                        <tr>
+                            <td>Ú ú</td>
+                            <td><code>&amp;Uacute;</code> <code>&amp;uacute;</code></td>
+                            <td>U con tilde</td>
+                        </tr>
+                        <tr>
+                            <td>Ñ ñ</td>
+                            <td><code>&amp;Ntilde;</code> <code>&amp;ntilde;</code></td>
+                            <td>Eñe</td>
+                        </tr>
+                        <tr>
+                            <td>&lt;</td>
+                            <td><code>&amp;lt;</code></td>
+                            <td>Menor que (less than)</td>
+                        </tr>
+                        <tr>
+                            <td>&gt;</td>
+                            <td><code>&amp;gt;</code></td>
+                            <td>Mayor que (greater than)</td>
+                        </tr>
+                        <tr>
+                            <td>&amp;</td>
+                            <td><code>&amp;amp;</code></td>
+                            <td>Y comercial (ampersand)</td>
+                        </tr>
+                        <tr>
+                            <td>&quot;</td>
+                            <td><code>&amp;quot;</code></td>
+                            <td>Comillas dobles</td>
+                        </tr>
+                        <tr>
+                            <td>¿</td>
+                            <td><code>&amp;iquest;</code></td>
+                            <td>Interrogación de apertura</td>
+                        </tr>
+                        <tr>
+                            <td>¡</td>
+                            <td><code>&amp;iexcl;</code></td>
+                            <td>Exclamación de apertura</td>
+                        </tr>
+                        <tr>
+                            <td>©</td>
+                            <td><code>&amp;copy;</code></td>
+                            <td>Copyright</td>
+                        </tr>
+                        <tr>
+                            <td>€</td>
+                            <td><code>&amp;euro;</code></td>
+                            <td>Euro</td>
+                        </tr>
+                        <tr>
+                            <td>(espacio)</td>
+                            <td><code>&amp;nbsp;</code></td>
+                            <td>Espacio que no se parte ni se junta con otros</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="columnas">
+                <div>
+                    <p class="rotulo">Código HTML</p>
+                    <pre class="codigo"><code>&lt;p&gt;5 &amp;lt; 8 y 9 &amp;gt; 2&lt;/p&gt;
+&lt;p&gt;&amp;iquest;Todo bien? &amp;iexcl;Genial!&lt;/p&gt;
+&lt;p&gt;Precio: 10&amp;nbsp;&amp;euro;&lt;/p&gt;
+&lt;p&gt;&amp;copy; Mi web&lt;/p&gt;</code></pre>
+                </div>
+                <div>
+                    <p class="rotulo">Resultado</p>
+                    <div class="resultado">
+                        <p>5 &lt; 8 y 9 &gt; 2</p>
+                        <p>&iquest;Todo bien? &iexcl;Genial!</p>
+                        <p>Precio: 10&nbsp;&euro;</p>
+                        <p>&copy; Mi web</p>
+                    </div>
+                </div>
+            </div>
+            <div class="aviso error">
+                <strong>Error común:</strong> escribir las entidades en mayúsculas, como <code>&amp;AACUTE;</code>.
+                Distinguen entre mayúsculas y minúsculas: para la «Á» es <code>&amp;Aacute;</code>. Y ojo con
+                <code>&amp;#63;</code>: es el signo <code>?</code>. Para «¿» usa <code>&amp;iquest;</code> o
+                <code>&amp;#191;</code>.
+            </div>
             <div class="aviso truco">
-                <strong>Truco:</strong> usa <code>&lt;strong&gt;</code> y <code>&lt;em&gt;</code> mejor que <code>&lt;b&gt;</code> e <code>&lt;i&gt;</code>: describen el significado, no solo el aspecto.
+                <strong>Truco:</strong> usa <code>&amp;nbsp;</code> para que dos palabras no se separen al saltar de
+                línea (por ejemplo, «10&nbsp;€»). No lo uses para colocar espacios y «mover» el texto: eso se hace con
+                <code>margin</code> y <code>padding</code> en CSS.
             </div>
 
             <div class="paginacion">
@@ -103,4 +394,5 @@ H&lt;sub&gt;2&lt;/sub&gt;O</code></pre>
         <a class="pie-enlace" href="../contacto.html">Contacto</a>
     </footer>
 </body>
+
 </html>

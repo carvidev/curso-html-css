@@ -1,18 +1,22 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Menús</title>
-    <link rel="stylesheet" href="../css/estilos.css"> <!--Esta página está un nivel más abajo dentro de la carpeta "lecciones" asi que para que se enlacen los estilos ponemos al principio ../-->
+    <link rel="stylesheet" href="../css/estilos.css">
+    <!--Esta página está un nivel más abajo dentro de la carpeta "lecciones" asi que para que se enlacen los estilos ponemos al principio ../-->
     <link rel="icon" href="../img/logo.svg" type="image/svg+xml">
     <script defer src="../js/main.js"></script>
 </head>
+
 <body data-leccion="6">
 
-    <header class="cabecera"> 
+    <header class="cabecera">
         <div class="fila">
-            <a href="../index.html"><img class="logo" class="logo-enlace" src="/img/logo.svg" alt="Logotipo de Aprende HTML y CSS"></a>
+            <a href="../index.html"><img class="logo" class="logo-enlace" src="/img/logo.svg"
+                    alt="Logotipo de Aprende HTML y CSS"></a>
             <h1>Aprende HTML y CSS</h1>
             <span class="etiqueta">Lección 6 de 22</span>
         </div>
@@ -65,7 +69,8 @@
 
         <main class="contenido">
             <h2>Menús</h2>
-            <p>Un menú es una lista de enlaces con estilo. No necesitas nada nuevo: usas listas, enlaces, <code>display</code> y <code>:hover</code>, y cambias solo la forma de colocarlos.</p>
+            <p>Un menú es una lista de enlaces con estilo. No necesitas nada nuevo: usas listas, enlaces,
+                <code>display</code> y <code>:hover</code>, y cambias solo la forma de colocarlos.</p>
 
             <h3>1. Menú horizontal con float</h3>
             <pre class="codigo"><code>&lt;nav class="menu-h"&gt;
@@ -91,12 +96,17 @@
                     <li><a href="#">Inicio</a></li>
                     <li><a href="#">Descargas</a></li>
                     <li><a href="#">Registro</a></li>
+                    <li><a href="#">Novedades</a></li>
+                    <li><a href="#">Enlaces</a></li>
                 </ul>
             </nav>
-            <p>Los <code>li</code> flotan a la izquierda para ponerse en fila, y <code>overflow: hidden</code> en el contenedor evita que se colapse, como viste en la lección 5.</p>
+            <p>Los <code>li</code> flotan a la izquierda para ponerse en fila, y <code>overflow: hidden</code> en el
+                contenedor evita que se colapse, como viste en la lección 5.</p>
 
             <div class="aviso error">
-                <strong>Error común:</strong> poner el <code>padding</code> en el <code>li</code> en lugar de en el <code>a</code>. Así solo es clicable el texto. Con <code>display: block</code> y el <code>padding</code> en el enlace, lo es toda la zona.
+                <strong>Error común:</strong> poner el <code>padding</code> en el <code>li</code> en lugar de en el
+                <code>a</code>. Así solo es clicable el texto. Con <code>display: block</code> y el <code>padding</code>
+                en el enlace, lo es toda la zona.
             </div>
 
             <h3>2. Menú vertical</h3>
@@ -118,8 +128,11 @@
                 <a href="#">Descargas</a>
                 <a href="#">Registro</a>
                 <a href="#">Novedades</a>
+                <a href="#">Enlaces</a>
             </nav>
-            <p>Un enlace es <code>inline</code> por defecto. Con <code>display: block</code> pasa a ocupar su propia línea, y eso es lo que hace vertical al menú. <code>:active</code> se aplica mientras estás pulsando el enlace.</p>
+            <p>Un enlace es <code>inline</code> por defecto. Con <code>display: block</code> pasa a ocupar su propia
+                línea, y eso es lo que hace vertical al menú. <code>:active</code> se aplica mientras estás pulsando el
+                enlace.</p>
 
             <h3>3. Menú con flexbox</h3>
             <pre class="codigo"><code>.menu-flex { display: flex; background-color: #26215C; }
@@ -139,8 +152,11 @@
                 <a href="#">Servicios</a>
                 <a href="#">Galería</a>
                 <a href="#">Contacto</a>
+                <a href="#">Blog</a>
             </nav>
-            <p><code>display: flex</code> pone los enlaces en fila y <code>flex: 1</code> les reparte el ancho a partes iguales. Las pseudoclases eligen enlaces por su posición: <code>:first-child</code> el primero, <code>:last-child</code> el último y <code>:nth-child(even)</code> los pares.</p>
+            <p><code>display: flex</code> pone los enlaces en fila y <code>flex: 1</code> les reparte el ancho a partes
+                iguales. Las pseudoclases eligen enlaces por su posición: <code>:first-child</code> el primero,
+                <code>:last-child</code> el último y <code>:nth-child(even)</code> los pares.</p>
 
             <h3>4. Menú con grid</h3>
             <pre class="codigo"><code>.menu-grid {
@@ -161,8 +177,10 @@
                 <a href="#">Galería</a>
                 <a href="#">Ejemplos</a>
                 <a href="#">Contacto</a>
+                <a href="#">Blog</a>
             </nav>
-            <p><code>grid-auto-flow: column</code> hace que cada enlace ocupe una columna nueva. Cambiando a <code>row</code> en pantallas pequeñas pasa a vertical.</p>
+            <p><code>grid-auto-flow: column</code> hace que cada enlace ocupe una columna nueva. Cambiando a
+                <code>row</code> en pantallas pequeñas pasa a vertical.</p>
 
             <div class="paginacion">
                 <a href="05-cajas-flotantes.html" class="boton">Anterior</a>
@@ -177,4 +195,5 @@
         <a class="pie-enlace" href="../contacto.html">Contacto</a>
     </footer>
 </body>
+
 </html>

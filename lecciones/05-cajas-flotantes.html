@@ -1,18 +1,22 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cajas flotantes</title>
-    <link rel="stylesheet" href="../css/estilos.css"> <!--Esta página está un nivel más abajo dentro de la carpeta "lecciones" asi que para que se enlacen los estilos ponemos al principio ../-->
+    <link rel="stylesheet" href="../css/estilos.css">
+    <!--Esta página está un nivel más abajo dentro de la carpeta "lecciones" asi que para que se enlacen los estilos ponemos al principio ../-->
     <link rel="icon" href="../img/logo.svg" type="image/svg+xml">
     <script defer src="../js/main.js"></script>
 </head>
+
 <body data-leccion="5">
 
-    <header class="cabecera"> 
+    <header class="cabecera">
         <div class="fila">
-            <a href="../index.html"><img class="logo" class="logo-enlace" src="/img/logo.svg" alt="Logotipo de Aprende HTML y CSS"></a>
+            <a href="../index.html"><img class="logo" class="logo-enlace" src="/img/logo.svg"
+                    alt="Logotipo de Aprende HTML y CSS"></a>
             <h1>Aprende HTML y CSS</h1>
             <span class="etiqueta">Lección 5 de 22</span>
         </div>
@@ -65,33 +69,86 @@
 
         <main class="contenido">
             <h2>Cajas flotantes</h2>
-            <p>Para CSS, cada elemento de la página es una caja. Entender cómo se calculan esas cajas es la base de toda la maquetación.</p>
+            <p>Para CSS, cada elemento de la página es una caja, con o sin contenido. Entender cómo se calculan esas
+                cajas y cómo se colocan es la base de toda la maquetación. En esta lección ves las dos cosas: el modelo
+                de caja y la propiedad <code>float</code>.</p>
 
             <h3>El modelo de caja</h3>
-            <pre class="codigo"><code>margin   → espacio exterior, entre esta caja y las demás
-border   → el borde de la caja
-padding  → espacio entre el borde y el contenido
-content  → el contenido (texto, imágenes...)</code></pre>
-            <pre class="codigo"><code>margin: 20px;                /* los cuatro lados */
-margin: 5px 5px 10px 10px;   /* arriba, derecha, abajo, izquierda */
+            <p>Cada caja se compone de cuatro capas, de fuera hacia dentro:</p>
+            <div class="mc-margin">
+                <span>margin</span>
+                <div class="mc-border">
+                    <span>border</span>
+                    <div class="mc-padding">
+                        <span>padding</span>
+                        <div class="mc-contenido">Contenido: texto, imágenes...</div>
+                    </div>
+                </div>
+            </div>
+            <ul>
+                <li><strong>margin</strong>: el espacio entre el borde de la caja y las cajas de alrededor. Es
+                    transparente.</li>
+                <li><strong>border</strong>: el borde de la caja. Por defecto mide <code>0px</code>, así que no se ve.
+                </li>
+                <li><strong>padding</strong>: el espacio entre el borde y el contenido. Hace que el texto no quede
+                    pegado al borde.</li>
+                <li><strong>content</strong>: el contenido en sí.</li>
+            </ul>
+            <pre class="codigo"><code>margin: 20px;                  /* los cuatro lados */
+margin: 5px 5px 10px 10px;     /* arriba, derecha, abajo, izquierda */
+
 border: black 2px solid;
 border-radius: 25px;
-padding: 10px;
-padding-left: 10px;</code></pre>
 
-            <div class="aviso truco">
-                <strong>Truco:</strong> empieza siempre tu CSS con <code>* { margin: 0; box-sizing: border-box; }</code>. Reinicia los márgenes y hace que el ancho incluya el padding y el borde.
-            </div>
+padding: 10px;
+padding-left: 10px;            /* un solo lado */</code></pre>
+
+            <h3>Reiniciar estilos</h3>
+            <p>Cada navegador aplica sus propios márgenes por defecto. Por eso conviene empezar el CSS reiniciándolos,
+                para que el resultado sea igual en todos:</p>
+            <pre class="codigo"><code>* {
+    margin: 0px;
+    box-sizing: border-box;
+}</code></pre>
+            <p>El asterisco selecciona todos los elementos. Con <code>box-sizing: border-box</code>, el ancho de una
+                caja incluye el relleno y el borde. Ya lo tienes puesto desde el primer paso de tu proyecto.</p>
 
             <h3>La propiedad float</h3>
-            <p>Cuando una caja flota, se desplaza hasta el extremo izquierdo o derecho de su contenedor y las demás se colocan a su lado.</p>
-            <pre class="codigo"><code>float: left;    /* a la izquierda */
-float: right;   /* a la derecha */
-float: none;    /* valor por defecto, sin flotar */</code></pre>
+            <p>El posicionamiento flotante es el más difícil de entender, pero durante mucho tiempo fue el más
+                utilizado: con él se maquetaban la mayoría de las páginas complejas. Cuando una caja flota, se desplaza
+                hasta el extremo izquierdo o derecho de su contenedor y las demás se colocan a su lado.</p>
+            <div class="tabla-scroll">
+                <table class="tabla tabla-rayas tabla-ref">
+                    <caption>Las propiedades float y clear</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Propiedad</th>
+                            <th scope="col">Valores</th>
+                            <th scope="col">Se aplica a</th>
+                            <th scope="col">Qué hace</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>float</code></td>
+                            <td><code>left</code> | <code>right</code> | <code>none</code></td>
+                            <td>Todos los elementos</td>
+                            <td>Hace flotar el elemento hacia un lado. Por defecto es <code>none</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>clear</code></td>
+                            <td><code>none</code> | <code>left</code> | <code>right</code> | <code>both</code></td>
+                            <td>Elementos de bloque</td>
+                            <td>Indica el lado que no debe tener ninguna caja flotante al lado</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
 
+            <h3>Tres cajas flotando</h3>
             <div class="columnas">
                 <div>
-                    <p class="rotulo">Código</p>
+                    <p class="rotulo">Código CSS</p>
                     <pre class="codigo"><code>.izquierda { float: left; }
 .derecha   { float: right; }</code></pre>
                 </div>
@@ -104,14 +161,33 @@ float: none;    /* valor por defecto, sin flotar */</code></pre>
                     </div>
                 </div>
             </div>
+            <p>Sin <code>float</code>, las tres cajas se apilarían una debajo de otra. Con él, las dos primeras se pegan
+                a la izquierda y la tercera a la derecha.</p>
+
+            <h3>El uso original: texto alrededor de una imagen</h3>
+            <p>Para esto se inventó <code>float</code>: que el texto rodee a una imagen, como en una revista.</p>
+            <pre class="codigo"><code>.foto {
+    float: left;
+    width: 14rem;
+    margin: 0 1.6rem .8rem 0;
+}</code></pre>
+            <div class="resultado limpiar">
+                <img class="cf-foto" src="../img/paisaje.jpg" alt="Paisaje que el texto rodea">
+                <p>La imagen flota a la izquierda y el párrafo la rodea. El texto fluye por el espacio libre que queda a
+                    su derecha y, al pasar por debajo de la imagen, ocupa de nuevo todo el ancho. El margen derecho y el
+                    inferior de la foto evitan que las letras queden pegadas al borde.</p>
+                <p>Este segundo párrafo también fluye junto a la imagen mientras haya sitio. Prueba a estrechar y
+                    ensanchar la ventana para ver cómo se recoloca el texto.</p>
+            </div>
 
             <h3>El problema: el contenedor se colapsa</h3>
-            <p>Un contenedor solo contiene a sus hijos que no flotan. Si todos flotan, el contenedor se queda sin altura y su borde se queda en una línea:</p>
+            <p>Un contenedor solo contiene a los hijos que no flotan. Si todos flotan, el contenedor se queda sin altura
+                y su borde se queda en una línea:</p>
             <div class="demo">
                 <span class="demo-caja izquierda">Caja 1</span>
                 <span class="demo-caja izquierda">Caja 2</span>
             </div>
-            <p class="aparte">Las cajas se salen de su contenedor: ha perdido la altura.</p>
+            <p class="aparte">Las cajas se salen de su contenedor, que ha perdido la altura.</p>
 
             <h3>Dos soluciones</h3>
             <pre class="codigo"><code>/* 1. overflow en el contenedor */
@@ -119,11 +195,124 @@ float: none;    /* valor por defecto, sin flotar */</code></pre>
 
 /* 2. clear en un elemento que va después */
 .aparte { clear: both; }</code></pre>
-            <p>La primera línea es la que ya aplica la demo de arriba, con <code>.limpiar</code>. La segunda es la que corrige el párrafo situado tras la demo rota, para que no se enrolle alrededor de las cajas. <code>clear</code> admite los valores <code>left</code>, <code>right</code> y <code>both</code>.</p>
-
+            <p>La primera es la que aplica la demo de las tres cajas, con <code>.limpiar</code>. La segunda es la que
+                corrige el párrafo situado tras la demo rota, para que no se enrolle alrededor de las cajas.
+                <code>clear</code> admite los valores <code>left</code>, <code>right</code> y <code>both</code>.</p>
             <div class="aviso error">
-                <strong>Error común:</strong> olvidar limpiar los flotantes. Si el fondo o el borde de un contenedor «desaparece» o el texto se mete al lado de las cajas, falta un <code>overflow</code> o un <code>clear</code>.
+                <strong>Error común:</strong> olvidar limpiar los flotantes. Si el fondo o el borde de un contenedor
+                «desaparece», o el texto se mete al lado de las cajas, falta un <code>overflow</code> o un
+                <code>clear</code>.
             </div>
+
+            <h3>Ejemplo: cuatro cajas de colores</h3>
+            <p>Una estructura típica: una caja arriba que ocupa todo el ancho, dos cajas en una fila debajo (una a cada
+                lado) y otra caja final que ocupa de nuevo todo el ancho.</p>
+            <div class="columnas">
+                <div>
+                    <p class="rotulo">Código HTML</p>
+                    <pre class="codigo"><code>&lt;div class="cf-contenedor"&gt;
+    &lt;div class="cf-caja cf-azul"&gt;Caja azul&lt;/div&gt;
+    &lt;div class="cf-caja cf-verde izquierda"&gt;Caja verde&lt;/div&gt;
+    &lt;div class="cf-caja cf-roja derecha"&gt;Caja roja&lt;/div&gt;
+    &lt;div class="cf-caja cf-negra"&gt;Caja negra&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                </div>
+                <div>
+                    <p class="rotulo">Código CSS</p>
+                    <pre class="codigo"><code>.cf-caja  { height: 8rem; }
+.cf-verde { width: 40%; }
+.cf-roja  { width: 40%; }
+.cf-negra { clear: both; }</code></pre>
+                </div>
+            </div>
+            <div class="resultado">
+                <div class="cf-contenedor">
+                    <div class="cf-caja cf-azul">Caja azul</div>
+                    <div class="cf-caja cf-verde izquierda">Caja verde</div>
+                    <div class="cf-caja cf-roja derecha">Caja roja</div>
+                    <div class="cf-caja cf-negra">Caja negra</div>
+                </div>
+            </div>
+            <ul>
+                <li>La caja azul no flota: ocupa toda la fila, y las flotantes se colocan debajo.</li>
+                <li>La verde flota a la izquierda y la roja a la derecha. Cada una mide el 40 %, así que queda un hueco
+                    del 20 % entre las dos.</li>
+                <li>La negra lleva <code>clear: both</code>: no admite ninguna caja flotante a sus lados, así que baja
+                    hasta debajo de las dos.</li>
+            </ul>
+            <div class="aviso truco">
+                <strong>Truco:</strong> piensa siempre en la estructura de abajo arriba y de izquierda a derecha, en el
+                mismo orden en que escribes el HTML. Un elemento que flota se coloca <strong>después</strong> de los que
+                ya están, así que el orden en el código importa.
+            </div>
+
+            <h3>Ejemplo: línea negra, cuatro bolas y línea verde</h3>
+            <p>Otra estructura: una barra arriba, una fila de cuatro círculos y una barra abajo. Los círculos flotan y
+                la última barra los limpia.</p>
+            <div class="columnas">
+                <div>
+                    <p class="rotulo">Código HTML</p>
+                    <pre class="codigo"><code>&lt;div class="linea linea-negra"&gt;Línea negra&lt;/div&gt;
+&lt;div class="bola bola-azul"&gt;Bola azul&lt;/div&gt;
+&lt;div class="bola bola-amarilla"&gt;Bola amarilla&lt;/div&gt;
+&lt;div class="bola bola-roja"&gt;Bola roja&lt;/div&gt;
+&lt;div class="bola bola-azul"&gt;Bola azul&lt;/div&gt;
+&lt;div class="linea linea-verde"&gt;Línea verde&lt;/div&gt;</code></pre>
+                </div>
+                <div>
+                    <p class="rotulo">Código CSS</p>
+                    <pre class="codigo"><code>.bola {
+    float: left;
+    width: 25%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+}
+.linea-verde { clear: both; }</code></pre>
+                </div>
+            </div>
+            <div class="resultado">
+                <div class="bolas-demo">
+                    <div class="linea linea-negra">Línea negra</div>
+                    <div class="bola bola-azul">Bola azul</div>
+                    <div class="bola bola-amarilla">Bola amarilla</div>
+                    <div class="bola bola-roja">Bola roja</div>
+                    <div class="bola bola-azul">Bola azul</div>
+                    <div class="linea linea-verde">Línea verde</div>
+                </div>
+            </div>
+            <ul>
+                <li><code>width: 25%</code> hace que las cuatro bolas ocupen exactamente toda la fila.</li>
+                <li><code>aspect-ratio: 1</code> hace la altura igual que el ancho, y <code>border-radius: 50%</code>
+                    convierte el cuadrado en círculo.</li>
+                <li>La línea verde no flota y lleva <code>clear: both</code>, así que se queda debajo de las cuatro
+                    bolas.</li>
+            </ul>
+
+            <h3>Una cabecera con logo a un lado</h3>
+            <p>Combinar elementos en la misma línea es lo habitual en una cabecera: el logo a un lado y los textos al
+                otro.</p>
+            <div class="columnas">
+                <div>
+                    <p class="rotulo">Código HTML</p>
+                    <pre class="codigo"><code>&lt;header class="cabecera-tienda"&gt;
+    &lt;img class="derecha" src="logo.svg" alt="Logo"&gt;
+    &lt;h4&gt;Tienda de ropa&lt;/h4&gt;
+    &lt;p&gt;Moda para todos los días.&lt;/p&gt;
+&lt;/header&gt;
+
+.cabecera-tienda { overflow: hidden; }</code></pre>
+                </div>
+                <div>
+                    <p class="rotulo">Resultado</p>
+                    <header class="cf-header">
+                        <img class="derecha cf-logo" src="../img/logo.svg" alt="Logotipo de la web">
+                        <h4>Tienda de ropa</h4>
+                        <p>Moda para todos los días.</p>
+                    </header>
+                </div>
+            </div>
+            <p>El logo flota a la derecha y el título y el texto ocupan el resto. Si no pones
+                <code>overflow: hidden</code> en el <code>header</code>, la imagen se saldría por abajo.</p>
 
             <h3>Ejemplo práctico: paginación</h3>
             <pre class="codigo"><code>&lt;div id="paginacion"&gt;
@@ -137,14 +326,20 @@ float: none;    /* valor por defecto, sin flotar */</code></pre>
     padding: .5em;
     overflow: hidden;
 }</code></pre>
-            <div class="demo-pag"> <!--&laquo; y &raquo; son los caracteres « y ». Dentro de un bloque de código van como &amp;laquo;, para que se muestren como texto-->
+            <div class="demo-pag">
                 <span class="izquierda">&laquo; Anterior</span>
                 <span class="derecha">Siguiente &raquo;</span>
             </div>
+            <div class="aviso truco">
+                <strong>Truco:</strong> <code>float</code> sirve y es muy útil para rodear imágenes con texto. Para
+                colocar elementos en fila o en columnas, hoy se usan flexbox y grid, que verás en la lección 9 y son más
+                cómodos: no hace falta limpiar flotantes. Aun así, conviene entender <code>float</code>, porque lo vas a
+                encontrar en mucho código.
+            </div>
 
             <div class="paginacion">
-                <a href="04-enlaces-imagenes.html" class="boton">Anterior</a>
-                <a href="06-menus.html" class="boton primario">Siguiente</a>
+                <a href="enlaces-imagenes.html" class="boton">Anterior</a>
+                <a href="menus.html" class="boton primario">Siguiente</a>
             </div>
         </main>
     </div>
@@ -155,4 +350,5 @@ float: none;    /* valor por defecto, sin flotar */</code></pre>
         <a class="pie-enlace" href="../contacto.html">Contacto</a>
     </footer>
 </body>
+
 </html>

@@ -6,15 +6,18 @@
 */
 
 /* Estilos globales */
-* { /* Reinicia los márgenes y hace que el ancho incluya el borde */
+* {
+    /* Reinicia los márgenes y hace que el ancho incluya el borde */
     margin: 0;
     box-sizing: border-box;
 }
 
 /* Estilos generales */
-html { /* En html hace que 1rem sea 10px, y 1.6rem en body deja el texto en 16px */
+html {
+    /* En html hace que 1rem sea 10px, y 1.6rem en body deja el texto en 16px */
     font-size: 62.5%;
-    scroll-behavior: smooth; /* Desplazamiento suave */
+    scroll-behavior: smooth;
+    /* Desplazamiento suave */
 }
 
 body {
@@ -28,10 +31,7 @@ h1, h2, h3, h4 {
     font-weight: 600;
 }
 
-a,
-button,
-.boton,
-input[type="submit"],
+a, button, .boton, input[type="submit"],
 .tarjeta-bloque {
     cursor: url('../img/cursor-mano.svg') 16 16, pointer;
 }
@@ -48,10 +48,14 @@ input[type="submit"],
 }
 
 .fila {
-    display: flex; /* Pone los hijos de .fila en horizontal */
-    justify-content: space-between; /* manda el título a un lado y la etiqueta al otro */
-    align-items: center; /* Los centra en vertical */
-    flex-wrap: wrap; /* Deja que salten de línea si la pantalla es estrecha */
+    display: flex;
+    /* Pone los hijos de .fila en horizontal */
+    justify-content: space-between;
+    /* manda el título a un lado y la etiqueta al otro */
+    align-items: center;
+    /* Los centra en vertical */
+    flex-wrap: wrap;
+    /* Deja que salten de línea si la pantalla es estrecha */
     gap: 1.2rem;
 }
 
@@ -71,7 +75,8 @@ input[type="submit"],
     background-color: #EEEDFE;
     color: #3C3489;
     padding: 0.6rem 1.6rem;
-    border-radius: 1.6rem; /* Redondea las esquinas */
+    border-radius: 1.6rem;
+    /* Redondea las esquinas */
     font-size: 1.5rem;
 }
 
@@ -83,8 +88,10 @@ input[type="submit"],
 }
 
 .barra {
-    width: 5%; /* Es el progreso */
-    height: 100%; /* Para llenar la altura del carril */
+    width: 5%;
+    /* Es el progreso */
+    height: 100%;
+    /* Para llenar la altura del carril */
     background-color: #AFA9EC;
     border-radius: 0.4rem;
 }
@@ -92,8 +99,10 @@ input[type="submit"],
 /* Cuerpo de la página - menú lateral y contenido principal*/
 .contenedor {
     display: grid;
-    grid-template-columns: 26rem minmax(0, 1fr); /* Crea dos columnas: el menú de la barra lateral de 26rem (260px) y el contenido principal ocupando el resto. minmax(0, 1fr) evita que un contenido ancho desborde la columna */
-    min-height: 100vh; /* Hace que el contenedor ocupe al menos toda la altura de la pantalla, y así el menú gris llega hasta abajo */
+    grid-template-columns: 26rem minmax(0, 1fr);
+    /* Crea dos columnas: el menú de la barra lateral de 26rem (260px) y el contenido principal ocupando el resto. minmax(0, 1fr) evita que un contenido ancho desborde la columna */
+    min-height: 100vh;
+    /* Hace que el contenedor ocupe al menos toda la altura de la pantalla, y así el menú gris llega hasta abajo */
 }
 
 /* Aside o menú lateral */
@@ -110,12 +119,14 @@ input[type="submit"],
 }
 
 .menu ul {
-    list-style: none; /* Quita las puntos de la lista */
+    list-style: none;
+    /* Quita las puntos de la lista */
     padding: 0;
 }
 
 .menu a {
-    display: block; /* En los enlaces hace que toda la fila sea clicable, no solo el texto */
+    display: block;
+    /* En los enlaces hace que toda la fila sea clicable, no solo el texto */
     padding: 0.8rem;
     color: #2C2C2A;
     text-decoration: none;
@@ -124,12 +135,14 @@ input[type="submit"],
     transition: background-color 0.25s, padding-left 0.25s;
 }
 
-.menu a:hover { /* Cambia el fondo al pasar el ratón */
+.menu a:hover {
+    /* Cambia el fondo al pasar el ratón */
     background-color: #EEEDFE;
     padding-left: 1.4rem;
 }
 
-.menu a.activa { /* Pinta la lección actual con el color principal */
+.menu a.activa {
+    /* Pinta la lección actual con el color principal */
     background-color: #534AB7;
     color: white;
 }
@@ -148,6 +161,8 @@ input[type="submit"],
 /* Main o contenido principal */
 .contenido {
     padding: 3.2rem 4rem;
+    min-width: 0;
+    overflow-wrap: break-word;
 }
 
 .contenido h2 {
@@ -160,13 +175,90 @@ input[type="submit"],
     margin: 3.2rem 0 0.8rem;
 }
 
+.contenido h4 {
+    font-size: 1.9rem;
+    margin: 2rem 0 0.6rem;
+}
+
+/* Títulos dentro de los cuadros de resultado */
+.contenido .resultado h1 { font-size: 2.8rem; }
+.contenido .resultado h2 { font-size: 2.4rem; }
+.contenido .resultado h3 { font-size: 2rem; }
+.contenido .resultado h4 { font-size: 1.8rem; }
+.contenido .resultado h5 { font-size: 1.6rem; }
+.contenido .resultado h6 { font-size: 1.4rem; }
+
+.contenido .resultado h1,
+.contenido .resultado h2,
+.contenido .resultado h3,
+.contenido .resultado h4,
+.contenido .resultado h5,
+.contenido .resultado h6 {
+    margin: 0 0 0.6rem;
+}
+
+.contenido img,
+.contenido video,
+.contenido iframe,
+.contenido svg {
+    max-width: 100%;
+}
+
+.contenido img[usemap] {
+    height: auto;
+}
+
 .contenido .codigo {
     margin-bottom: 1.6rem;
+}
+
+.contenido pre.codigo {
+    padding: 5rem 1.8rem 1.8rem;
+    background-color: #26215C;
+    background-image:
+        radial-gradient(circle, #F0997B 0 0.45rem, transparent 0.5rem),
+        radial-gradient(circle, #FAC775 0 0.45rem, transparent 0.5rem),
+        radial-gradient(circle, #5DCAA5 0 0.45rem, transparent 0.5rem),
+        linear-gradient(#1B1747, #1B1747);
+    background-repeat: no-repeat;
+    background-size: 1.2rem 1.2rem, 1.2rem 1.2rem, 1.2rem 1.2rem, 100% 3.6rem;
+    background-position: 1.4rem 1.2rem, 3.2rem 1.2rem, 5rem 1.2rem, 0 0;
+    border-radius: 0.8rem;
+    box-shadow: 0 0.4rem 1.6rem rgba(38, 33, 92, 0.2);
+    color: #E4E2FB;
+    scrollbar-color: #7F77DD #1B1747;
+    tab-size: 4;
+}
+
+.contenido :not(pre) > code { /* selecciona cualquier <code> cuyo padre no sea un <pre> */
+    background-color: rgba(83, 74, 183, 0.12);
+    color: #3C3489;
+    padding: 0.1em 0.45em;
+    border-radius: 0.4rem;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 0.92em;
+    overflow-wrap: anywhere; /* hace que las expresiones largas se partan y no se desborden */
 }
 
 .contenido p {
     font-size: 1.7rem;
     line-height: 1.6;
+}
+
+.contenido .columnas {
+    align-items: stretch;
+}
+
+.contenido .columnas > div {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.contenido .columnas .codigo,
+.contenido .columnas .resultado {
+    flex: 1;
+    margin: 0;
 }
 
 /* Pie de página */
@@ -203,18 +295,21 @@ input[type="submit"],
 /* Contenido de la lección */
 .columnas {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(26rem, 1fr)); /* Crea tantas columnas de al menos 260px como quepan. En pantalla ancha, código y resultado van lado a lado, y en estrecha se apilan solos, sin media queries */
+    grid-template-columns: repeat(auto-fit, minmax(26rem, 1fr));
+    /* Crea tantas columnas de al menos 260px como quepan. En pantalla ancha, código y resultado van lado a lado, y en estrecha se apilan solos, sin media queries */
     gap: 2rem;
     margin-top: 2.4rem;
 }
 
-.contenido .rotulo { /* Ponemos juntas las 2 clases, así gana en especificidad a .contenido p, que tiene el tamaño de texto general */
+.contenido .rotulo {
+    /* Ponemos juntas las 2 clases, así gana en especificidad a .contenido p, que tiene el tamaño de texto general */
     font-size: 1.3rem;
     color: #5F5E5A;
     margin-bottom: 0.6rem;
 }
 
-.codigo { /* En el código añade scroll horizontal si una línea es muy larga, en lugar de romper el diseño */
+.codigo {
+    /* En el código añade scroll horizontal si una línea es muy larga, en lugar de romper el diseño */
     background-color: #26215C;
     color: #CECBF6;
     border-radius: 0.8rem;
@@ -272,7 +367,8 @@ input[type="submit"],
     display: inline-flex;
     /* inline-flex + align-items: center centra el texto en vertical */
     align-items: center;
-    min-height: 4.4rem; /* (44px) da un tamaño cómodo para tocar con el dedo en version móvil*/
+    min-height: 4.4rem;
+    /* (44px) da un tamaño cómodo para tocar con el dedo en version móvil*/
     padding: 0 2.4rem;
     border: 1px solid #B4B2A9;
     border-radius: 0.6rem;
@@ -286,14 +382,17 @@ input[type="submit"],
     background-color: #EEEDFE;
 }
 
-.boton.primario { /* Sin espacio entre las clases para seleccionar elementos que tienen ambas clases a la vez */
+.boton.primario {
+    /* Sin espacio entre las clases para seleccionar elementos que tienen ambas clases a la vez */
     background-color: #534AB7;
     border-color: #534AB7;
     color: white;
-    margin-left: auto; /* Empuja el botón a la derecha, aunque sea el único hijo */
+    margin-left: auto;
+    /* Empuja el botón a la derecha, aunque sea el único hijo */
 }
 
-.boton.primario:hover { /* Anima el cambio de color del :hover en lugar de hacerlo de golpe */
+.boton.primario:hover {
+    /* Anima el cambio de color del :hover en lugar de hacerlo de golpe */
     background-color: #26215C;
 }
 
@@ -302,8 +401,10 @@ input[type="submit"],
 @keyframes aparecer {
     from {
         opacity: 0;
-        transform: translateY(1.6rem); /* Mueve el elemento sin alterar el resto de la maquetación */
+        transform: translateY(1.6rem);
+        /* Mueve el elemento sin alterar el resto de la maquetación */
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -311,8 +412,10 @@ input[type="submit"],
 }
 
 .contenido {
-    animation: aparecer 0.5s ease-out; /* Aplica esa animación al contenido: nombre, duración y curva. ease-out empieza rápido y frena al final */
+    animation: aparecer 0.5s ease-out;
+    /* Aplica esa animación al contenido: nombre, duración y curva. ease-out empieza rápido y frena al final */
 }
+
 /* Índice - Portada */
 .portada-bloques {
     display: grid;
@@ -332,7 +435,7 @@ input[type="submit"],
 }
 
 .tarjeta-bloque:hover {
-    transform:  translateY(-0.4rem);
+    transform: translateY(-0.4rem);
 }
 
 .contenido .tarjeta-bloque h3 {
@@ -353,13 +456,24 @@ input[type="submit"],
     font-size: 1.5rem;
 }
 
+/* Etiquetas bássicas */
+.tabla-ref th,
+.tabla-ref td {
+    text-align: left;
+}
+
+.tabla-ref td:first-child {
+    white-space: nowrap;
+}
+
 /* Imágenes */
 .contenido figure {
     margin: 1.6rem 0;
 }
 
 .contenido figure img {
-    max-width: 100%; /* Solo se aplica a las imágenes dentro de figure*/
+    max-width: 100%;
+    /* Solo se aplica a las imágenes dentro de figure*/
     height: auto;
     border-radius: 0.8rem;
 }
@@ -382,11 +496,46 @@ input[type="submit"],
     color: white;
 }
 
+/* Lección CSS */
+.sel-ady h1 + h2 {
+    color: #993556;
+}
+
+.sel-her h1 ~ h2 {
+    color: #993556;
+}
+
+.sel-hij p > span {
+    color: #993556;
+    font-weight: bold;
+}
+
+.demo-primer h1 {
+    color: orange;
+    text-align: center;
+}
+
+.demo-primer p {
+    font-family: "Times New Roman", serif;
+    font-size: 2rem;
+}
+
 /* Estilos cajas flotantes */
-.izquierda { float: left; }
-.derecha { float: right; }
-.limpiar { overflow: hidden; }
-.aparte { clear: both; }
+.izquierda {
+    float: left;
+}
+
+.derecha {
+    float: right;
+}
+
+.limpiar {
+    overflow: hidden;
+}
+
+.aparte {
+    clear: both;
+}
 
 .demo {
     border: 2px solid #534AB7;
@@ -410,6 +559,113 @@ input[type="submit"],
     overflow: hidden;
 }
 
+/* Esquema del modelo de caja */
+.mc-margin,
+.mc-border,
+.mc-padding {
+    position: relative;
+    padding: 2.8rem 1.6rem 1.6rem;
+    text-align: center;
+}
+
+.mc-margin  { background-color: #FAEEDA; color: #412402; border-radius: 0.8rem; }
+.mc-border  { background-color: #5DCAA5; color: #04342C; }
+.mc-padding { background-color: #E1F5EE; color: #085041; }
+
+.mc-margin > span,
+.mc-border > span,
+.mc-padding > span {
+    position: absolute;
+    top: 0.6rem;
+    left: 1rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.mc-contenido {
+    background-color: white;
+    color: #2C2C2A;
+    border: 1px dashed #888780;
+    padding: 1.6rem;
+    font-size: 1.5rem;
+}
+
+/* Texto rodeando una imagen */
+.cf-foto {
+    float: left;
+    width: 14rem;
+    margin: 0 1.6rem 0.8rem 0;
+    border-radius: 0.6rem;
+}
+
+/* Cajas azul, verde, roja y negra */
+.cf-contenedor {
+    margin: 1.6rem 0;
+}
+
+.cf-caja {
+    height: 8rem;
+    padding: 1.6rem;
+    border-radius: 0.8rem;
+    color: white;
+    text-align: center;
+    font-size: 1.5rem;
+}
+
+.cf-azul  { background-color: #185FA5; }
+.cf-verde { background-color: #0F6E56; width: 40%; }
+.cf-roja  { background-color: #A32D2D; width: 40%; }
+.cf-negra { background-color: #2C2C2A; clear: both; }
+
+/* Líneas y bolas */
+.bolas-demo {
+    margin: 1.6rem 0;
+}
+
+.linea {
+    padding: 2.4rem 1.6rem;
+    font-size: 1.5rem;
+    border-radius: 0.6rem;
+}
+
+.linea-negra { background-color: #444441; color: white; }
+.linea-verde { background-color: #5DCAA5; color: #04342C; clear: both; }
+
+.bola {
+    float: left;
+    width: 25%;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    margin: 1.2rem 0;
+    padding: 0.8rem;
+    text-align: center;
+    font-size: 1.3rem;
+    overflow: hidden;
+}
+
+.bola-azul     { background-color: #378ADD; color: #042C53; }
+.bola-amarilla { background-color: #FAC775; color: #412402; }
+.bola-roja     { background-color: #E24B4A; color: #501313; }
+
+/* Cabecera con logo a la derecha */
+.cf-header {
+    overflow: hidden;
+    background-color: #FAEEDA;
+    color: #412402;
+    padding: 1.6rem 2rem;
+    border-radius: 0.8rem;
+}
+
+.cf-logo {
+    width: 5rem;
+    height: 5rem;
+}
+
+/* Menús */
 /* Menú horizontal con float */
 .menu-h {
     background-color: #534AB7;
@@ -456,7 +712,7 @@ input[type="submit"],
     font-size: 1.4rem;
 }
 
-.contenido .menu-v a:hover, 
+.contenido .menu-v a:hover,
 .contenido .menu-v a:active {
     background-color: #534AB7;
     color: white;
@@ -468,10 +724,12 @@ input[type="submit"],
     background-color: #26215C;
     border-radius: 0.8rem;
     margin: 1.6rem 0;
+    flex-wrap: wrap;
 }
 
 .contenido .menu-flex a {
-    flex: 1; /* equivale a escribir flex-grow: 1, flex-shrink: 1 y flex-basis: 0%. Hace que los elementos hijos de un contenedor flexible crezcan y se encojan de forma equitativa, repartiendo el espacio disponible en partes iguales sin importar su contenido inicial */
+    flex: 1;
+    /* equivale a escribir flex-grow: 1, flex-shrink: 1 y flex-basis: 0%. Hace que los elementos hijos de un contenedor flexible crezcan y se encojan de forma equitativa, repartiendo el espacio disponible en partes iguales sin importar su contenido inicial */
     text-align: center;
     padding: 1.2rem;
     color: white;
@@ -502,6 +760,11 @@ input[type="submit"],
     margin: 1.6rem 0;
 }
 
+.contenido .menu-grid {
+    overflow-x: auto;
+    grid-auto-columns: minmax(max-content, 1fr);
+}
+
 .contenido .menu-grid a {
     text-align: center;
     padding: 1.2rem;
@@ -520,9 +783,11 @@ input[type="submit"],
 .contenido ul,
 .contenido ol {
     padding-left: 2.4rem;
+    margin-top: 0.6rem;
 }
 
-.contenido ol ol { /* selecciona un ol dentro de otro ol, y le da letras en vez de números. Es la idea de "subapartados con otro formato" */
+.contenido ol ol {
+    /* selecciona un ol dentro de otro ol, y le da letras en vez de números. Es la idea de "subapartados con otro formato" */
     list-style-type: lower-alpha;
 }
 
@@ -661,8 +926,15 @@ input[type="submit"],
 }
 
 @keyframes ampliar {
-    from { transform: scale(0.6); opacity: 0; }
-    to   { transform: scale(1);   opacity: 1; }
+    from {
+        transform: scale(0.6);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
 }
 
 /* Display y plantilla semántica */
@@ -675,9 +947,20 @@ input[type="submit"],
     font-size: 1.5rem;
 }
 
-.d-block { display: block; width: 20rem; }
-.d-inline { display: inline; width: 20rem; }
-.d-inline-block { display: inline-block; width: 20rem; }
+.d-block {
+    display: block;
+    width: 20rem;
+}
+
+.d-inline {
+    display: inline;
+    width: 20rem;
+}
+
+.d-inline-block {
+    display: inline-block;
+    width: 20rem;
+}
 
 .d-flex {
     display: flex;
@@ -705,7 +988,8 @@ input[type="submit"],
 .plantilla {
     display: grid;
     grid-template-columns: 12rem 1fr;
-    grid-template-areas: /* dibuja la rejilla con palabras. Cada zona recibe un nombre y luego se asigna con grid-area */ 
+    grid-template-areas:
+        /* dibuja la rejilla con palabras. Cada zona recibe un nombre y luego se asigna con grid-area */
         "cab cab"
         "nav pri"
         "pie pie";
@@ -720,10 +1004,30 @@ input[type="submit"],
     text-align: center;
 }
 
-.p-cab { grid-area: cab; background-color: #CECBF6; color: #26215C; }
-.p-nav { grid-area: nav; background-color: #9FE1CB; color: #085041; }
-.p-main { grid-area: pri; background-color: #FAEEDA; color: #412402; min-height: 10rem; }
-.p-pie { grid-area: pie; background-color: #F5C4B3; color: #712B13; }
+.p-cab {
+    grid-area: cab;
+    background-color: #CECBF6;
+    color: #26215C;
+}
+
+.p-nav {
+    grid-area: nav;
+    background-color: #9FE1CB;
+    color: #085041;
+}
+
+.p-main {
+    grid-area: pri;
+    background-color: #FAEEDA;
+    color: #412402;
+    min-height: 10rem;
+}
+
+.p-pie {
+    grid-area: pie;
+    background-color: #F5C4B3;
+    color: #712B13;
+}
 
 /* Unidades REM */
 .tabla-rem {
@@ -751,6 +1055,7 @@ input[type="submit"],
     margin-bottom: 0.8rem;
     border-radius: 0.4rem;
     font-size: 1.4rem;
+    max-width: 100%;
 }
 
 .em-demo {
@@ -762,15 +1067,18 @@ input[type="submit"],
 
 .em-caja {
     display: block;
-    padding: 1em; /* vale 1em de su propio tamaño de letra, es decir, 14px. Para que el em se mida con el 2rem del padre habría que dejar la caja sin font-size */
+    padding: 1em;
+    /* vale 1em de su propio tamaño de letra, es decir, 14px. Para que el em se mida con el 2rem del padre habría que dejar la caja sin font-size */
     font-size: 1.4rem;
 }
 
 /* Vídeo y audio */
 .contenido video,
 .contenido audio {
-    display: block; /* quita el pequeño hueco que dejan los elementos inline por debajo */
-    max-width: 100%; /* evita que un vídeo más ancho que la columna desborde */
+    display: block;
+    /* quita el pequeño hueco que dejan los elementos inline por debajo */
+    max-width: 100%;
+    /* evita que un vídeo más ancho que la columna desborde */
     margin: 1.6rem 0;
     border-radius: 0.8rem;
 }
@@ -799,7 +1107,8 @@ input[type="submit"],
 
 .videos-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(24rem,1fr)); /* reparte los vídeos en fila en pantallas anchas y los apila en el móvil, sin media query */
+    grid-template-columns: repeat(auto-fit, minmax(24rem, 1fr));
+    /* reparte los vídeos en fila en pantallas anchas y los apila en el móvil, sin media query */
     gap: 1.6rem;
     margin: 1.6rem 0;
 }
@@ -845,8 +1154,13 @@ input[type="submit"],
     color: #26215C;
 }
 
-.s-uno { box-shadow: 8px 8px 0 #26215C; }
-.s-dos { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);}
+.s-uno {
+    box-shadow: 8px 8px 0 #26215C;
+}
+
+.s-dos {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
 
 .s-titulo {
     font-size: 2.8rem;
@@ -855,7 +1169,9 @@ input[type="submit"],
     padding: 0.4rem 1 rem;
 }
 
-.s-texto-uno{ text-shadow: 3px 3px 4px #f099f0;}
+.s-texto-uno {
+    text-shadow: 3px 3px 4px #f099f0;
+}
 
 .s-texto-dos {
     color: white;
@@ -863,7 +1179,9 @@ input[type="submit"],
     text-shadow: 0 0 8px #AFA9EC, 0 0 16px #7F77DD;
 }
 
-.s-radio { border-radius: 1rem 0 3rem 0; }
+.s-radio {
+    border-radius: 1rem 0 3rem 0;
+}
 
 .s-circulo {
     width: 12rem;
@@ -887,15 +1205,21 @@ input[type="submit"],
     margin: 1rem 0;
 }
 
-.g-lineal { background-image: linear-gradient(to right, #534AB7, white, #1D9E75); }
-.g-radial { background-image: radial-gradient(#EF9F27, white); }
+.g-lineal {
+    background-image: linear-gradient(to right, #534AB7, white, #1D9E75);
+}
+
+.g-radial {
+    background-image: radial-gradient(#EF9F27, white);
+}
+
 .g-franjas {
     background: linear-gradient(to right,
-        #E24B4A 20%, #EF9F27 20% 40%, #FAC775 40% 60%, #1D9E75 60% 80%, #378ADD 80%);
+            #E24B4A 20%, #EF9F27 20% 40%, #FAC775 40% 60%, #1D9E75 60% 80%, #378ADD 80%);
 }
 
 .sobre {
-    background-image: 
+    background-image:
         linear-gradient(to right, transparent 50%, #534AB7 50%),
         url(../img/paisaje.jpg);
     background-size: 100% 100%, cover;
@@ -913,10 +1237,21 @@ input[type="submit"],
     margin: 0;
 }
 
-.c-help { cursor: help; }
-.c-cruz { cursor: crosshair; }
-.c-no { cursor: not-allowed; }
-.c-mano { cursor: grab; }
+.c-help {
+    cursor: help;
+}
+
+.c-cruz {
+    cursor: crosshair;
+}
+
+.c-no {
+    cursor: not-allowed;
+}
+
+.c-mano {
+    cursor: grab;
+}
 
 /* Carrusel */
 .carrusel {
@@ -1001,6 +1336,7 @@ input[type="submit"],
 .tabla-scroll {
     overflow-x: auto;
     margin: 1.6rem 0;
+    max-width: 100%;
 }
 
 .tabla {
@@ -1061,7 +1397,8 @@ input[type="submit"],
 
 .tabla-5x5 td,
 .tabla-5x5 th {
-    white-space: nowrap; /* hace que el texto se parta en dos líneas */
+    white-space: nowrap;
+    /* hace que el texto se parta en dos líneas */
 }
 
 /* Formularios */
@@ -1188,8 +1525,13 @@ input[type="submit"],
     border-radius: 0.8rem;
 }
 
-.fondo-borde { background-origin: border-box; }
-.fondo-contenido { background-origin: content-box; }
+.fondo-borde {
+    background-origin: border-box;
+}
+
+.fondo-contenido {
+    background-origin: content-box;
+}
 
 .fondo-doble {
     height: 18rem;
@@ -1285,9 +1627,17 @@ input[type="submit"],
     color: white;
 }
 
-.mayus { text-transform: uppercase; }
-.minus { text-transform: lowercase; }
-.capital { text-transform: capitalize; }
+.mayus {
+    text-transform: uppercase;
+}
+
+.minus {
+    text-transform: lowercase;
+}
+
+.capital {
+    text-transform: capitalize;
+}
 
 .nota::before {
     content: "Nota: ";
@@ -1379,7 +1729,7 @@ a.externo::after {
 
     .contenido .mq-nav a {
         padding: 1.2rem;
-        color:#04342C;
+        color: #04342C;
     }
 
     .mq-estado::after {
@@ -1428,7 +1778,8 @@ a.externo::after {
     min-width: 14rem;
 }
 
-.dom-img { /* ahora esta con display: none para que la imagen esté oculta, el JavaScript la muestra poniendo display: block en línea, que tiene más prioridad que el CSS */
+.dom-img {
+    /* ahora esta con display: none para que la imagen esté oculta, el JavaScript la muestra poniendo display: block en línea, que tiene más prioridad que el CSS */
     display: none;
     max-width: 100%;
     width: 32rem;
@@ -1513,35 +1864,78 @@ a.externo::after {
 }
 
 @keyframes gira {
-    0% { transform: rotate(0); }
-    100% { transform: rotate(360deg); }
+    0% {
+        transform: rotate(0);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
 }
 
 @keyframes pulso {
-    from { transform: translateY(0); }
-    to { transform: translateY(-4rem); }
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-4rem);
+    }
 }
 
 @keyframes rebote {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-4rem); }
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-4rem);
+    }
 }
 
 @keyframes carga {
-    0% { width: 0; }
-    100% { width: 100%; }
+    0% {
+        width: 0;
+    }
+
+    100% {
+        width: 100%;
+    }
 }
 
 @keyframes entrar {
-    from { opacity: 0; transform: translateX(-3rem); }
-    to { opacity: 1; transform: translateX(0); }
+    from {
+        opacity: 0;
+        transform: translateX(-3rem);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
 }
 
-.an-gira { animation: gira 3s linear infinite; }
-.an-pulso { animation: pulso 1.2s ease-in-out infinite alternate; }
-.an-rebote { animation: rebote 1s ease-in-out infinite; }
-.an-pausa { animation-duration: 4s; }
-.an-pausa:hover { animation-play-state: paused; }
+.an-gira {
+    animation: gira 3s linear infinite;
+}
+
+.an-pulso {
+    animation: pulso 1.2s ease-in-out infinite alternate;
+}
+
+.an-rebote {
+    animation: rebote 1s ease-in-out infinite;
+}
+
+.an-pausa {
+    animation-duration: 4s;
+}
+
+.an-pausa:hover {
+    animation-play-state: paused;
+}
 
 .an-pista {
     height: 1.6rem;
@@ -1574,8 +1968,13 @@ a.externo::after {
     animation: entrar 0.6s ease-out both;
 }
 
-.an-item:nth-child(2) { animation-delay: 0.2s; }
-.an-item:nth-child(3) { animation-delay: 0.4s; }
+.an-item:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.an-item:nth-child(3) {
+    animation-delay: 0.4s;
+}
 
 /* Página de contacto */
 .contacto-grid {
@@ -1625,11 +2024,14 @@ a.externo::after {
 }
 
 /* Media queries - diseño responsive */
-@media (max-width: 700px) { /* Estas reglas solo se aplican cuando la ventana mide 700px o menos de ancho.
+@media (max-width: 700px) {
+
+    /* Estas reglas solo se aplican cuando la ventana mide 700px o menos de ancho.
 Van al final por la cascada: si dos reglas tienen la misma especificidad, gana la última. Si la pones antes de .contenedor, no tendría efecto.
 En media queries usa px. El rem allí no depende de nuestro 62.5%, sino del tamaño de letra por defecto del navegador, y se descuadra */
     .contenedor {
-        grid-template-columns: 1fr; /* El grid pasa a una sola columna, así que el menú queda arriba y el contenido debajo */
+        grid-template-columns: 1fr;
+        /* El grid pasa a una sola columna, así que el menú queda arriba y el contenido debajo */
     }
 
     .cabecera {
@@ -1645,7 +2047,7 @@ En media queries usa px. El rem allí no depende de nuestro 62.5%, sino del tama
     }
 
     .menu-grid {
-    grid-auto-flow: row;
+        grid-auto-flow: row;
     }
 
     .galeria {
@@ -1654,7 +2056,7 @@ En media queries usa px. El rem allí no depende de nuestro 62.5%, sino del tama
 
     .plantilla {
         grid-template-columns: 1fr;
-        grid-template-areas: 
+        grid-template-areas:
             "cab"
             "nav"
             "pri"
@@ -1675,18 +2077,26 @@ En media queries usa px. El rem allí no depende de nuestro 62.5%, sino del tama
     }
 }
 
-@media (prefers-reduced-motion: reduce) { /* Desactiva la animación a quien lo tenga configurado en su sistema, por accesibilidad */
+@media (prefers-reduced-motion: reduce) {
+
+    /* Desactiva la animación a quien lo tenga configurado en su sistema, por accesibilidad */
     html {
         scroll-behavior: auto;
     }
-    
+
     .contenido {
         animation: none;
     }
 
-    .an-gira, .an-pulso, .an-rebote, .an-carga, .an-item {
+    .an-gira,
+    .an-pulso,
+    .an-rebote,
+    .an-carga,
+    .an-item {
         animation: none;
-    } /* IMPORTANTE para personas con dificultades a ver la página */
+    }
+
+    /* IMPORTANTE para personas con dificultades a ver la página */
 
     .modal-img {
         animation: none;

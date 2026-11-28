@@ -4,7 +4,8 @@
 <head>
     <meta charset="UTF-8"> <!--Hace que se vean bien las tildes, la ñ, emojis, etc-->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Curso gratuito para aprender HTML5 y CSS3 desde cero, con ejemplos y 22 lecciones.">
+    <meta name="description"
+        content="Curso gratuito para aprender HTML5 y CSS3 desde cero, con ejemplos y 22 lecciones.">
     <!--"viewport" hace que la web se adapte al móvil-->
     <title>Aprende HTML y CSS</title>
     <link rel="stylesheet" href="css/estilos.css"> <!--Enlaza el CSS-->
@@ -17,7 +18,8 @@
 
     <header class="cabecera"> <!--Indica que es la cabecera de la página-->
         <div class="fila"> <!--Agrupa el título y la etiqueta para poder ponerlos en la misma línea-->
-            <a href="index.html"><img class="logo" class="logo-enlace" src="/img/logo.svg" alt="Logotipo de Aprende HTML y CSS"></a>
+            <a href="index.html"><img class="logo" class="logo-enlace" src="/img/logo.svg"
+                    alt="Logotipo de Aprende HTML y CSS"></a>
             <h1>Aprende HTML y CSS</h1>
             <span class="etiqueta">Lección 1 de 22</span>
         </div>
@@ -110,13 +112,23 @@
             <h3>Lección 1: qué es HTML</h3>
             <p>HTML son las siglas de <abbr title="Hyper Text Markup Language">Hyper Text Markup Language</abbr>, el
                 lenguaje de marcado de hipertexto. Con él se escribe la estructura de las páginas web: textos, imágenes,
-                sonidos y enlaces a otras páginas.</p>
-            <p>Tu navegador (el cliente) pide una página a un servidor a través de internet. El servidor envía el HTML,
-                y el navegador lo interpreta y lo dibuja.</p>
+                sonidos y enlaces a otras páginas, combinados como necesites.</p>
+            <p>HTML no es un lenguaje de programación: no calcula ni decide nada. Solo <strong>marca</strong> el
+                contenido, es decir, dice qué es cada parte (un título, un párrafo, una imagen...). El aspecto lo da
+                CSS.</p>
+
+            <h4>Cómo llega una página a tu pantalla</h4>
+            <ol>
+                <li>Escribes una dirección en el navegador, que hace de cliente.</li>
+                <li>El navegador pide la página a un servidor HTTP a través de internet.</li>
+                <li>El servidor responde con un fichero HTML.</li>
+                <li>El navegador lee el HTML y lo dibuja. Si el HTML menciona CSS, imágenes o scripts, los pide también.
+                </li>
+            </ol>
 
             <h3>Tu primera página</h3>
-            <p>Puedes escribir HTML en cualquier editor de texto. Guarda el fichero con extensión <code>.html</code> y
-                sin espacios ni tildes en el nombre.</p>
+            <p>Puedes escribir HTML en cualquier editor de texto: el bloc de notas, Notepad++, Brackets o Visual Studio
+                Code. Guarda el fichero con extensión <code>.html</code>.</p>
             <div class="columnas">
                 <div>
                     <p class="rotulo">Código HTML</p>
@@ -152,10 +164,75 @@
                 <li><code>&lt;html&gt;</code> envuelve todo. Su atributo <code>lang</code> indica el idioma.</li>
                 <li><code>&lt;head&gt;</code> guarda información sobre la página que no se ve: título, codificación,
                     estilos.</li>
-                <li><code>&lt;body&gt;</code> guarda lo que se ve en pantalla.</li>
+                <li><code>&lt;title&gt;</code> es el texto de la pestaña del navegador.</li>
+                <li><code>&lt;body&gt;</code> guarda todo lo que se ve en pantalla.</li>
             </ul>
-            <p>Las versiones antiguas de HTML usaban un <code>DOCTYPE</code> larguísimo. Hoy basta con la forma corta de
-                arriba.</p>
+            <p>Las versiones antiguas de HTML necesitaban un <code>DOCTYPE</code> larguísimo. Hoy solo se usa la primera
+                forma:</p>
+            <pre class="codigo"><code>&lt;!-- HTML5 (el actual) --&gt;
+&lt;!DOCTYPE html&gt;
+
+&lt;!-- Versiones anteriores (ya no se usan) --&gt;
+&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN"
+"http://www.w3.org/TR/html4/strict.dtd"&gt;</code></pre>
+
+            <h3>Anatomía de un elemento</h3>
+            <pre class="codigo"><code>&lt;a href="https://ejemplo.com"&gt;Visitar la web&lt;/a&gt;</code></pre>
+            <ul>
+                <li><strong>Etiqueta de apertura</strong>: <code>&lt;a href="https://ejemplo.com"&gt;</code></li>
+                <li><strong>Atributo</strong>: <code>href="https://ejemplo.com"</code>, que se escribe como nombre y
+                    valor entre comillas.</li>
+                <li><strong>Contenido</strong>: <code>Visitar la web</code></li>
+                <li><strong>Etiqueta de cierre</strong>: <code>&lt;/a&gt;</code>, igual que la de apertura pero con una
+                    barra.</li>
+                <li><strong>Elemento</strong>: el conjunto de todo lo anterior.</li>
+            </ul>
+            <p>Algunas etiquetas no tienen contenido y por eso no se cierran: <code>&lt;br&gt;</code> (salto de línea),
+                <code>&lt;hr&gt;</code> (línea horizontal) e <code>&lt;img&gt;</code> (imagen). Se llaman elementos
+                vacíos.
+            </p>
+
+            <h3>Anidar etiquetas</h3>
+            <p>Un elemento puede contener a otros. La regla es que se cierren en el orden inverso al que se abrieron,
+                como cajas dentro de cajas.</p>
+            <pre class="codigo"><code>&lt;!-- Bien: se cierra primero lo que se abrió último --&gt;
+&lt;p&gt;Texto &lt;strong&gt;importante &lt;em&gt;y enfatizado&lt;/em&gt;&lt;/strong&gt;&lt;/p&gt;
+
+&lt;!-- Mal: las etiquetas se cruzan --&gt;
+&lt;p&gt;Texto &lt;strong&gt;importante &lt;em&gt;y enfatizado&lt;/strong&gt;&lt;/em&gt;&lt;/p&gt;</code></pre>
+            <div class="aviso truco">
+                <strong>Truco:</strong> sangra el código con cuatro espacios por cada nivel de anidación, como en el
+                ejemplo de arriba. Al navegador le da igual, pero a ti te ayuda a ver qué etiqueta cierra a cuál.
+            </div>
+
+            <h3>Un adelanto de CSS: el atributo style</h3>
+            <p>Cualquier etiqueta puede llevar el atributo <code>style</code>, que permite cambiar su aspecto: colores
+                de fondo y de texto, bordes, tamaños... Es un adelanto de lo que verás en CSS.</p>
+            <div class="columnas">
+                <div>
+                    <p class="rotulo">Código HTML</p>
+                    <pre class="codigo"><code>&lt;body style="background-color: black; color: white;"&gt;
+    &lt;p style="background-color: #90EE90; color: black;"&gt;
+        Párrafo con fondo verde claro
+    &lt;/p&gt;
+&lt;/body&gt;</code></pre>
+                </div>
+                <div>
+                    <p class="rotulo">Resultado</p>
+                    <div class="resultado" style="background-color: black; color: white;">
+                        <p style="background-color: #90EE90; color: black; padding: 0.8rem;">Párrafo con fondo verde
+                            claro</p>
+                    </div>
+                </div>
+            </div>
+            <p>Los colores se pueden escribir con su nombre en inglés (<code>black</code>), con código hexadecimal
+                (<code>#90EE90</code>) o con <code>rgb()</code>. Cada declaración lleva propiedad, dos puntos, valor y
+                punto y coma.</p>
+            <div class="aviso error">
+                <strong>Error común:</strong> copiar código desde un documento de Word o un PDF y que las comillas
+                salgan curvas (“ ”). HTML solo entiende las comillas rectas (<code>"</code>), y con las curvas el
+                atributo <code>style</code> no funciona sin dar ningún error.
+            </div>
 
             <h3>Organización de ficheros</h3>
             <pre class="codigo"><code>mi-sitio/
@@ -175,11 +252,12 @@
             </div>
 
             <div class="paginacion">
-                <a href="lecciones/etiquetas-basicas.html" class="boton primario">Siguiente</a>
+                <a href="/lecciones/02-etiquetas-basicas.html" class="boton primario">Siguiente</a>
             </div>
         </main>
     </div>
-    
+
+
     <footer class="pie">
         <img src="/img/logo-pie.svg" alt="Logotipo HTML+CSS">
         <p>Aprende HTML y CSS. Curso hecho con HTML5, CSS3 y JavaScript.</p>
