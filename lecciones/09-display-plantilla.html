@@ -1,18 +1,22 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Display y plantilla semántica</title>
-    <link rel="stylesheet" href="../css/estilos.css"> <!--Esta página está un nivel más abajo dentro de la carpeta "lecciones" asi que para que se enlacen los estilos ponemos al principio ../-->
+    <link rel="stylesheet" href="../css/estilos.css">
+    <!--Esta página está un nivel más abajo dentro de la carpeta "lecciones" asi que para que se enlacen los estilos ponemos al principio ../-->
     <link rel="icon" href="../img/logo.svg" type="image/svg+xml">
     <script defer src="../js/main.js"></script>
 </head>
+
 <body data-leccion="9">
 
-    <header class="cabecera"> 
+    <header class="cabecera">
         <div class="fila">
-            <a href="../index.html"><img class="logo" class="logo-enlace" src="../img/logo.svg" alt="Logotipo de Aprende HTML y CSS"></a>
+            <a href="../index.html"><img class="logo" class="logo-enlace" src="../img/logo.svg"
+                    alt="Logotipo de Aprende HTML y CSS"></a>
             <h1>Aprende HTML y CSS</h1>
             <span class="etiqueta">Lección 9 de 22</span>
         </div>
@@ -65,7 +69,8 @@
 
         <main class="contenido">
             <h2>Display y plantilla semántica</h2>
-            <p>La propiedad <code>display</code> decide cómo se coloca un elemento respecto a los demás. Hay tres sistemas para maquetar: <code>float</code>, flexbox y grid.</p>
+            <p>La propiedad <code>display</code> decide cómo se coloca un elemento respecto a los demás. Hay tres
+                sistemas para maquetar: <code>float</code>, flexbox y grid.</p>
 
             <h3>block, inline e inline-block</h3>
             <pre class="codigo"><code>display: block;         /* ocupa toda la línea, admite width y height */
@@ -79,12 +84,15 @@ display: inline-block;  /* se coloca en la línea, SÍ admite width y height */<
                 <span class="d-caja d-inline-block">inline-block</span>
                 <span class="d-caja d-inline-block">inline-block</span>
             </div>
-            <p>Los tres tienen <code>width: 20rem</code>, pero el <code>inline</code> la ignora y se ajusta a su contenido. Las etiquetas <code>div</code>, <code>p</code> y <code>h1</code> son <code>block</code> por defecto, y <code>span</code> y <code>a</code> son <code>inline</code>.</p>
+            <p>Los tres tienen <code>width: 20rem</code>, pero el <code>inline</code> la ignora y se ajusta a su
+                contenido. Las etiquetas <code>div</code>, <code>p</code> y <code>h1</code> son <code>block</code> por
+                defecto, y <code>span</code> y <code>a</code> son <code>inline</code>.</p>
 
             <h3>Float</h3>
             <pre class="codigo"><code>float: left;    float: right;
 clear: both;    /* para dejar de flotar */</code></pre>
-            <p>Es el sistema clásico, el que viste en la lección 5. Funciona, pero hay que limpiar los flotantes. Hoy se usa sobre todo para que el texto rodee una imagen.</p>
+            <p>Es el sistema clásico, el que viste en la lección 5. Funciona, pero hay que limpiar los flotantes. Hoy se
+                usa sobre todo para que el texto rodee una imagen.</p>
 
             <h3>Flexbox: diseño flexible en una dimensión</h3>
             <pre class="codigo"><code>.fila {
@@ -105,10 +113,14 @@ clear: both;    /* para dejar de flotar */</code></pre>
                 <span class="d-caja">Dos</span>
                 <span class="d-caja">Tres</span>
             </div>
-            <p>Flex reparte los elementos a lo largo de un <strong>eje principal</strong>, que es horizontal con <code>row</code> y vertical con <code>column</code>. <code>justify-content</code> los coloca a lo largo de ese eje y <code>align-items</code> en el eje perpendicular.</p>
+            <p>Flex reparte los elementos a lo largo de un <strong>eje principal</strong>, que es horizontal con
+                <code>row</code> y vertical con <code>column</code>. <code>justify-content</code> los coloca a lo largo
+                de ese eje y <code>align-items</code> en el eje perpendicular.</p>
 
             <div class="aviso error">
-                <strong>Error común:</strong> pensar que <code>justify-content</code> es siempre horizontal y <code>align-items</code> siempre vertical. Eso solo es así con <code>row</code>. Con <code>column</code>, cada propiedad cambia de eje.
+                <strong>Error común:</strong> pensar que <code>justify-content</code> es siempre horizontal y
+                <code>align-items</code> siempre vertical. Eso solo es así con <code>row</code>. Con
+                <code>column</code>, cada propiedad cambia de eje.
             </div>
 
             <h3>Grid: diseño en rejilla de dos dimensiones</h3>
@@ -128,11 +140,137 @@ clear: both;    /* para dejar de flotar */</code></pre>
             </div>
 
             <div class="aviso truco">
-                <strong>Truco:</strong> flexbox para organizar elementos en una fila o en una columna (menús, barras, tarjetas). Grid para estructuras con filas y columnas a la vez (galerías, la página entera).
+                <strong>Truco:</strong> flexbox para organizar elementos en una fila o en una columna (menús, barras,
+                tarjetas). Grid para estructuras con filas y columnas a la vez (galerías, la página entera).
+            </div>
+
+            <h3>Resumen de propiedades de flexbox y grid</h3>
+            <div class="tabla-scroll">
+                <table class="tabla tabla-rayas tabla-ref">
+                    <caption>Las más usadas</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Propiedad</th>
+                            <th scope="col">Va en</th>
+                            <th scope="col">Valores habituales</th>
+                            <th scope="col">Qué hace</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>flex-direction</code></td>
+                            <td>Contenedor flex</td>
+                            <td><code>row</code>, <code>column</code></td>
+                            <td>Elige el eje principal: fila o columna</td>
+                        </tr>
+                        <tr>
+                            <td><code>justify-content</code></td>
+                            <td>Contenedor flex</td>
+                            <td><code>flex-start</code>, <code>center</code>, <code>flex-end</code>,
+                                <code>space-between</code>, <code>space-around</code></td>
+                            <td>Reparte los elementos a lo largo del eje principal</td>
+                        </tr>
+                        <tr>
+                            <td><code>align-items</code></td>
+                            <td>Contenedor flex</td>
+                            <td><code>stretch</code>, <code>flex-start</code>, <code>center</code>,
+                                <code>flex-end</code></td>
+                            <td>Los alinea en el eje cruzado</td>
+                        </tr>
+                        <tr>
+                            <td><code>flex-wrap</code></td>
+                            <td>Contenedor flex</td>
+                            <td><code>nowrap</code>, <code>wrap</code></td>
+                            <td>Permite que pasen a otra línea si no caben</td>
+                        </tr>
+                        <tr>
+                            <td><code>flex</code></td>
+                            <td>Elemento hijo</td>
+                            <td><code>1</code>, <code>1 0 auto</code></td>
+                            <td>Cuánto crece, cuánto se encoge y qué tamaño base tiene</td>
+                        </tr>
+                        <tr>
+                            <td><code>grid-template-columns</code></td>
+                            <td>Contenedor grid</td>
+                            <td><code>repeat(3, 1fr)</code>, <code>auto auto auto</code></td>
+                            <td>Define las columnas de la rejilla</td>
+                        </tr>
+                        <tr>
+                            <td><code>grid-auto-flow</code></td>
+                            <td>Contenedor grid</td>
+                            <td><code>row</code>, <code>column</code></td>
+                            <td>Decide si los elementos nuevos llenan filas o columnas</td>
+                        </tr>
+                        <tr>
+                            <td><code>grid-column</code></td>
+                            <td>Elemento hijo</td>
+                            <td><code>2 / 3</code>, <code>span 2</code></td>
+                            <td>Elige en qué columna va y cuántas ocupa</td>
+                        </tr>
+                        <tr>
+                            <td><code>gap</code></td>
+                            <td>Flex y grid</td>
+                            <td><code>1rem</code></td>
+                            <td>Espacio entre elementos</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>La propiedad <code>flex</code> es una abreviatura de tres valores: <code>flex: 1 0 auto</code> significa
+                «crece una parte del espacio sobrante, no te encojas y empieza con tu tamaño natural».</p>
+
+            <h4>justify-content en acción</h4>
+            <div class="columnas">
+                <div>
+                    <p class="rotulo">Código CSS</p>
+                    <pre class="codigo"><code>.fila   { display: flex; }
+
+.inicio    { justify-content: flex-start; }
+.centro    { justify-content: center; }
+.fin       { justify-content: flex-end; }
+.alrededor { justify-content: space-around; }</code></pre>
+                </div>
+                <div>
+                    <p class="rotulo">Resultado</p>
+                    <div class="resultado">
+                        <p class="rotulo">flex-start</p>
+                        <div class="d-flex d-just d-inicio"><span class="d-caja">1</span><span
+                                class="d-caja">2</span><span class="d-caja">3</span></div>
+                        <p class="rotulo">center</p>
+                        <div class="d-flex d-just d-centro"><span class="d-caja">1</span><span
+                                class="d-caja">2</span><span class="d-caja">3</span></div>
+                        <p class="rotulo">flex-end</p>
+                        <div class="d-flex d-just d-fin"><span class="d-caja">1</span><span class="d-caja">2</span><span
+                                class="d-caja">3</span></div>
+                        <p class="rotulo">space-around</p>
+                        <div class="d-flex d-just d-alrededor"><span class="d-caja">1</span><span
+                                class="d-caja">2</span><span class="d-caja">3</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <h4>Un elemento que ocupa dos columnas</h4>
+            <div class="columnas">
+                <div>
+                    <p class="rotulo">Código CSS</p>
+                    <pre class="codigo"><code>.rejilla { display: grid; grid-template-columns: repeat(3, 1fr); }
+.doble   { grid-column: span 2; }</code></pre>
+                </div>
+                <div>
+                    <p class="rotulo">Resultado</p>
+                    <div class="resultado d-grid">
+                        <span class="d-caja d-doble">1 (ocupa dos columnas)</span>
+                        <span class="d-caja">2</span>
+                        <span class="d-caja">3</span>
+                        <span class="d-caja">4</span>
+                        <span class="d-caja">5</span>
+                    </div>
+                </div>
             </div>
 
             <h3>La plantilla semántica de HTML5</h3>
-            <p>HTML5 trae etiquetas que describen la función de cada parte de la página, en lugar de usar <code>div</code> para todo:</p>
+            <p>HTML5 trae etiquetas que describen la función de cada parte de la página, en lugar de usar
+                <code>div</code> para todo:</p>
             <pre class="codigo"><code>&lt;body&gt;
     &lt;header&gt;   Cabecera: logo, título        &lt;/header&gt;
     &lt;nav&gt;      Menú de navegación            &lt;/nav&gt;
@@ -149,7 +287,9 @@ clear: both;    /* para dejar de flotar */</code></pre>
                 <div class="p-main">main (section, article)</div>
                 <div class="p-pie">footer</div>
             </div>
-            <p>Visualmente se parecen a los <code>div</code>, pero ayudan a los buscadores y a los lectores de pantalla a entender la estructura. Tu propia web ya usa <code>header</code>, <code>nav</code> y <code>main</code>.</p>
+            <p>Visualmente se parecen a los <code>div</code>, pero ayudan a los buscadores y a los lectores de pantalla
+                a entender la estructura. Tu propia web ya usa <code>header</code>, <code>nav</code> y
+                <code>main</code>.</p>
 
             <div class="paginacion">
                 <a href="08-galeria-efectos.html" class="boton">Anterior</a>
@@ -164,4 +304,5 @@ clear: both;    /* para dejar de flotar */</code></pre>
         <a class="pie-enlace" href="../contacto.html">Contacto</a>
     </footer>
 </body>
+
 </html>
