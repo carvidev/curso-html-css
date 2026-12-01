@@ -60,10 +60,10 @@ a, button, .boton, input[type="submit"],
 }
 
 .cabecera h1 {
-    display: flex;
-    align-items: center;
-    gap: 1.2rem;
-    font-size: 2.8rem;
+    font-size: clamp(2.6rem, 4.5vw, 3.8rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
 }
 
 .logo {
@@ -1717,6 +1717,71 @@ a.externo::after {
     margin-bottom: 1rem;
 }
 
+/* Demo One page scroll */
+html:has(body.onepage) {
+    scroll-padding-top: 7rem;
+}
+
+.onepage {
+    color: #2C2C2A;
+}
+
+.onepage #menu {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    background-color: #534AB7;
+    padding: 1.2rem;
+}
+
+.onepage #menu a {
+    color: white;
+    text-decoration: none;
+    padding: 0.8rem 1.6rem;
+    border-radius: 0.6rem;
+}
+
+.onepage #menu a:hover {
+    background-color: #3C3489;
+}
+
+.onepage main {
+    width: 70%;
+    margin: 0 auto;
+}
+
+.onepage section {
+    min-height: 100vh;
+    padding: 5rem 0;
+}
+
+.onepage section h1 {
+    background-color: #EEEDFE;
+    padding: 1rem 1.6rem;
+    border-radius: 0.8rem;
+    margin-bottom: 1.6rem;
+    font-size: 3.2rem;
+}
+
+.onepage section:target h1 {
+    background-color: #9FE1CB;
+}
+
+.onepage section p {
+    font-size: 1.8rem;
+    line-height: 1.7;
+    text-align: justify;
+    margin-bottom: 1.6rem;
+}
+
+.onepage section a {
+    color: #534AB7;
+}
+
 /* Lección Media queries */
 .mq-nav {
     display: grid;
@@ -2079,6 +2144,23 @@ a.externo::after {
     color: #085041;
 }
 
+/* Referencias */
+.referencias {
+    padding-left: 2.4rem;
+}
+
+.referencias li {
+    margin-bottom: 1.4rem;
+    padding-left: 0.4rem;
+}
+
+.referencias .nota {
+    display: block;
+    margin-top: 0.3rem;
+    font-size: 1.4rem;
+    color: #5F5E5A;
+}
+
 /* Media queries - diseño responsive */
 @media (max-width: 700px) {
 
@@ -2130,6 +2212,10 @@ En media queries usa px. El rem allí no depende de nuestro 62.5%, sino del tama
 
     .texto-cols {
         column-count: 1;
+    }
+
+    .onepage main {
+        width: 90%;
     }
 }
 

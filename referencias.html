@@ -1,0 +1,170 @@
+<!DOCTYPE html> <!--Va siempre primero y declara que es HTML5.-->
+<html lang="es"> <!--Indica el idioma de la página-->
+
+<head>
+    <meta charset="UTF-8"> <!--Hace que se vean bien las tildes, la ñ, emojis, etc-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Curso gratuito para aprender HTML5 y CSS3 desde cero, con ejemplos y 22 lecciones.">
+    <!--"viewport" hace que la web se adapte al móvil-->
+    <title>Contacto</title>
+    <link rel="stylesheet" href="css/estilos.css"> <!--Enlaza el CSS-->
+    <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+    <script defer src="js/main.js"></script>
+    <!--Enlaza el JavaScript, ponemos defer para que cargue despues del contenido de la página y no hay errores-->
+</head>
+
+<body data-leccion="1">
+
+    <header class="cabecera"> <!--Indica que es la cabecera de la página-->
+        <div class="fila"> <!--Agrupa el título y la etiqueta para poder ponerlos en la misma línea-->
+            <a href="index.html"><img class="logo" class="logo-enlace" src="img/logo.svg"
+                    alt="Logotipo de Aprende HTML y CSS"></a>
+            <h1>Aprende HTML y CSS</h1>
+            <span class="etiqueta">Lección 1 de 22</span>
+        </div>
+        <div class="progreso">
+            <!--.progreso es el carril y .barra es la parte rellena. La barra va dentro del carril, y su ancho dirá cuánto llevas del curso-->
+            <div class="barra"></div>
+        </div>
+    </header>
+
+    <div class="contenedor">
+        <nav class="menu" aria-label="Lecciones">
+            <!--<nav> es la etiqueta semántica para la navegación. aria-label ayuda a los lectores de pantalla a saber de qué menú se trata-->
+            <h2>Bloque 1 · Primeros pasos</h2>
+            <ul> <!--Los enlaces van dentro de una lista ul > li > a. Es la estructura estándar de un menú-->
+                <li><a href="index.html">1. Qué es HTML</a></li>
+                <li><a href="lecciones/02-etiquetas-basicas.html">2. Etiquetas básicas</a></li>
+                <li><a href="lecciones/03-css-hojas-de-estilo.html">3. CSS: hojas de estilo</a></li>
+                <li><a href="lecciones/04-enlaces-imagenes.html">4. Enlaces e imágenes</a></li>
+            </ul>
+            <h2>Bloque 2 · Maquetación</h2>
+            <ul>
+                <li><a href="lecciones/05-cajas-flotantes.html">5. Cajas flotantes</a></li>
+                <li><a href="lecciones/06-menus.html">6. Menús</a></li>
+                <li><a href="lecciones/07-listas.html">7. Listas</a></li>
+                <li><a href="lecciones/08-galeria-efectos.html">8. Galería, efectos y favicon</a></li>
+                <li><a href="lecciones/09-display-plantilla.html">9. Display y plantilla semántica</a></li>
+                <li><a href="lecciones/10-unidades-rem.html">10. Unidades REM</a></li>
+            </ul>
+            <h2>Bloque 3 · Diseño y multimedia</h2>
+            <ul>
+                <li><a href="lecciones/11-video-audio.html">11. Vídeo, audio e iframe</a></li>
+                <li><a href="lecciones/12-fuentes-texto.html">12. Fuentes de texto</a></li>
+                <li><a href="lecciones/13-sombras-degradados.html">13. Sombras, degradados y cursores</a></li>
+                <li><a href="lecciones/14-carrusel.html">14. Carrusel de imágenes</a></li>
+            </ul>
+            <h2>Bloque 4 · Datos y formularios</h2>
+            <ul>
+                <li><a href="lecciones/15-tablas.html">15. Tablas</a></li>
+                <li><a href="lecciones/16-formularios.html">16. Formularios</a></li>
+            </ul>
+            <h2>Bloque 5 · Efectos y responsive</h2>
+            <ul>
+                <li><a href="lecciones/17-fondos.html">17. Imagen y vídeo de fondo</a></li>
+                <li><a href="lecciones/18-pseudoclases-columnas.html">18. Pseudoclases y columnas</a></li>
+                <li><a href="lecciones/19-one-page-scroll.html">19. One page scroll</a></li>
+                <li><a href="lecciones/20-media-queries.html">20. Media queries</a></li>
+                <li><a href="lecciones/21-dom-javascript.html">21. DOM con JavaScript</a></li>
+                <li><a href="lecciones/22-animaciones.html">22. Animaciones keyframes</a></li>
+            </ul>
+        </nav>
+
+        <main class="contenido">
+            <h2>Referencias bibliográficas</h2>
+            <p>Esta web es un proyecto de aprendizaje. Aquí indico de dónde sale cada contenido en el que me apoyado
+                para desarrollar esta web.</p>
+
+            <h3>Materiales de inicio de proyecto</h3>
+            <ol class="referencias">
+                <li>
+                    <p>Diario de Trabajo: Desarrollo Web con HTML5 y CSS3.</p>
+                    <a
+                        href="https://docs.google.com/document/d/1h-q21GObFXeEoX0WaJjUyXQfW1Z145rJ5hl5ECjzTCE/edit?tab=t.0#heading=h.nj23sjpj5u97">Diario
+                        de Trabajo</a>.
+                    <span class="nota">Guía principal: de aquí salen el orden de las 22 lecciones y los temas de cada
+                        una.</span>
+                </li>
+                <li>
+                    <p>Apuntes y Materiales: Tema 2.1: HTML5.</p>
+                    <a
+                        href="https://drive.google.com/drive/folders/0B3YK56cSyYCJb05wNHhGMHF3bEE?resourcekey=0-Af24qsktKJcwc05CRuc59w">Tema
+                        2.1 - HTML5</a>.
+                    <span class="nota">Contenidos para complementar el HTML del diario de trabajo.</span>
+                </li>
+                <li>
+                    <p>Apuntes y Materiales: Tema 2.2: CSS3.</p>
+                    <a
+                        href="https://drive.google.com/drive/folders/0B3YK56cSyYCJb05wNHhGMHF3bEE?resourcekey=0-Af24qsktKJcwc05CRuc59w">Tema
+                        2.2 - CSS3</a>.
+                    <span class="nota">Contenidos para complementar el CSS del diario de trabajo.</span>
+                </li>
+            </ol>
+
+            <h3>Referencias de diseño</h3>
+            <ol class="referencias">
+                <li>
+                    <p>Fernández Ruiz, Moisés. Curso Completo de HTML.</p>
+                    <a href="https://frmoisesfr.github.io/proyectos/cursoHTML/indice.html" target="_blank"
+                        rel="noopener noreferrer">Github: frmoisesfr</a>
+                    <span class="nota">Modelo del que parte la idea de curso con lecciones, progreso y menú lateral. Mi
+                        diseño, textos y código son distintos.</span>
+                </li>
+                <li>
+                    <p>Fernández Ruiz, Moisés. Juego Adivina el Número.</p> <a
+                        href="https://frmoisesfr.github.io/proyectos/dom.html" target="_blank"
+                        rel="noopener noreferrer">Github: frmoisesfr</a>
+                    <span class="nota">Inspiración del mini juego de la lección 21 (DOM con JavaScript).</span>
+                </li>
+                <li>
+                    <p>W3Schools. How To: Modal Images.</p>
+                    <a href="https://www.w3schools.com/howto/howto_css_modal_images.asp" target="_blank"
+                        rel="noopener noreferrer">w3schools.com/howto/howto_css_modal_images.asp</a>
+                    <span class="nota">Base del efecto de ampliar imágenes de la galería (lección 8), adaptado a mi
+                        diseño.</span>
+                </li>
+            </ol>
+
+            <h3>Documentación para contrastar y aprender</h3>
+            <ol class="referencias">
+                <li>
+                    <p>Mozilla. MDN Web Docs.</p>
+                    <a href="https://developer.mozilla.org" target="_blank"
+                        rel="noopener noreferrer">developer.mozilla.org</a>
+                </li>
+                <li>
+                    <p>W3C. Markup Validation Service.</p>
+                    <a href="https://validator.w3.org/" target="_blank" rel="noopener noreferrer">validator.w3.org</a>
+                </li>
+                <li>
+                    <p>Cursos de Midudev.</p>
+                    <a href="https://www.youtube.com/watch?v=3nYLTiY5skU&t=630s" target="_blank"
+                        rel="noopener noreferrer">HTML5 desde 0</a>
+                    <br>
+                    <a href="https://www.youtube.com/watch?v=TlJbu0BMLaY&t=29s" target="_blank"
+                        rel="noopener noreferrer">CSS3 desde 0</a>
+                </li>
+            </ol>
+
+            <h3>Uso de IA</h3>
+            <p>Para construir esta web me he apoyado en Claude, me ha propuesto estructura de contenidos y diseño en
+                base a mis ideas, además de algunos ejemplos. Pero el uso ha sido de apoyo a la hora de trabajar en un
+                proyecto tan grande.</p> <br>
+            <p>Sobre todo a la hora de navegar dentro del CSS, cuando empece a crear la web, cada lección era más
+                completa cada vez como en el Diario de trabajo, pero cuando acababa un lección y iba volviendo a
+                leccionnes anteriores para ir aplicando lo aprendido el CSS se volvía mas denso, el poder tener una
+                estructura me ayudo mucho.</p> <br>
+            <p>Al final el contenido y el propósito de la web está en el propio desarrollo del Diario de trabajo. Yo he
+                escrito, probado y adaptado el código y he revisado el contenido.</p>
+        </main>
+    </div>
+
+    <footer class="pie">
+        <img src="img/logo-pie.svg" alt="Logotipo HTML+CSS">
+        <p>Aprende HTML y CSS. Curso hecho con HTML5, CSS3 y JavaScript.</p>
+        <a class="pie-enlace" href="index.html">Índice</a>
+    </footer>
+</body>
+
+</html>
