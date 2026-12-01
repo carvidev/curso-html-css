@@ -1,19 +1,23 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Galería, efectos y favicon</title>
-    <link rel="stylesheet" href="../css/estilos.css"> <!--Esta página está un nivel más abajo dentro de la carpeta "lecciones" asi que para que se enlacen los estilos ponemos al principio ../-->
+    <link rel="stylesheet" href="../css/estilos.css">
+    <!--Esta página está un nivel más abajo dentro de la carpeta "lecciones" asi que para que se enlacen los estilos ponemos al principio ../-->
     <link rel="icon" href="../img/logo.svg" type="image/svg+xml">
     <script defer src="../js/main.js"></script>
     <script defer src="../js/galeria.js"></script>
 </head>
+
 <body data-leccion="8">
 
-    <header class="cabecera"> 
+    <header class="cabecera">
         <div class="fila">
-            <a href="../index.html"><img class="logo" class="logo-enlace" src="../img/logo.svg" alt="Logotipo de Aprende HTML y CSS"></a>
+            <a href="../index.html"><img class="logo" class="logo-enlace" src="../img/logo.svg"
+                    alt="Logotipo de Aprende HTML y CSS"></a>
             <h1>Aprende HTML y CSS</h1>
             <span class="etiqueta">Lección 8 de 22</span>
         </div>
@@ -66,7 +70,8 @@
 
         <main class="contenido">
             <h2>Galería, efectos y favicon</h2>
-            <p>Una galería de imágenes es el uso más típico de CSS Grid: una rejilla de filas y columnas donde colocas fotos, vídeos, textos o bloques.</p>
+            <p>Una galería de imágenes es el uso más típico de CSS Grid: una rejilla de filas y columnas donde colocas
+                fotos, vídeos, textos o bloques.</p>
 
             <h3>La galería con grid</h3>
             <pre class="codigo"><code>&lt;div class="galeria"&gt;
@@ -86,10 +91,13 @@
     aspect-ratio: 4 / 3;
     object-fit: cover;
 }</code></pre>
-            <p><code>repeat(4, 1fr)</code> crea cuatro columnas iguales y <code>gap</code> deja hueco entre ellas. Con <code>aspect-ratio</code> y <code>object-fit: cover</code> todas las fotos tienen la misma proporción aunque el original sea distinto, recortándose sin deformarse.</p>
+            <p><code>repeat(4, 1fr)</code> crea cuatro columnas iguales y <code>gap</code> deja hueco entre ellas. Con
+                <code>aspect-ratio</code> y <code>object-fit: cover</code> todas las fotos tienen la misma proporción
+                aunque el original sea distinto, recortándose sin deformarse.</p>
 
             <div class="aviso truco">
-                <strong>Truco:</strong> para que una celda ocupe más sitio, usa <code>grid-column: span 2;</code> (dos columnas) o <code>grid-row: span 2;</code> (dos filas).
+                <strong>Truco:</strong> para que una celda ocupe más sitio, usa <code>grid-column: span 2;</code> (dos
+                columnas) o <code>grid-row: span 2;</code> (dos filas).
             </div>
 
             <h3>Efectos al pasar el ratón</h3>
@@ -127,30 +135,35 @@
 
             <p>Tres piezas se combinan en cada efecto:</p>
             <ul>
-                <li><code>transition</code> anima el cambio en lugar de hacerlo de golpe. Indicas qué propiedades y cuánto dura.</li>
-                <li><code>transform</code> mueve, escala o gira el elemento (<code>scale</code>, <code>rotate</code>, <code>translate</code>).</li>
-                <li><code>filter</code> aplica efectos visuales como <code>grayscale</code>, <code>blur</code> o <code>brightness</code>.</li>
+                <li><code>transition</code> anima el cambio en lugar de hacerlo de golpe. Indicas qué propiedades y
+                    cuánto dura.</li>
+                <li><code>transform</code> mueve, escala o gira el elemento (<code>scale</code>, <code>rotate</code>,
+                    <code>translate</code>).</li>
+                <li><code>filter</code> aplica efectos visuales como <code>grayscale</code>, <code>blur</code> o
+                    <code>brightness</code>.</li>
             </ul>
 
             <div class="aviso error">
-                <strong>Error común:</strong> escalar una imagen sin <code>overflow: hidden</code> en su contenedor. Al crecer se sale de la celda y tapa a las vecinas.
+                <strong>Error común:</strong> escalar una imagen sin <code>overflow: hidden</code> en su contenedor. Al
+                crecer se sale de la celda y tapa a las vecinas.
             </div>
 
             <h3>El favicon</h3>
-            <p>El favicon es el icono que aparece en la pestaña del navegador. Se enlaza desde el <code>head</code> de cada página:</p>
+            <p>El favicon es el icono que aparece en la pestaña del navegador. Se enlaza desde el <code>head</code> de
+                cada página:</p>
             <pre class="codigo"><code>&lt;!-- desde index.html --&gt;
 &lt;link rel="icon" href="img/favicon.svg" type="image/svg+xml"&gt;
 
 &lt;!-- desde lecciones/ --&gt;
 &lt;link rel="icon" href="../img/favicon.svg" type="image/svg+xml"&gt;</code></pre>
-            <p>Suele tener un tamaño pequeño: 32x32, 64x64 o hasta 512x512 píxeles. Puede ser <code>.png</code>, <code>.ico</code> o <code>.svg</code>. Los PDF muestran <code>type="image/jpeg"</code> y <code>rel="shortcut icon"</code>, pero hoy basta con <code>rel="icon"</code>.</p>
+            <p>Suele tener un tamaño pequeño: 32x32, 64x64 o hasta 512x512 píxeles. Puede ser <code>.png</code>,
+                <code>.ico</code> o <code>.svg</code>. Los PDF muestran <code>type="image/jpeg"</code> y
+                <code>rel="shortcut icon"</code>, pero hoy basta con <code>rel="icon"</code>.</p>
 
-            <div class="paginacion">
-                <a href="07-listas.html" class="boton">Anterior</a>
-                <a href="09-display-plantilla.html" class="boton primario">Siguiente</a>
-            </div>
             <h3>How To de W3Schools: imágenes ampliadas (Modal Images)</h3>
-            <p>La galería de arriba usa un ejemplo de la colección «How To» de W3Schools, adaptado al estilo de esta web. Al pulsar una foto se abre en grande sobre un fondo oscuro, con su descripción debajo. Se cierra con la cruz, pulsando fuera de la foto o con la tecla Escape.</p>
+            <p>La galería de arriba usa un ejemplo de la colección «How To» de W3Schools, adaptado al estilo de esta
+                web. Al pulsar una foto se abre en grande sobre un fondo oscuro, con su descripción debajo. Se cierra
+                con la cruz, pulsando fuera de la foto o con la tecla Escape.</p>
             <pre class="codigo"><code>&lt;div id="modal" class="modal"&gt;
     &lt;button type="button" id="modal-cerrar" class="modal-cerrar"
             aria-label="Cerrar"&gt;&amp;times;&lt;/button&gt;
@@ -158,8 +171,10 @@
     &lt;p id="modal-pie" class="modal-pie"&gt;&lt;/p&gt;
 &lt;/div&gt;</code></pre>
             <ul>
-                <li>El modal está oculto (<code>display: none</code>) hasta que JavaScript le añade la clase <code>abierto</code>.</li>
-                <li>Con <code>position: fixed</code> y <code>inset: 0</code> ocupa toda la ventana, por encima del resto.</li>
+                <li>El modal está oculto (<code>display: none</code>) hasta que JavaScript le añade la clase
+                    <code>abierto</code>.</li>
+                <li>Con <code>position: fixed</code> y <code>inset: 0</code> ocupa toda la ventana, por encima del
+                    resto.</li>
                 <li>Al pulsar una foto, JavaScript copia su <code>src</code> y su <code>alt</code> en el modal.</li>
             </ul>
 
@@ -167,6 +182,11 @@
                 <button type="button" id="modal-cerrar" class="modal-cerrar" aria-label="Cerrar">&times;</button>
                 <img id="modal-img" class="modal-img" alt="">
                 <p id="modal-pie" class="modal-pie"></p>
+            </div>
+
+            <div class="paginacion">
+                <a href="07-listas.html" class="boton">Anterior</a>
+                <a href="09-display-plantilla.html" class="boton primario">Siguiente</a>
             </div>
         </main>
     </div>
@@ -177,4 +197,5 @@
         <a class="pie-enlace" href="../contacto.html">Contacto</a>
     </footer>
 </body>
+
 </html>
