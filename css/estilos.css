@@ -1986,45 +1986,24 @@ html:has(body.onepage) {
 }
 
 @keyframes gira {
-    0% {
-        transform: rotate(0);
-    }
-
-    100% {
-        transform: rotate(360deg);
-    }
+    0% { transform: rotate(0); }
+    100% { transform: rotate(360deg); }
 }
 
 @keyframes pulso {
-    from {
-        transform: scale(1);
-    }
-
-    to {
-        transform: scale(1.2);
-    }
+    from { transform: scale(1); }
+    to { transform: scale(1.2); }
 }
 
 @keyframes rebote {
 
-    0%,
-    100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-4rem);
-    }
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-4rem); }
 }
 
 @keyframes carga {
-    0% {
-        width: 0;
-    }
-
-    100% {
-        width: 100%;
-    }
+    0% { width: 0; }
+    100% { width: 100%; }
 }
 
 @keyframes entrar {
@@ -2032,7 +2011,6 @@ html:has(body.onepage) {
         opacity: 0;
         transform: translateX(-3rem);
     }
-
     to {
         opacity: 1;
         transform: translateX(0);
