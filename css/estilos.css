@@ -1997,11 +1997,11 @@ html:has(body.onepage) {
 
 @keyframes pulso {
     from {
-        transform: translateY(0);
+        transform: scale(1);
     }
 
     to {
-        transform: translateY(-4rem);
+        transform: scale(1.2);
     }
 }
 
