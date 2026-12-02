@@ -286,6 +286,7 @@ a, button, .boton, input[type="submit"],
 .pie-enlace {
     color: #CECBF6;
     font-size: 1.4rem;
+    padding: 1rem;
 }
 
 .pie-enlace:hover {
